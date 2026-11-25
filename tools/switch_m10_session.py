@@ -5,6 +5,12 @@
                                                                      [--settings vcs.ini]
     python tools/switch_m10_session.py route <evidence-dir> <label> [--from 90] [--to 390]
     python tools/switch_m10_session.py profile <evidence-dir> <label> [--elf build/m04/private/gtavcs.elf] [--top 40]
+    python tools/switch_m10_session.py check <evidence-dir> [--tag NAME]
+
+`check` runs three launches one after the other, unattended (M10-03 / M10-09 / M10-10): tests/switch/m10-check.cfg (the
+busy route with the stall log, then refused texture creations, then the orderly exit), m10-fault-save.cfg (a save cut
+like a power cut) and m10-fault-save-after.cfg (the next start on that card), and writes check-<tag>.txt: the route's
+numbers (90-290 s) and its stalls by kind, the faults, how each launch ended, the save cut and the card after it.
 
 `game` is switch_m09_session.py's (screenshots privately under build/evidence/M10/screenshots/<label>). `route` reads
 the run's perf.csv / gpu.csv / log into <label>-route.txt for the window FROM-TO (perf.csv t_s, the running sum of
@@ -208,7 +214,83 @@ def profile(session, label, elf, top):
     return True
 
 
+def wait_ftp(session, seconds=180):
+    import socket
+    import time
+    end = time.time() + seconds
+    while time.time() < end:
+        try:
+            socket.create_connection((m04.HOST, 5000), timeout=3).close()
+            return True
+        except OSError:
+            time.sleep(5)
+    session.say("FTP did not come back")
+    return False
+
+
+def spikes(log):
+    from collections import Counter
+    total, n = Counter(), 0
+    for line in log.splitlines():
+        m = re.match(r"\[rhi-spike\] present \d+: (\d+) ms, (\d+) in GL calls:(.*)", line)
+        if not m:
+            continue
+        n += 1
+        ms, gl = int(m.group(1)), int(m.group(2))
+        for k, v in re.findall(r" (\w+) (\d+) ms x\d+", m.group(3)):
+            total[k] += int(v)
+        total["outside GL"] += ms - gl
+        total["all"] += ms
+    out = [f"main-thread frames over 100 ms: {n}, {total['all'] / 1000:.1f} s in all"]
+    out += [f"  {k:12} {v / 1000:6.1f} s" for k, v in total.most_common() if k != "all"]
+    return out
+
+
+def check(session, tag):
+    runs = [("tests/switch/m10-check.cfg", f"check-route-{tag}", False),
+            ("tests/switch/m10-fault-save.cfg", f"check-savecut-{tag}", False),
+            ("tests/switch/m10-fault-save-after.cfg", f"check-saveafter-{tag}", True)]
+    out = []
+    for config, label, keep in runs:
+        if not wait_ftp(session):
+            out.append(f"{label}: the console did not come back; stopped")
+            break
+        ok = m06.game(session, config, label, None, keep)
+        log_path = session.evidence / f"{label}-gtavcs.log"
+        if not log_path.exists():
+            log_path = session.evidence / f"{label}-gtavcs.txt"
+        log = log_path.read_text(errors="replace") if log_path.exists() else ""
+        out.append(f"== {label}: {'PASS' if ok else 'FAIL'} (the session's verdict)")
+        exit_lines = [l for l in log.splitlines() if re.search(r"\[core\] orderly stop|closing the audio|audio closed|did not "
+                                                                   r"close|SDL_Quit skipped|\[shutdown\]|\[fault\] save cut", l)]
+        out += ["  " + l[:160] for l in exit_lines]
+        if "route" in label:
+            route(session, label, 90, 290)
+            out += ["  " + l for l in (session.evidence / f"{label}-route.txt").read_text().splitlines()[2:6]]
+            out += ["  " + l for l in spikes(log)]
+            faults = [l for l in log.splitlines() if l.startswith("[fault] texture")]
+            out.append(f"  texture creations refused: {len(faults)}; GL error lines: {len(re.findall(r'gl errors [1-9]', log))}")
+        else:
+            out += ["  " + l[:160] for l in log.splitlines() if l.startswith("[MC]") or "VCS_TEST_SAVE" in l
+                    or l.startswith("[test-save]") or "save" in l.lower() and l.startswith("[vcs")][:20]
+        if not ok and "savecut" not in label:
+            out.append("  (stopping: a launch did not end cleanly)")
+            break
+    text = "\n".join(out) + "\n"
+    (session.evidence / f"check-{tag}.txt").write_text(text)
+    print(text)
+    return True
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "check":
+        ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+        ap.add_argument("command")
+        ap.add_argument("evidence")
+        ap.add_argument("--tag", default="1")
+        a = ap.parse_args()
+        session = m04.Session(a.evidence)
+        return 0 if check(session, a.tag) else 1
     if len(sys.argv) > 1 and sys.argv[1] == "profile":
         ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
         ap.add_argument("command")
