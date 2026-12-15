@@ -11,6 +11,8 @@
 busy route with the stall log, then refused texture creations, then the orderly exit), m10-fault-save.cfg (a save cut
 like a power cut) and m10-fault-save-after.cfg (the next start on that card), and writes check-<tag>.txt: the route's
 numbers (90-290 s) and its stalls by kind, the faults, how each launch ended, the save cut and the card after it.
+The command succeeds only when it has the full route window, all 15 texture refusals with zero GL errors,
+the expected save-cut exit, and a clean recovery launch with a complete-size slot 1 file.
 
 `game` is switch_m09_session.py's (screenshots privately under build/evidence/M10/screenshots/<label>). `route` reads
 the run's perf.csv / gpu.csv / log into <label>-route.txt for the window FROM-TO (perf.csv t_s, the running sum of
@@ -242,7 +244,7 @@ def wait_ftp(session, seconds=180):
     end = time.time() + seconds
     while time.time() < end:
         try:
-            socket.create_connection((m04.HOST, 5000), timeout=3).close()
+            socket.create_connection((m04.HOST, m04.PORT), timeout=3).close()
             return True
         except OSError:
             time.sleep(5)
@@ -269,40 +271,51 @@ def spikes(log):
 
 
 def check(session, tag):
-    runs = [("tests/switch/m10-check.cfg", f"check-route-{tag}", False),
-            ("tests/switch/m10-fault-save.cfg", f"check-savecut-{tag}", False),
-            ("tests/switch/m10-fault-save-after.cfg", f"check-saveafter-{tag}", True)]
+    runs = [("tests/switch/m10-check.cfg", f"check-route-{tag}", False, None),
+            ("tests/switch/m10-fault-save.cfg", f"check-savecut-{tag}", False, "[fault] save cut"),
+            ("tests/switch/m10-fault-save-after.cfg", f"check-saveafter-{tag}", True, None)]
     out = []
-    for config, label, keep in runs:
+    passed = 0
+    for config, label, keep, expected in runs:
         if not wait_ftp(session):
             out.append(f"{label}: the console did not come back; stopped")
             break
-        ok = m06.game(session, config, label, None, keep)
+        ok = m06.game(session, config, label, None, keep, expect_failure=expected)
         log_path = session.evidence / f"{label}-gtavcs.log"
         if not log_path.exists():
             log_path = session.evidence / f"{label}-gtavcs.txt"
         log = log_path.read_text(errors="replace") if log_path.exists() else ""
-        out.append(f"== {label}: {'PASS' if ok else 'FAIL'} (the session's verdict)")
+        details = []
         exit_lines = [l for l in log.splitlines() if re.search(r"\[core\] orderly stop|closing the audio|audio closed|did not "
                                                                    r"close|SDL_Quit skipped|\[shutdown\]|\[fault\] save cut", l)]
-        out += ["  " + l[:160] for l in exit_lines]
-        if "route" in label:
-            route(session, label, 90, 290)
-            out += ["  " + l for l in (session.evidence / f"{label}-route.txt").read_text().splitlines()[2:]
-                    if l.startswith(("incomplete", "game frames:", "  over 40 ms:", "  audio underruns"))]
-            out += ["  " + l for l in spikes(log)]
+        details += ["  " + l[:160] for l in exit_lines]
+        if config.endswith("/m10-check.cfg"):
+            window_complete = route(session, label, 90, 290)
+            details += ["  " + l for l in (session.evidence / f"{label}-route.txt").read_text().splitlines()[2:]
+                        if l.startswith(("incomplete", "game frames:", "  over 40 ms:", "  audio underruns"))]
+            details += ["  " + l for l in spikes(log)]
             faults = [l for l in log.splitlines() if l.startswith("[fault] texture")]
-            out.append(f"  texture creations refused: {len(faults)}; GL error lines: {len(re.findall(r'gl errors [1-9]', log))}")
+            errors = re.findall(r"gl errors [1-9]", log)
+            details.append(f"  texture creations refused: {len(faults)}; GL error lines: {len(errors)}")
+            ok = ok and window_complete and len(faults) == 15 and not errors
         else:
-            out += ["  " + l[:160] for l in log.splitlines() if l.startswith("[MC]") or "VCS_TEST_SAVE" in l
-                    or l.startswith("[test-save]") or "save" in l.lower() and l.startswith("[vcs")][:20]
-        if not ok and "savecut" not in label:
-            out.append("  (stopping: a launch did not end cleanly)")
+            details += ["  " + l[:160] for l in log.splitlines() if l.startswith("[MC]") or "VCS_TEST_SAVE" in l
+                        or l.startswith("[test-save]") or "save" in l.lower() and l.startswith("[vcs")][:20]
+            if keep:
+                card = session.evidence / f"userdata-after-{label}.txt"
+                tree = card.read_text() if card.is_file() else ""
+                slot = re.search(r"^.*?/tests/m10-fault-save/mc0/BASLUS-21590GTA40001/1 [^\t\n]+\t98304$", tree, re.M)
+                details.append(f"  recovered slot 1 file has the expected size: {bool(slot)}")
+                ok = ok and bool(slot)
+        out.append(f"== {label}: {'PASS' if ok else 'FAIL'}")
+        out.extend(details)
+        if not ok:
             break
+        passed += 1
     text = "\n".join(out) + "\n"
     (session.evidence / f"check-{tag}.txt").write_text(text)
     print(text)
-    return True
+    return passed == len(runs)
 
 
 def main():

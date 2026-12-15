@@ -368,6 +368,34 @@ void checkRejections(Fixture &fixture) {
 }
 }
 
+int runFolderDiscFaultTest(bool persistent) {
+    failures = 0;
+    Fixture fixture;
+    std::string error;
+    if (!buildFixture(fixture, "folder-disc-fault-fixture"))
+        return 1;
+    auto disc = FolderDisc::load(fixture.root, error);
+    uint32_t lsn = 0, size = 0;
+    bool directory = false;
+    if (!disc || !disc->findFile("F2.BIN", lsn, size, directory))
+        return 1;
+
+    std::string unreadable;
+    if (persistent) {
+        std::vector<uint8_t> buffer(size, 0xff);
+        expect(!disc->readBytes(uint64_t(lsn) * kSector, size, buffer.data()), "persistent read fails");
+        expect(buffer == std::vector<uint8_t>(size), "persistent failure clears the entire destination");
+        expect(folderDiscUnreadable(unreadable) && unreadable == fixture.root + "/F2.BIN",
+               "persistent failure names the unreadable game file");
+    } else {
+        expect(rangeMatches(*disc, fixture, uint64_t(lsn) * kSector, size), "retry returns the full matching data");
+        expect(!folderDiscUnreadable(unreadable), "successful retry leaves the fatal error clear");
+    }
+    if (!failures)
+        std::printf("PASS folder disc: %s read fault\n", persistent ? "persistent" : "transient");
+    return failures;
+}
+
 int runFolderDiscTests() {
     failures=0;
     Fixture fixture;

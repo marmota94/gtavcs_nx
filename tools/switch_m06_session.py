@@ -121,7 +121,7 @@ def restore_sd(session):
     return True
 
 
-def game(session, config, label, prompt, keep_card, settings=None):
+def game(session, config, label, prompt, keep_card, settings=None, expect_failure=None):
     m04.NRO_LOCAL = ROOT / "build/m04/private/gtavcs.nro"
     text = Path(config).read_text()
     profile = m04.profile_of(text)
@@ -148,7 +148,7 @@ def game(session, config, label, prompt, keep_card, settings=None):
     ftp.quit()
     if settings:
         m04.put(session, Path(settings).read_bytes(), f"{folder}/vcs.ini")
-    ok = m04.game(session, config, prompt, None)
+    ok = m04.game(session, config, prompt, expect_failure)
     # m04.game names repeated runs label-2, label-3, ...: find the label it used from the newest log
     logs = sorted(session.evidence.glob(f"{Path(config).stem}*-gtavcs.log"), key=lambda p: p.stat().st_mtime)
     used = logs[-1].name[: -len("-gtavcs.log")] if logs else Path(config).stem

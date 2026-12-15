@@ -2,8 +2,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
-from switch_m10_session import route
+from switch_m10_session import check, route
 
 
 class RouteReportTests(unittest.TestCase):
@@ -35,3 +36,34 @@ class RouteReportTests(unittest.TestCase):
             self.assertIn("max sampled queue 4, last counters 9 deferred / 7 draws skipped", text)
             self.assertFalse(route(session, "busy", 90, 390))
             self.assertIn("incomplete measurement window", report.read_text())
+
+    def test_combined_check_requires_every_stage(self):
+        cases = (
+            ("complete", True, (True, True, True), 15, True, 3, True),
+            ("offline", False, (), 15, True, 0, False),
+            ("incomplete window", True, (True,), 15, False, 1, False),
+            ("missing texture refusals", True, (True,), 14, True, 1, False),
+            ("missing save cut", True, (True, False), 15, True, 2, False),
+            ("missing recovered save", True, (True, True, True), 15, True, 3, False),
+        )
+        for name, online, launches, faults, window, count, expected in cases:
+            with self.subTest(name), TemporaryDirectory() as directory:
+                evidence = Path(directory)
+                session = SimpleNamespace(evidence=evidence, say=lambda line: None)
+                (evidence / "check-route-test-gtavcs.log").write_text("[fault] texture\n" * faults)
+                (evidence / "check-route-test-route.txt").touch()
+                if name == "complete":
+                    (evidence / "userdata-after-check-saveafter-test.txt").write_text(
+                        "/switch/gtavcs_nx/gamefolder/userdata/tests/m10-fault-save/mc0/"
+                        "BASLUS-21590GTA40001/1 Fort Baxter\t98304\n"
+                    )
+                with (
+                    patch("switch_m10_session.wait_ftp", return_value=online),
+                    patch("switch_m10_session.m06.game", side_effect=launches) as game,
+                    patch("switch_m10_session.route", return_value=window),
+                    patch("builtins.print"),
+                ):
+                    self.assertEqual(check(session, "test"), expected)
+                    self.assertEqual(game.call_count, count)
+                    if count >= 2:
+                        self.assertEqual(game.call_args_list[1].kwargs["expect_failure"], "[fault] save cut")
