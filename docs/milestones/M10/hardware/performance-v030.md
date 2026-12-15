@@ -126,3 +126,30 @@ The first timed-mission probe started from the early-story test card. After the 
 mission 59, guest frames and game time stopped advancing at the 40 s checkpoint while the host
 loop kept running. The launch still exited at 150 s. The later cap changes and audio callback
 activity from that launch do not establish timed gameplay or mission cadence.
+
+## Seeded timed-mission retry, 2026-12-15
+
+The original sys-clk configuration was restored byte for byte before this retry. It used an isolated
+copy of the post–first mission card, the `9da537bf` NRO, 4:3 at 1x internal and 1280×720 handheld
+output. The mission `Hose the Hoes` ran its girls' countdown. The sequence used the ordinary limiter
+at caps of 25, 30 and 60. There was no forced guest time step.
+
+| Configured cap | Actual game flips/s | Guest seconds / wall seconds | Applied countdown units per guest second |
+|---|---:|---:|---:|
+| 25 | 21.97 | 29.6 / 29.994 | 1.209 |
+| 30 | 18.54 | 18.9 / 19.999 | 1.232 |
+| 60, varying under load | 18.25 | 22.9 / 24.988 | 1.240 |
+
+Game flips and elapsed clocks use rig samples inside each cap phase. The countdown rates come from
+the mission's `[script-timing]` rows and are close to the upstream PS2 reference of 1.2 units per
+guest second. The 25 and 30 caps fell short of their requested actual rates during this mission.
+Long-pressing Capture saved four private Switch A/V clips of roughly 27–30 s, including the mission
+intro and countdown. Each clip had non-silent 48 kHz stereo audio, with audio and video stream
+durations within 19 ms of each other. This measures the captured stream durations. Speech/effects
+synchronization at verified 25 and 30 gameplay fps remains open.
+
+The subsequent seeded 720p outdoor attempt returned to Sphaira, but FTP could no longer read
+the game log, boot log or result file. Sphaira showed the microSD at 0.0 GB. FTP acknowledged
+`NOOP` while read-only listings of `/switch`, the game folder and `/config/sys-clk` failed with
+I/O errors. This launch has no recoverable performance evidence. The 1080p outdoor attempt
+and the fault batch were left pending when the storage fault appeared.
