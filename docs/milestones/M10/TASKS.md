@@ -1,9 +1,14 @@
 # M10 — Stability, lifecycle and measured performance: task record
 
-Branch `milestone/m10-stability-performance`, cut from main `f4f1c77` (M09 merged). Upstream pin unchanged (`ecf150e`);
-root patches 0001-0013 and, from this milestone, 0014 (`PS2X_HW_WIDE_ALIGN`, diagnosis) and 0015 (the VU0 natives
-through NEON helpers). Scope: [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) (the dock works again: both modes, docked first;
-M16-01's docked work back in M10-13; builds on one core). Hardware records and measurements: [hardware/NOTES.md](hardware/NOTES.md).
+Branch `milestone/m10-stability-performance`, cut from main `f4f1c77` (M09 merged). The hardware runs below used
+v0.2.3 (`ecf150e`). The branch now pins upstream v0.3.0 (`ec20ba4`). Its bounded RSL recordings cache supersedes
+patch 0009. It withdraws a recording's confirmation before erasing it so queued draws can finish safely. For M10-07,
+repeat the soak on v0.3.0 and record both heap measurements and the cache counters (`VCS_RSL_WORLD_LOG=1`).
+Scope and hardware history are in [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) and [hardware/NOTES.md](hardware/NOTES.md).
+Using the same SLUS-21590 disc, v0.3.0 regenerated all 10,386 EE files and the VU output byte for byte against
+the earlier Switch generation. The overlay applies and reverses cleanly. The packed EE tests passed 273,039
+native comparisons with the upstream variable-shift implementation. The Switch uses its existing controller
+snapshot for the new prompt code and joins the prompt atlas worker when the core shuts down.
 
 **Status: in progress. No task is ticked yet.** This file is the working record; it becomes the proof table when the
 tasks close.

@@ -722,6 +722,7 @@ namespace platform
         return false;
     }
     bool gamepadConnected() { return g_padConnected.load(std::memory_order_relaxed); }
+    GamepadFamily gamepadFamily() { return gamepadConnected() ? GamepadFamily::Nintendo : GamepadFamily::None; }
     bool gamepadButton(GamepadButton button) { return g_padButtons[button].load(std::memory_order_relaxed); }
     float gamepadAxis(GamepadAxis axis) { return g_padAxes[axis].load(std::memory_order_relaxed); }
 

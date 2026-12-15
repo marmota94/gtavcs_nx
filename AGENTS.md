@@ -7,8 +7,9 @@ recompilation), using devkitPro/devkitA64 and libnx on Horizon OS. Host work run
 in WSL2 Ubuntu or a Linux Docker container. This workspace initially contained
 only a user-provided ISO; the upstream checkout is now in `upstream/`.
 
-Inspected upstream revision: `ecf150e53f87e4656dfe81eacd922839d952b282`.
-Check that revision before applying the file checklist to a newer checkout.
+Pinned upstream v0.3.0: `ec20ba4feb5acc33d1fd2ca61c2914497977bab1`.
+The original file checklist covers v0.2.3. Use the refreshed discovery inventories
+for the v0.3.0 checkout.
 Read `upstream/AGENTS.md` before editing anything below `upstream/` and preserve
 its documentation, runtime patch markers, numeric accuracy and reference paths.
 
@@ -75,8 +76,8 @@ An experimental NVK route requires a separately pinned driver AND compatible
 SDL backend and hardware feature tests; it is outside the current build.
 deko3d is a possible future backend behind the RHI, after measurements justify it.
 
-Upstream currently uses **SDL3**, D3D11 on Windows and Vulkan on Linux; it has
-no existing OpenGL RHI to switch on. Preserve its API-neutral platform/RHI seams.
+Upstream v0.3.0 uses **SDL3**, D3D11 on Windows, Vulkan on Linux and Metal on macOS.
+The Switch port owns the OpenGL RHI. Preserve its API-neutral platform/RHI seams.
 Implement SDL2 and GL adapters rather than introducing graphics calls into game
 logic. Upstream's HLSL shaders need GLSL equivalents and visual comparison.
 

@@ -1,0 +1,49 @@
+diff --git a/src/game/vcs_prompts.cpp b/src/game/vcs_prompts.cpp
+index 80280a7..1b3b7fe 100644
+--- a/src/game/vcs_prompts.cpp
++++ b/src/game/vcs_prompts.cpp
+@@ -356,6 +356,7 @@ namespace vcs::prompts
+         std::mutex g_atlasMutex;
+         std::shared_ptr<Atlas> g_readyAtlas; // made (main thread's helper), not yet taken by the game thread
+         std::atomic<bool> g_building{false};
++        std::jthread g_atlasWorker;
+         std::string g_requested;             // main thread: the signature last built or being built
+         std::shared_ptr<Atlas> g_atlas;      // game thread: the one the renderer has
+
+@@ -968,7 +969,7 @@ namespace vcs::prompts
+             return;
+         g_requested = signature;
+         g_building.store(true);
+-        std::thread([specs = std::move(specs), cellH, signature = std::move(signature)] {
++        g_atlasWorker = std::jthread([specs = std::move(specs), cellH, signature = std::move(signature)] {
+             const auto start = std::chrono::steady_clock::now();
+             auto atlas = buildAtlas(specs, cellH, signature);
+             std::fprintf(stderr, "[prompts] glyph atlas: %zu glyphs, %u x %u, glyphs %d px high (%.0f ms)\n", specs.size(),
+@@ -992,7 +993,13 @@ namespace vcs::prompts
+                 g_readyAtlas = std::move(atlas);
+             }
+             g_building.store(false);
+-        }).detach();
++        });
++    }
++
++    void joinAtlasWorker()
++    {
++        if (g_atlasWorker.joinable())
++            g_atlasWorker.join();
+     }
+
+     void onFrameKick(uint8_t *rdram)
+diff --git a/src/game/vcs_prompts.h b/src/game/vcs_prompts.h
+index f65dc67..a636c15 100644
+--- a/src/game/vcs_prompts.h
++++ b/src/game/vcs_prompts.h
+@@ -18,6 +18,8 @@ namespace vcs::prompts
+     void install(PS2Runtime &runtime);
+     // Main thread, each host frame: the glyph atlas made again when the window's size or the bindings change.
+     void onHostFrame();
++    // Main thread, after the last host frame, before process teardown.
++    void joinAtlasWorker();
+     // Game thread, at the frame kick: the glyph set for the device, the font's glyph table, this frame's glyphs to the
+     // renderer.
+     void onFrameKick(uint8_t *rdram);

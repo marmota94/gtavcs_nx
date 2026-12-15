@@ -62,16 +62,26 @@
   {
     "file": "src/debug/crash.cpp",
     "line": 23,
-    "include": "ucontext.h"
-  },
-  {
-    "file": "src/debug/crash.cpp",
-    "line": 24,
     "include": "unistd.h"
   },
   {
     "file": "src/debug/crash.cpp",
     "line": 25,
+    "include": "pthread.h"
+  },
+  {
+    "file": "src/debug/crash.cpp",
+    "line": 26,
+    "include": "sys/ucontext.h"
+  },
+  {
+    "file": "src/debug/crash.cpp",
+    "line": 28,
+    "include": "ucontext.h"
+  },
+  {
+    "file": "src/debug/crash.cpp",
+    "line": 29,
     "include": "sys/syscall.h"
   },
   {
@@ -288,6 +298,31 @@
     "file": "src/debug/profiler.cpp",
     "line": 33,
     "include": "sys/syscall.h"
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 35,
+    "include": "cxxabi.h"
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 36,
+    "include": "dlfcn.h"
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 37,
+    "include": "mach/mach.h"
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 38,
+    "include": "pthread.h"
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 39,
+    "include": "unistd.h"
   },
   {
     "file": "src/debug/rig.cpp",
@@ -552,11 +587,16 @@
   {
     "file": "src/debug/selftest.cpp",
     "line": 13,
+    "include": "utility"
+  },
+  {
+    "file": "src/debug/selftest.cpp",
+    "line": 14,
     "include": "vector"
   },
   {
     "file": "src/debug/selftest.cpp",
-    "line": 15,
+    "line": 16,
     "include": "runtime/gs/gs_cpu_backend.h"
   },
   {
@@ -871,7 +911,7 @@
   },
   {
     "file": "src/game/vcs_carcam.h",
-    "line": 7,
+    "line": 8,
     "include": "cstdint"
   },
   {
@@ -933,6 +973,126 @@
     "file": "src/game/vcs_display.h",
     "line": 4,
     "include": "cstdint"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 20,
+    "include": "game/vcs_driveby.h"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 22,
+    "include": "ps2_runtime.h"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 23,
+    "include": "ps2_runtime_macros.h"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 24,
+    "include": "runtime/ps2_control.h"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 25,
+    "include": "settings/settings.h"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 27,
+    "include": "atomic"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 28,
+    "include": "cstdio"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 29,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 30,
+    "include": "cstring"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 31,
+    "include": "string"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 44,
+    "include": "game/vcs_effects_timing.h"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 46,
+    "include": "game/vcs_framerate.h"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 47,
+    "include": "game/vcs_particle_timing.h"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 48,
+    "include": "ps2_runtime.h"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 49,
+    "include": "runtime/gs/gs_hw.h"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 50,
+    "include": "settings/settings.h"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 51,
+    "include": "ps2_runtime_macros.h"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 53,
+    "include": "algorithm"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 54,
+    "include": "atomic"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 55,
+    "include": "cmath"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 56,
+    "include": "cstdio"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 57,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 58,
+    "include": "cstring"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 59,
+    "include": "vector"
   },
   {
     "file": "src/game/vcs_framerate.cpp",
@@ -1180,6 +1340,61 @@
     "include": "cstdint"
   },
   {
+    "file": "src/game/vcs_glyph_art.cpp",
+    "line": 3,
+    "include": "game/vcs_glyph_art.h"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.cpp",
+    "line": 5,
+    "include": "platform/platform.h"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.cpp",
+    "line": 7,
+    "include": "algorithm"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.cpp",
+    "line": 8,
+    "include": "cctype"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.cpp",
+    "line": 9,
+    "include": "cmath"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.cpp",
+    "line": 10,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.cpp",
+    "line": 11,
+    "include": "map"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.cpp",
+    "line": 12,
+    "include": "sstream"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.cpp",
+    "line": 13,
+    "include": "vector"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.h",
+    "line": 9,
+    "include": "cstdint"
+  },
+  {
+    "file": "src/game/vcs_glyph_art.h",
+    "line": 10,
+    "include": "string"
+  },
+  {
     "file": "src/game/vcs_hle_world.cpp",
     "line": 11,
     "include": "runtime/ps2_hle_survey.h"
@@ -1226,57 +1441,62 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 21,
-    "include": "immintrin.h"
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
     "line": 22,
-    "include": "chrono"
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 23,
-    "include": "cfenv"
+    "include": "sse2neon.h"
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
     "line": 24,
-    "include": "cmath"
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 25,
-    "include": "cstdio"
+    "include": "immintrin.h"
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
     "line": 26,
-    "include": "cstdlib"
+    "include": "chrono"
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
     "line": 27,
-    "include": "cstring"
+    "include": "cfenv"
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
     "line": 28,
-    "include": "map"
+    "include": "cmath"
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
     "line": 29,
-    "include": "string"
+    "include": "cstdio"
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
     "line": 30,
-    "include": "vector"
+    "include": "cstdlib"
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
     "line": 31,
+    "include": "cstring"
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 32,
+    "include": "map"
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 33,
+    "include": "string"
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 34,
+    "include": "vector"
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 35,
     "include": "runtime/ps2_host_std.h"
   },
   {
@@ -1660,6 +1880,51 @@
     "include": "libswscale/swscale.h"
   },
   {
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 15,
+    "include": "game/vcs_music_timing.h"
+  },
+  {
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 17,
+    "include": "game/vcs_framerate.h"
+  },
+  {
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 18,
+    "include": "ps2_runtime.h"
+  },
+  {
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 19,
+    "include": "ps2_runtime_macros.h"
+  },
+  {
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 21,
+    "include": "algorithm"
+  },
+  {
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 22,
+    "include": "cmath"
+  },
+  {
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 23,
+    "include": "cstdio"
+  },
+  {
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 24,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 25,
+    "include": "cstring"
+  },
+  {
     "file": "src/game/vcs_overrides.cpp",
     "line": 7,
     "include": "game_overrides.h"
@@ -1702,192 +1967,422 @@
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 15,
-    "include": "game/vcs_framerate.h"
+    "include": "game/vcs_driveby.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 16,
-    "include": "game/vcs_movie.h"
+    "include": "game/vcs_framerate.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 17,
-    "include": "game/vcs_input.h"
+    "include": "game/vcs_movie.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 18,
-    "include": "game/vcs_volume.h"
+    "include": "game/vcs_input.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 19,
-    "include": "game/vcs_script_timing.h"
+    "include": "game/vcs_volume.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 20,
-    "include": "game/vcs_physics_timing.h"
+    "include": "game/vcs_world_detail.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 21,
-    "include": "game/vcs_inflate.h"
+    "include": "game/vcs_script_fixes.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 22,
-    "include": "game/vcs_sound.h"
+    "include": "game/vcs_script_timing.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 23,
-    "include": "game/vcs_stream.h"
+    "include": "game/vcs_effects_timing.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 24,
-    "include": "game/vcs_aim.h"
+    "include": "game/vcs_particle_timing.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 25,
-    "include": "game/vcs_carcam.h"
+    "include": "game/vcs_physics_timing.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 26,
-    "include": "game/vcs_freecam.h"
+    "include": "game/vcs_music_timing.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 27,
-    "include": "game/vcs_frontend.h"
+    "include": "game/vcs_inflate.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 28,
-    "include": "game/vcs_hud.h"
+    "include": "game/vcs_sound.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 29,
-    "include": "game/vcs_rsl_native.h"
+    "include": "game/vcs_stream.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 30,
-    "include": "game/vcs_rsl_world.h"
+    "include": "game/vcs_aim.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 31,
-    "include": "ps2_runtime.h"
+    "include": "game/vcs_carcam.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 32,
-    "include": "ps2_runtime_macros.h"
+    "include": "game/vcs_freecam.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 33,
-    "include": "runtime/ps2_perf.h"
+    "include": "game/vcs_frontend.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 34,
-    "include": "ps2_recompiled_functions.h"
+    "include": "game/vcs_hud.h"
+  },
+  {
+    "file": "src/game/vcs_overrides.cpp",
+    "line": 35,
+    "include": "game/vcs_prompts.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 36,
-    "include": "chrono"
+    "include": "game/vcs_rsl_native.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 37,
-    "include": "cstdint"
+    "include": "game/vcs_rsl_world.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 38,
-    "include": "cstdio"
+    "include": "ps2_runtime.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 39,
-    "include": "cstdlib"
+    "include": "ps2_runtime_macros.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 40,
-    "include": "cstring"
+    "include": "runtime/ps2_perf.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 41,
-    "include": "utility"
-  },
-  {
-    "file": "src/game/vcs_overrides.cpp",
-    "line": 42,
-    "include": "map"
+    "include": "ps2_recompiled_functions.h"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 43,
-    "include": "mutex"
+    "include": "chrono"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 44,
-    "include": "tuple"
+    "include": "cstdint"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 45,
-    "include": "iostream"
+    "include": "cstdio"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
     "line": 46,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/game/vcs_overrides.cpp",
+    "line": 47,
+    "include": "cstring"
+  },
+  {
+    "file": "src/game/vcs_overrides.cpp",
+    "line": 48,
+    "include": "utility"
+  },
+  {
+    "file": "src/game/vcs_overrides.cpp",
+    "line": 49,
+    "include": "map"
+  },
+  {
+    "file": "src/game/vcs_overrides.cpp",
+    "line": 50,
+    "include": "mutex"
+  },
+  {
+    "file": "src/game/vcs_overrides.cpp",
+    "line": 51,
+    "include": "tuple"
+  },
+  {
+    "file": "src/game/vcs_overrides.cpp",
+    "line": 52,
+    "include": "iostream"
+  },
+  {
+    "file": "src/game/vcs_overrides.cpp",
+    "line": 53,
     "include": "runtime/ps2_host_std.h"
   },
   {
-    "file": "src/game/vcs_physics_timing.cpp",
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 22,
+    "include": "game/vcs_particle_timing.h"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 24,
+    "include": "game/vcs_framerate.h"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 25,
+    "include": "ps2_runtime.h"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 26,
+    "include": "ps2_runtime_macros.h"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 28,
+    "include": "algorithm"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 29,
+    "include": "atomic"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
     "line": 30,
+    "include": "cmath"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 31,
+    "include": "cstdio"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 32,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 33,
+    "include": "cstring"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 34,
+    "include": "unordered_map"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 35,
+    "include": "vector"
+  },
+  {
+    "file": "src/game/vcs_physics_timing.cpp",
+    "line": 48,
     "include": "game/vcs_physics_timing.h"
   },
   {
     "file": "src/game/vcs_physics_timing.cpp",
-    "line": 32,
+    "line": 50,
     "include": "game/vcs_framerate.h"
   },
   {
     "file": "src/game/vcs_physics_timing.cpp",
-    "line": 33,
+    "line": 51,
     "include": "ps2_runtime.h"
   },
   {
     "file": "src/game/vcs_physics_timing.cpp",
-    "line": 34,
+    "line": 52,
     "include": "ps2_runtime_macros.h"
   },
   {
     "file": "src/game/vcs_physics_timing.cpp",
-    "line": 36,
+    "line": 54,
+    "include": "algorithm"
+  },
+  {
+    "file": "src/game/vcs_physics_timing.cpp",
+    "line": 55,
     "include": "cstdio"
   },
   {
     "file": "src/game/vcs_physics_timing.cpp",
-    "line": 37,
+    "line": 56,
     "include": "cstdlib"
   },
   {
     "file": "src/game/vcs_physics_timing.cpp",
-    "line": 38,
+    "line": 57,
     "include": "cstring"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 26,
+    "include": "game/vcs_prompts.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 28,
+    "include": "game/vcs_frontend.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 29,
+    "include": "game/vcs_glyph_art.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 30,
+    "include": "game/vcs_input.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 31,
+    "include": "platform/platform.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 32,
+    "include": "ps2_runtime.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 33,
+    "include": "ps2_runtime_macros.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 34,
+    "include": "runtime/gs/gs_hw.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 35,
+    "include": "runtime/ps2_control.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 36,
+    "include": "runtime/ps2_render_worker.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 37,
+    "include": "settings/settings.h"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 39,
+    "include": "algorithm"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 40,
+    "include": "atomic"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 41,
+    "include": "chrono"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 42,
+    "include": "cmath"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 43,
+    "include": "cstdio"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 44,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 45,
+    "include": "cstring"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 46,
+    "include": "map"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 47,
+    "include": "memory"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 48,
+    "include": "mutex"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 49,
+    "include": "string"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 50,
+    "include": "thread"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 51,
+    "include": "unordered_map"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 52,
+    "include": "vector"
+  },
+  {
+    "file": "src/game/vcs_prompts.h",
+    "line": 7,
+    "include": "cstdint"
   },
   {
     "file": "src/game/vcs_rsl_native.cpp",
@@ -1987,52 +2482,52 @@
   {
     "file": "src/game/vcs_rsl_world.cpp",
     "line": 13,
-    "include": "immintrin.h"
-  },
-  {
-    "file": "src/game/vcs_rsl_world.cpp",
-    "line": 14,
     "include": "atomic"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 15,
+    "line": 14,
     "include": "chrono"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 16,
+    "line": 15,
     "include": "cstdio"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 17,
+    "line": 16,
     "include": "cstdlib"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 18,
+    "line": 17,
     "include": "cstring"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 19,
+    "line": 18,
     "include": "map"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 20,
+    "line": 19,
     "include": "memory"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 21,
+    "line": 20,
     "include": "mutex"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 22,
+    "line": 21,
     "include": "unordered_map"
+  },
+  {
+    "file": "src/game/vcs_rsl_world.cpp",
+    "line": 22,
+    "include": "unordered_set"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
@@ -2058,6 +2553,46 @@
     "file": "src/game/vcs_rsl_world.h",
     "line": 66,
     "include": "cstdint"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 21,
+    "include": "game/vcs_script_fixes.h"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 23,
+    "include": "debug/rig.h"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 24,
+    "include": "game/vcs_framerate.h"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 25,
+    "include": "ps2_runtime.h"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 26,
+    "include": "ps2_runtime_macros.h"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 28,
+    "include": "cstdio"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 29,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 30,
+    "include": "cstring"
   },
   {
     "file": "src/game/vcs_script_timing.cpp",
@@ -2525,6 +3060,76 @@
     "include": "cstring"
   },
   {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 31,
+    "include": "game/vcs_world_detail.h"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 33,
+    "include": "game/vcs_display.h"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 34,
+    "include": "ps2_runtime.h"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 35,
+    "include": "ps2_runtime_macros.h"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 36,
+    "include": "runtime/ps2_control.h"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 37,
+    "include": "settings/settings.h"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 39,
+    "include": "algorithm"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 40,
+    "include": "atomic"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 41,
+    "include": "cmath"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 42,
+    "include": "cstdio"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 43,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 44,
+    "include": "cstring"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 45,
+    "include": "string"
+  },
+  {
+    "file": "src/game/vcs_world_detail.h",
+    "line": 4,
+    "include": "cstdint"
+  },
+  {
     "file": "src/main.cpp",
     "line": 10,
     "include": "ps2_runtime.h"
@@ -2597,141 +3202,166 @@
   {
     "file": "src/main.cpp",
     "line": 25,
-    "include": "game/vcs_framerate.h"
+    "include": "game/vcs_driveby.h"
   },
   {
     "file": "src/main.cpp",
     "line": 26,
-    "include": "game/vcs_movie.h"
+    "include": "game/vcs_effects_timing.h"
   },
   {
     "file": "src/main.cpp",
     "line": 27,
-    "include": "game/vcs_hud.h"
+    "include": "game/vcs_framerate.h"
   },
   {
     "file": "src/main.cpp",
     "line": 28,
-    "include": "game/vcs_input.h"
+    "include": "game/vcs_movie.h"
   },
   {
     "file": "src/main.cpp",
     "line": 29,
-    "include": "game/vcs_volume.h"
+    "include": "game/vcs_hud.h"
   },
   {
     "file": "src/main.cpp",
     "line": 30,
-    "include": "platform/platform.h"
+    "include": "game/vcs_input.h"
   },
   {
     "file": "src/main.cpp",
     "line": 31,
-    "include": "render/presenter.h"
+    "include": "game/vcs_prompts.h"
   },
   {
     "file": "src/main.cpp",
     "line": 32,
-    "include": "rhi/rhi.h"
+    "include": "game/vcs_volume.h"
   },
   {
     "file": "src/main.cpp",
     "line": 33,
-    "include": "settings/settings.h"
+    "include": "game/vcs_world_detail.h"
   },
   {
     "file": "src/main.cpp",
     "line": 34,
-    "include": "ui/settings_menu.h"
+    "include": "platform/platform.h"
   },
   {
     "file": "src/main.cpp",
     "line": 35,
-    "include": "ui/trainer_menu.h"
+    "include": "render/presenter.h"
   },
   {
     "file": "src/main.cpp",
     "line": 36,
-    "include": "runtime/ps2_audio_out.h"
+    "include": "rhi/rhi.h"
   },
   {
     "file": "src/main.cpp",
     "line": 37,
-    "include": "runtime/ps2_control.h"
+    "include": "settings/settings.h"
   },
   {
     "file": "src/main.cpp",
     "line": 38,
-    "include": "util/sha1.h"
+    "include": "ui/settings_menu.h"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 39,
+    "include": "ui/trainer_menu.h"
   },
   {
     "file": "src/main.cpp",
     "line": 40,
-    "include": "imgui.h"
+    "include": "runtime/ps2_audio_out.h"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 41,
+    "include": "runtime/ps2_control.h"
   },
   {
     "file": "src/main.cpp",
     "line": 42,
-    "include": "algorithm"
-  },
-  {
-    "file": "src/main.cpp",
-    "line": 43,
-    "include": "cfloat"
+    "include": "util/sha1.h"
   },
   {
     "file": "src/main.cpp",
     "line": 44,
-    "include": "chrono"
-  },
-  {
-    "file": "src/main.cpp",
-    "line": 45,
-    "include": "cmath"
-  },
-  {
-    "file": "src/main.cpp",
-    "line": 46,
-    "include": "cstdio"
+    "include": "imgui.h"
   },
   {
     "file": "src/main.cpp",
     "line": 47,
-    "include": "cstdlib"
-  },
-  {
-    "file": "src/main.cpp",
-    "line": 48,
-    "include": "ctime"
-  },
-  {
-    "file": "src/main.cpp",
-    "line": 49,
-    "include": "filesystem"
+    "include": "mach-o/dyld.h"
   },
   {
     "file": "src/main.cpp",
     "line": 50,
-    "include": "fstream"
+    "include": "algorithm"
   },
   {
     "file": "src/main.cpp",
     "line": 51,
-    "include": "iostream"
+    "include": "cfloat"
   },
   {
     "file": "src/main.cpp",
     "line": 52,
-    "include": "string"
+    "include": "chrono"
   },
   {
     "file": "src/main.cpp",
     "line": 53,
-    "include": "vector"
+    "include": "cmath"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 54,
+    "include": "cstdio"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 55,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 56,
+    "include": "ctime"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 57,
+    "include": "filesystem"
   },
   {
     "file": "src/main.cpp",
     "line": 58,
+    "include": "fstream"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 59,
+    "include": "iostream"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 60,
+    "include": "string"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 61,
+    "include": "vector"
+  },
+  {
+    "file": "src/main.cpp",
+    "line": 66,
     "include": "windows.h"
   },
   {
@@ -2762,66 +3392,71 @@
   {
     "file": "src/platform/platform_sdl3.cpp",
     "line": 7,
-    "include": "imgui.h"
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 8,
-    "include": "imgui_impl_sdl3.h"
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 9,
-    "include": "zlib.h"
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 11,
-    "include": "algorithm"
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 12,
-    "include": "array"
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 13,
-    "include": "cmath"
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 14,
-    "include": "atomic"
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 15,
-    "include": "chrono"
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 16,
-    "include": "cstdio"
+    "include": "SDL3/SDL_metal.h"
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
     "line": 17,
-    "include": "cstdlib"
+    "include": "imgui.h"
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
     "line": 18,
-    "include": "cstring"
+    "include": "imgui_impl_sdl3.h"
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
     "line": 19,
+    "include": "zlib.h"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 21,
+    "include": "algorithm"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 22,
+    "include": "array"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 23,
+    "include": "cmath"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 24,
+    "include": "atomic"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 25,
+    "include": "chrono"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 26,
+    "include": "cstdio"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 27,
+    "include": "cstdlib"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 28,
+    "include": "cstring"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 29,
     "include": "mutex"
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 20,
+    "line": 30,
     "include": "vector"
   },
   {
@@ -3220,6 +3855,201 @@
     "include": "spirv/gs_draw_ps6_dual_noz.h"
   },
   {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 89,
+    "include": "msl/gs_draw_vs.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 90,
+    "include": "msl/gs_world_vs.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 91,
+    "include": "msl/gs_lit_vs.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 92,
+    "include": "msl/gs_draw_ps0.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 93,
+    "include": "msl/gs_draw_ps0_dual.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 94,
+    "include": "msl/gs_draw_ps1.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 95,
+    "include": "msl/gs_draw_ps1_dual.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 96,
+    "include": "msl/gs_draw_ps2.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 97,
+    "include": "msl/gs_draw_ps2_dual.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 98,
+    "include": "msl/gs_draw_ps3.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 99,
+    "include": "msl/gs_draw_ps3_dual.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 100,
+    "include": "msl/gs_draw_ps4.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 101,
+    "include": "msl/gs_draw_ps4_dual.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 102,
+    "include": "msl/gs_draw_ps5.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 103,
+    "include": "msl/gs_draw_ps5_dual.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 104,
+    "include": "msl/gs_draw_ps6.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 105,
+    "include": "msl/gs_draw_ps6_dual.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 106,
+    "include": "msl/gs_quad_vs.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 107,
+    "include": "msl/gs_blit_ps.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 108,
+    "include": "msl/gs_fill_color_ps.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 109,
+    "include": "msl/gs_fill_depth_ps.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 110,
+    "include": "msl/present_vs.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 111,
+    "include": "msl/present_ps.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 112,
+    "include": "msl/ui_vs.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 113,
+    "include": "msl/ui_ps.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 114,
+    "include": "msl/gs_draw_ps0_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 115,
+    "include": "msl/gs_draw_ps0_dual_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 116,
+    "include": "msl/gs_draw_ps1_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 117,
+    "include": "msl/gs_draw_ps1_dual_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 118,
+    "include": "msl/gs_draw_ps2_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 119,
+    "include": "msl/gs_draw_ps2_dual_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 120,
+    "include": "msl/gs_draw_ps3_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 121,
+    "include": "msl/gs_draw_ps3_dual_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 122,
+    "include": "msl/gs_draw_ps4_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 123,
+    "include": "msl/gs_draw_ps4_dual_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 124,
+    "include": "msl/gs_draw_ps5_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 125,
+    "include": "msl/gs_draw_ps5_dual_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 126,
+    "include": "msl/gs_draw_ps6_noz.h"
+  },
+  {
+    "file": "src/render/gs_shaders.cpp",
+    "line": 127,
+    "include": "msl/gs_draw_ps6_dual_noz.h"
+  },
+  {
     "file": "src/render/gs_shaders.h",
     "line": 5,
     "include": "rhi/rhi.h"
@@ -3367,7 +4197,7 @@
   {
     "file": "src/rhi/d3d11/rhi_d3d11.cpp",
     "line": 12,
-    "include": "dxgi1_5.h"
+    "include": "dxgi1_6.h"
   },
   {
     "file": "src/rhi/d3d11/rhi_d3d11.cpp",
@@ -3452,6 +4282,11 @@
   {
     "file": "src/rhi/rhi.cpp",
     "line": 5,
+    "include": "initializer_list"
+  },
+  {
+    "file": "src/rhi/rhi.cpp",
+    "line": 6,
     "include": "cstring"
   },
   {
@@ -7570,6 +8405,11 @@
     "include": "memory"
   },
   {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/gs/gs_hw.h",
+    "line": 17,
+    "include": "vector"
+  },
+  {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/gs/gs_texture_page_cache.h",
     "line": 3,
     "include": "array"
@@ -7828,6 +8668,31 @@
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
     "line": 17,
     "include": "type_traits"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 23,
+    "include": "cfenv"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 24,
+    "include": "cstdint"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 25,
+    "include": "functional"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 27,
+    "include": "xmmintrin.h"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 32,
+    "include": "pthread.h"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_iop_native.h",
@@ -8702,6 +9567,11 @@
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
     "line": 19,
+    "include": "sys/stat.h"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 21,
     "include": "sys/stat.h"
   },
   {
@@ -10281,17 +11151,42 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "line": 2,
+    "line": 3,
     "include": "runtime/ps2_host_std.h"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "line": 4,
+    "line": 5,
     "include": "cstdint"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "line": 10,
+    "line": 6,
+    "include": "cstdio"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 7,
+    "include": "cstdlib"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 8,
+    "include": "exception"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 9,
+    "include": "memory"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 11,
+    "include": "pthread/qos.h"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 95,
     "include": "windows.h"
   },
   {
@@ -10752,41 +11647,31 @@
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
     "line": 13,
-    "include": "immintrin.h"
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 14,
     "include": "new"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 15,
+    "line": 14,
     "include": "exception"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 16,
+    "line": 15,
     "include": "mutex"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 17,
+    "line": 16,
     "include": "thread"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 18,
-    "include": "xmmintrin.h"
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 19,
+    "line": 17,
     "include": "cstring"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 20,
+    "line": 18,
     "include": "runtime/ps2_host_std.h"
   },
   {

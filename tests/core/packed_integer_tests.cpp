@@ -135,9 +135,9 @@ static __m128i actual(const Operation &op, __m128i a, __m128i b)
     case Kind::Or: return _mm_or_si128(a,b);
     case Kind::Xor: return _mm_xor_si128(a,b);
     case Kind::AndNot: return _mm_andnot_si128(a,b);
-    case Kind::Shl: return PS2_PSLLVW(a,b);
-    case Kind::Shr: return PS2_PSRLVW(a,b);
-    case Kind::Sar: return PS2_PSRAVW(a,b);
+    case Kind::Shl: return PS2_PSLLVW(b,a);
+    case Kind::Shr: return PS2_PSRLVW(b,a);
+    case Kind::Sar: return PS2_PSRAVW(b,a);
     }
     return a;
 }

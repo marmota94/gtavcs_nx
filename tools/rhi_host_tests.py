@@ -8,7 +8,7 @@ upstream's pinned tags; default build/m02/reference/build/release/_deps). Needs 
 glslangValidator, EGL (Mesa) and a Vulkan driver (lavapipe on a headless host). No game data, no network.
 """
 import argparse
-import json
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -35,7 +35,8 @@ def main():
     ap.add_argument("--no-run", action="store_true")
     a = ap.parse_args()
     out = a.out.resolve()
-    source = ROOT / "build/m05/host-source"
+    series = (ROOT / "patches/upstream/series.json").read_bytes()
+    source = ROOT / ("build/m05/host-source-" + hashlib.sha256(series).hexdigest()[:16])
     prepare(source)
     glslang = shutil.which("glslangValidator")
     if not glslang:

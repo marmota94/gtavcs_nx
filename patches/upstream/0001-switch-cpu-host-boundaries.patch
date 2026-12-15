@@ -1,11 +1,11 @@
 diff --git a/docs/PS2RECOMP_PATCHES.md b/docs/PS2RECOMP_PATCHES.md
-index 96b3bc5..304afea 100644
+index d0144c3..a677915 100644
 --- a/docs/PS2RECOMP_PATCHES.md
 +++ b/docs/PS2RECOMP_PATCHES.md
-@@ -242,3 +242,44 @@ source with a `[gta-recomp]` comment and listed here.
- | `ps2xRuntime/src/lib/ps2_control.cpp` | The control channel's key name `start` is Escape (was Enter): Start's default key since the pause menu took Enter for Cross (`src/game/vcs_frontend.cpp`, DECISIONS.md 2026-11-05) | `press start` keeps meaning the PS2's Start |
- | `ps2xRuntime/src/lib/gs/gs_hw.cpp` | **Fix:** the scissor above 640x448: its edges at `scx0 - o` / `scx1 + 1 - o` in GS units (o = the pixel-centre offset), so a GS pixel stands for the target pixels nearest its sample - the same pixels as before at 1x | They were half a GS pixel to the right / bottom: at 1440p the pause menu's "stats" lost the left edge of its first letter (the label is scissored to its own text, whose first glyph starts half a pixel left of it; game-internals.md 6f) |
- | `ps2xRuntime/src/lib/gs/gs_hw.cpp`, `include/runtime/gs/gs_hw.h`; `src/render/shaders/gs_draw.hlsl` | `gsHwSetTargetFilter(fbp, fbw, mode)`: a minifying, axis-aligned copy of another render target into that target is marked (`HwState::rtFull` 2 with its footprint and extent, `markFiltered`) and, when the mode says so (1 always, 2 with the source above 1x by height), read through a tent over each target pixel's footprint at the source's resolution (`atstArefAfailRt.w` 3, `sampleRtFiltered`, the full shader only; new constants `filterSize` / `filterDest`). Only the target pixels a texel read takes are filtered. Mode 0 draws as before. `nativeFrameCopy` tests `rtFull == 1` now | VCS's car reflections: the reflection map's four taps per ~5 x 3.5 frame pixels make car panels flicker as the camera moves, plainer above 1x (game-internals.md 6g, "Car reflections: Smooth") |
+@@ -253,3 +253,42 @@ source with a `[gta-recomp]` comment and listed here.
+ | `ps2xRuntime/src/lib/ps2_runtime.cpp`, `src/lib/ps2_render_worker.cpp` | MXCSR reads / writes through `ps2x::fpControl`; the game, render worker and GS stage threads are `ps2x::Thread`s with 16 MB stacks | Same |
+ | `ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp` | macOS: card creation times from `st_birthtimespec` | The card's directory order (as Windows / Linux) |
+ | `ps2xRuntime/src/lib/gs/gs_hw.cpp` | early (helper-thread) texture creation on by default with Metal too | A new texture's contents are written in place there |
 +
 +
 +## Switch CPU foundation overlay (M02, 2026-11-08)
@@ -13,8 +13,6 @@ index 96b3bc5..304afea 100644
 +The root Switch port keeps these changes in a maintained patch against the
 +pinned checkout. The desktop defaults remain active unless stated otherwise.
 +
-+- `ps2_render_worker.cpp`: select the existing USE_SSE2NEON boundary rather
-+  than unconditionally including x86 headers; preserve CSR transfer and waits.
 +- `ps2_control.cpp`: parse the same 127.0.0.1 listener address with inet_pton
 +  because libnx/newlib does not define INADDR_LOOPBACK; fail closed on error.
 +- `ps2_runtime.cpp`: optional spike diagnostics report -1 when the host has
@@ -48,10 +46,10 @@ index 96b3bc5..304afea 100644
 +private generated EE contains zero uses of these helper calls; this is a CPU
 +foundation correctness fix, not observed game behavior or a performance claim.
 diff --git a/docs/game-internals.md b/docs/game-internals.md
-index d88f480..2d29632 100644
+index 51d9169..13e724b 100644
 --- a/docs/game-internals.md
 +++ b/docs/game-internals.md
-@@ -2360,3 +2360,12 @@ hidden run (rig `peek` / `poke`, snapshots diffed).
+@@ -3034,3 +3034,12 @@ probes in the game (rig, `worlddetail`).
  - HUD / font / sprite call sites (CHud, CFont, CSprite2d, CSprite) - milestone 3 (2D at the RW level).
  - Sound driver command protocol in full (section 9) - milestone 6.
  - Threads and their priorities.
@@ -110,10 +108,10 @@ index 8442e16..6727728 100644
              void uiShutdown() override {}
  
 diff --git a/third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp b/third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp
-index a2bcb77..2ef2e71 100644
+index ef0cf58..fff4ce5 100644
 --- a/third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp
 +++ b/third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp
-@@ -228,15 +228,15 @@ namespace ps2recomp
+@@ -233,15 +233,15 @@ namespace ps2recomp
          switch (subfunc)
          {
          case PMFHL_LW:
@@ -134,7 +132,7 @@ index a2bcb77..2ef2e71 100644
          default:
              return emitUnhandledInstruction(inst, fmt::format("Unhandled PMFHL instruction: function 0x{:X}", subfunc));
          }
-@@ -249,7 +249,8 @@ namespace ps2recomp
+@@ -254,7 +254,8 @@ namespace ps2recomp
          switch (subfunc)
          {
          case PMFHL_LW:
@@ -145,10 +143,10 @@ index a2bcb77..2ef2e71 100644
              return emitUnhandledInstruction(inst, fmt::format("Unhandled PMTHL instruction: function 0x{:X}", subfunc));
          }
 diff --git a/third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h b/third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h
-index 9f124f4..887eadd 100644
+index b9dea0e..50b90e7 100644
 --- a/third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h
 +++ b/third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h
-@@ -844,11 +844,62 @@ inline __m128i ps2_u64_to_epi64_pair(uint64_t value)
+@@ -832,11 +832,62 @@ inline __m128i ps2_u64_to_epi64_pair(uint64_t value)
      return _mm_set1_epi64x(static_cast<long long>(value));
  }
  
@@ -324,31 +322,8 @@ index a5c408f..3773543 100644
      }
  
      namespace
-diff --git a/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp b/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp
-index be17d96..6349111 100644
---- a/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp
-+++ b/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp
-@@ -10,12 +10,17 @@
- #include <cstdio>
- #include <cstdlib>
- #include <deque>
-+// [gta-recomp] Reuse the runtime's selected intrinsic boundary on ARM.
-+#if defined(USE_SSE2NEON)
-+#include "sse2neon.h"
-+#else
- #include <immintrin.h>
-+#include <xmmintrin.h>
-+#endif
- #include <new>
- #include <exception>
- #include <mutex>
- #include <thread>
--#include <xmmintrin.h>
- #include <cstring>  // [gta-recomp] libstdc++ (Linux) does not bring it in
- #include "runtime/ps2_host_std.h"
- 
 diff --git a/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp b/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp
-index f65093f..f86db78 100644
+index 83a789d..0cfcab7 100644
 --- a/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp
 +++ b/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp
 @@ -3216,10 +3216,14 @@ void PS2Runtime::run()

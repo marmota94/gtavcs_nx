@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "upstream_commit": "ecf150e53f87e4656dfe81eacd922839d952b282",
+  "upstream_commit": "ec20ba4feb5acc33d1fd2ca61c2914497977bab1",
   "scope": "Tracked VCS source + PS2Recomp runtime/IOP/recompiler, supplied function maps, ISO9660 directory metadata",
   "limitations": [
     "Syntactic parsing is not a preprocessed compiler index or call graph",
@@ -9,20 +9,20 @@
     "Archive members and runtime behavior require later asset/runtime validation",
     "No game assets, executable bytes or generated game C++ are emitted"
   ],
-  "source_files": 348,
-  "source_function_definitions": 4687,
-  "function_declarators_including_definition_nodes": 7488,
-  "parser_gap_nodes": 667,
+  "source_files": 364,
+  "source_function_definitions": 4917,
+  "function_declarators_including_definition_nodes": 7768,
+  "parser_gap_nodes": 706,
   "portability_candidates": {
-    "desktop_os": 80,
-    "thread_time": 263,
+    "desktop_os": 83,
+    "thread_time": 284,
     "file_io": 650,
-    "x86_simd": 661,
-    "sdl3": 152,
+    "x86_simd": 644,
+    "sdl3": 170,
     "incomplete_candidate": 25
   },
-  "include_sites": 2315,
-  "build_declaration_starts": 304,
+  "include_sites": 2492,
+  "build_declaration_starts": 353,
   "guest_map_rows": 11216,
   "guest_unique_entry_addresses": 10383,
   "vu_upload_records": 23,

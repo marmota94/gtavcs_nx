@@ -32,6 +32,7 @@
 #include "debug/rig.h"
 #include "debug/selftest.h"
 #include "disc/vcs_disc_id.h"
+#include "game/vcs_prompts.h"
 #include "game/vcs_stream.h"
 #include "game/vcs_trainer.h"
 #include "launcher.h"
@@ -317,6 +318,7 @@ namespace
         core.pending.clear();
         // the stream reader copies from the disc into EE RAM: stop it before the runtime (and RAM) or the disc go
         vcs::stopStreamReader();
+        vcs::prompts::joinAtlasWorker();
         if (core.discMapped)
         {
             ps2_disc::setImage(nullptr);

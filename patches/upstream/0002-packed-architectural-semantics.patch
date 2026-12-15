@@ -1,8 +1,8 @@
 diff --git a/docs/PS2RECOMP_PATCHES.md b/docs/PS2RECOMP_PATCHES.md
-index 304afea..4547166 100644
+index a677915..3a8be8f 100644
 --- a/docs/PS2RECOMP_PATCHES.md
 +++ b/docs/PS2RECOMP_PATCHES.md
-@@ -283,3 +283,24 @@ models distinguish both banks. Architectural cross-check: PCSX2 MMI.cpp PMFHL
+@@ -292,3 +292,24 @@ models distinguish both banks. Architectural cross-check: PCSX2 MMI.cpp PMFHL
  and PMTHL (https://github.com/PCSX2/pcsx2/blob/master/pcsx2/MMI.cpp). The original
  private generated EE contains zero uses of these helper calls; this is a CPU
  foundation correctness fix, not observed game behavior or a performance claim.
@@ -28,10 +28,10 @@ index 304afea..4547166 100644
 +therefore exercise synthetic operands explicitly. Compilation/native results
 +do not establish target execution; the consolidated Switch run remains required.
 diff --git a/docs/game-internals.md b/docs/game-internals.md
-index 2d29632..e037871 100644
+index 13e724b..ee485c7 100644
 --- a/docs/game-internals.md
 +++ b/docs/game-internals.md
-@@ -2369,3 +2369,15 @@ configuration only. It establishes no new guest address or game behavior. The
+@@ -3043,3 +3043,15 @@ configuration only. It establishes no new guest address or game behavior. The
  separate synthetic CPU tests and compile-only generated archive do not boot
  the game, load its main menu or establish scheduler/VU equivalence. See the
  root port's M02 evidence before drawing target-runtime conclusions.
@@ -48,10 +48,10 @@ index 2d29632..e037871 100644
 +that a future dynamically reached program could execute. No new game address
 +or gameplay conclusion is established.
 diff --git a/third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp b/third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp
-index 2ef2e71..c5e88ad 100644
+index fff4ce5..8e1e648 100644
 --- a/third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp
 +++ b/third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp
-@@ -455,8 +455,8 @@ namespace ps2recomp
+@@ -460,8 +460,8 @@ namespace ps2recomp
  
      std::string CodeGenerator::translatePEXEH(const Instruction &inst)
      {
@@ -62,7 +62,7 @@ index 2ef2e71..c5e88ad 100644
                             inst.rd, inst.rt);
      }
  
-@@ -521,8 +521,8 @@ namespace ps2recomp
+@@ -526,8 +526,8 @@ namespace ps2recomp
  
      std::string CodeGenerator::translatePROT3W(const Instruction &inst)
      {
@@ -74,10 +74,10 @@ index 2ef2e71..c5e88ad 100644
      }
  
 diff --git a/third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h b/third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h
-index 887eadd..8d60326 100644
+index 50b90e7..e57cf1b 100644
 --- a/third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h
 +++ b/third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h
-@@ -784,16 +784,48 @@ inline __m128i ps2_ppacb(__m128i rs, __m128i rt)
+@@ -789,8 +789,23 @@ inline __m128i ps2_ppacb(__m128i rs, __m128i rt)
  #define PS2_PPACB(a, b) ps2_ppacb((__m128i)(a), (__m128i)(b))
  
  // Packed Interleave (PINT)
@@ -103,35 +103,7 @@ index 887eadd..8d60326 100644
  
  // Packed Multiply-Add (PMADD)
  #define PS2_PMADDW(a, b) _mm_add_epi32(_mm_mullo_epi32(_mm_shuffle_epi32((__m128i)(a), _MM_SHUFFLE(1, 0, 3, 2)), _mm_shuffle_epi32((__m128i)(b), _MM_SHUFFLE(1, 0, 3, 2))), _mm_mullo_epi32(_mm_shuffle_epi32((__m128i)(a), _MM_SHUFFLE(3, 2, 1, 0)), _mm_shuffle_epi32((__m128i)(b), _MM_SHUFFLE(3, 2, 1, 0))))
- 
- // Packed Variable Shifts
--#define PS2_PSLLVW(a, b) _mm_custom_sllv_epi32((__m128i)(a), (__m128i)(b))
--#define PS2_PSRLVW(a, b) _mm_custom_srlv_epi32((__m128i)(a), (__m128i)(b))
--#define PS2_PSRAVW(a, b) _mm_custom_srav_epi32((__m128i)(a), (__m128i)(b))
-+// [gta-recomp] EE packed variable shifts consume rs word0/2 as counts and rt
-+// word0/2 as data, then sign-extend each shifted word into a 64-bit lane.
-+enum class Ps2PackedWordShift { Left, LogicalRight, ArithmeticRight };
-+inline __m128i ps2_shift_even_words(__m128i rs, __m128i rt, Ps2PackedWordShift mode)
-+{
-+    uint32_t counts[4], data[4]; uint64_t out[2];
-+    std::memcpy(counts, &rs, sizeof(counts)); std::memcpy(data, &rt, sizeof(data));
-+    for (unsigned i = 0; i < 2; ++i) {
-+        const unsigned shift = counts[2*i] & 31u;
-+        const uint32_t source = data[2*i];
-+        uint32_t value = mode == Ps2PackedWordShift::Left ? source << shift : source >> shift;
-+        if (mode == Ps2PackedWordShift::ArithmeticRight && shift && (source & 0x80000000u))
-+            value |= UINT32_MAX << (32u - shift);
-+        out[i] = static_cast<uint64_t>(static_cast<int64_t>(std::bit_cast<int32_t>(value)));
-+    }
-+    __m128i result; std::memcpy(&result, out, sizeof(result)); return result;
-+}
-+#define PS2_PSLLVW(rs, rt) ps2_shift_even_words((__m128i)(rs), (__m128i)(rt), Ps2PackedWordShift::Left)
-+#define PS2_PSRLVW(rs, rt) ps2_shift_even_words((__m128i)(rs), (__m128i)(rt), Ps2PackedWordShift::LogicalRight)
-+#define PS2_PSRAVW(rs, rt) ps2_shift_even_words((__m128i)(rs), (__m128i)(rt), Ps2PackedWordShift::ArithmeticRight)
- 
- inline __m128i _mm_custom_sllv_epi32(__m128i a, __m128i count)
- {
-@@ -1037,9 +1069,10 @@ inline __m128i ps2_qfsrv(__m128i rs, __m128i rt, uint32_t sa)
+@@ -1025,9 +1040,10 @@ inline __m128i ps2_qfsrv(__m128i rs, __m128i rt, uint32_t sa)
  }
  #define PS2_QFSRV(rs, rt, sa) ps2_qfsrv((__m128i)(rs), (__m128i)(rt), (uint32_t)(sa))
  #define PS2_PCPYLD(rs, rt) _mm_unpacklo_epi64(rt, rs)

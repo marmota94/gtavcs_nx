@@ -1,13 +1,13 @@
 {
-  "base_commit": "ecf150e53f87e4656dfe81eacd922839d952b282",
+  "base_commit": "ec20ba4feb5acc33d1fd2ca61c2914497977bab1",
   "patches": [
     {
       "path": "0001-switch-cpu-host-boundaries.patch",
-      "sha256": "f96ff30277c5ad0bd26cc2120aca0e64aa99cac860d3722a595a32d7d6936a52"
+      "sha256": "3f5b73d131f79b14c879e9a8615d1f4765e006f8939845267743e562516c023a"
     },
     {
       "path": "0002-packed-architectural-semantics.patch",
-      "sha256": "079e214444a2908867f941e81dde8757fda8c02d1968bec0cbb1bae10f9b1839"
+      "sha256": "9b57ad95ae79d7158c9ada3303e337d476403563d2681cd55da789dc9c7de362"
     },
     {
       "path": "0003-vu-compiled-numeric-parity.patch",
@@ -27,15 +27,11 @@
     },
     {
       "path": "0007-switch-runtime-boot.patch",
-      "sha256": "f7b53a47e3a71b4c5e0b8decc7e2e9ddb40924731cb14e7d7d1cb207301e26bd"
+      "sha256": "f89dc0b50626ff2e5cc5d72e4f7ceeb9bd040397794e5a05b5b49704d36f97a5"
     },
     {
       "path": "0008-opengl-backend-seam.patch",
-      "sha256": "43484df5498ff45a27f24f04c6d6d0983ea47cd638708d06f614ac347fe474d4"
-    },
-    {
-      "path": "0009-rsl-recordings-prune.patch",
-      "sha256": "be41e128559fbe68bd9a8dfa5830c39f54c78cdbc60552a3965f05f576da1fe7"
+      "sha256": "69e1b3e02fa5ee1e70c34af181dad538a85a629d8b1dc532115659d41533aa8c"
     },
     {
       "path": "0010-audio-starvation-filler.patch",
@@ -47,7 +43,7 @@
     },
     {
       "path": "0012-switch-dev-menu-seams.patch",
-      "sha256": "d293933ef8402eff651c5567e9fcba1939e089ed13b792b1476c289478c9f74d"
+      "sha256": "0f8f49d52868315dacf49ff78b78552178a76b69f13caa52487598f42c073ffc"
     },
     {
       "path": "0013-switch-aspect-choices.patch",
@@ -64,6 +60,10 @@
     {
       "path": "0016-gs-texture-budget.patch",
       "sha256": "4bc5fd01b5c75d476c6c3f926cd1477c606c88e5183e3fcc4fd46551c0773fe1"
+    },
+    {
+      "path": "0017-join-prompt-atlas-worker.patch",
+      "sha256": "0cbc3308309e0a11bd1e1e5fe1e32e8844ce2f83f32cdb99c453432519ea9b11"
     }
   ]
 }

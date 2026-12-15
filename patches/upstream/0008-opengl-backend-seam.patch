@@ -1,11 +1,11 @@
 diff --git a/src/platform/platform.h b/src/platform/platform.h
-index 1a3f12d..8971e4e 100644
+index b99b6c3..beae86c 100644
 --- a/src/platform/platform.h
 +++ b/src/platform/platform.h
-@@ -159,6 +159,15 @@ namespace platform
+@@ -162,6 +162,15 @@ namespace platform
      const char *const *vulkanInstanceExtensions(uint32_t *count); // the instance extensions the surface needs
      bool vulkanCreateSurface(void *instance, uint64_t *surface);  // VkInstance -> VkSurfaceKHR
- 
+
 +    // [gta-recomp] For the OpenGL renderer (rhi::GlWindow; the Switch port's platform layer only): the window's GL
 +    // context, made and owned by the platform side and current on the main thread. Main thread.
 +    void *glGetProcAddress(const char *name);
@@ -19,24 +19,24 @@ index 1a3f12d..8971e4e 100644
      //   pumpEvents()      events + input snapshot
      //   beginFrame()      new Dear ImGui frame (overlays / debug UI may draw from here on; the renderer's ImGui
 diff --git a/src/render/gs_shaders.cpp b/src/render/gs_shaders.cpp
-index a3d7fb7..08a80fa 100644
+index 162dd41..5273076 100644
 --- a/src/render/gs_shaders.cpp
 +++ b/src/render/gs_shaders.cpp
-@@ -85,6 +85,10 @@ using BYTE = unsigned char; // fxc's /Fh headers declare `const BYTE name[]`
- #include "spirv/gs_draw_ps6_noz.h"
- #include "spirv/gs_draw_ps6_dual_noz.h"
+@@ -126,6 +126,10 @@ using BYTE = unsigned char; // fxc's /Fh headers declare `const BYTE name[]`
+ #include "msl/gs_draw_ps6_noz.h"
+ #include "msl/gs_draw_ps6_dual_noz.h"
  #endif
 +#if defined(VCS_HAVE_OPENGL)
 +// [gta-recomp] the Switch port's GLSL 330 ports of the same shaders (its src/render/glsl, tools/glsl_shaders.py)
 +#include "glsl/gs_shaders_glsl.h"
 +#endif
- 
+
  namespace render
  {
-@@ -159,6 +163,42 @@ namespace render
+@@ -235,6 +239,42 @@ namespace render
          };
-         if (backend == rhi::Backend::Vulkan)
-             return spirv;
+         if (backend == rhi::Backend::Metal)
+             return msl;
 +#endif
 +#if defined(VCS_HAVE_OPENGL)
 +        // [gta-recomp] GLSL source text (the device compiles it; the size includes the terminating zero)
@@ -77,19 +77,19 @@ index a3d7fb7..08a80fa 100644
          (void)backend;
          static const GsShaders none{};
 diff --git a/src/render/presenter.cpp b/src/render/presenter.cpp
-index a924b7b..4766b8d 100644
+index 3a93014..5c7009d 100644
 --- a/src/render/presenter.cpp
 +++ b/src/render/presenter.cpp
-@@ -53,7 +53,7 @@ namespace present
+@@ -54,7 +54,7 @@ namespace present
              if (env && *env)
              {
                  if (!rhi::backendFromName(env, b))
--                    std::fprintf(stderr, "[present] VCS_RHI=%s not understood (d3d11, vulkan or null)\n", env);
-+                    std::fprintf(stderr, "[present] VCS_RHI=%s not understood (d3d11, vulkan, opengl or null)\n", env);
+-                    std::fprintf(stderr, "[present] VCS_RHI=%s not understood (d3d11, vulkan, metal or null)\n", env);
++                    std::fprintf(stderr, "[present] VCS_RHI=%s not understood (d3d11, vulkan, metal, opengl or null)\n", env);
              }
              else if (g_backendSetting >= 0)
                  b = static_cast<rhi::Backend>(g_backendSetting);
-@@ -103,6 +103,14 @@ namespace present
+@@ -107,9 +107,19 @@ namespace present
          desc.nativeWindow = platform::nativeWindow();
          desc.vulkan.instanceExtensions = platform::vulkanInstanceExtensions;
          desc.vulkan.createSurface = platform::vulkanCreateSurface;
@@ -102,41 +102,46 @@ index a924b7b..4766b8d 100644
 +        desc.gl.makeLoaderCurrent = platform::glMakeLoaderCurrent;
 +#endif
          desc.offscreen = platform::windowHidden();
++#if defined(VCS_HAVE_METAL)
+         if (desc.backend == rhi::Backend::Metal && !desc.offscreen)
+             desc.metalLayer = platform::metalLayer();
++#endif
          desc.width = static_cast<uint32_t>(std::max(width, 1));
          desc.height = static_cast<uint32_t>(std::max(height, 1));
+         // the API's validation layer: D3D11 debug layer (Graphics Tools), Vulkan's Khronos layer
 diff --git a/src/rhi/rhi.cpp b/src/rhi/rhi.cpp
-index a1356c1..a3d67dd 100644
+index 3da6c0c..57aa535 100644
 --- a/src/rhi/rhi.cpp
 +++ b/src/rhi/rhi.cpp
-@@ -13,6 +13,7 @@ namespace rhi
-         case Backend::D3D11: return "D3D11";
+@@ -15,6 +15,7 @@ namespace rhi
          case Backend::Vulkan: return "Vulkan";
          case Backend::Null: return "null";
+         case Backend::Metal: return "Metal";
 +        case Backend::OpenGL: return "OpenGL"; // [gta-recomp]
          }
          return "?";
      }
-@@ -30,6 +31,8 @@ namespace rhi
-             out = Backend::Vulkan;
-         else if (std::strcmp(lower, "null") == 0)
+@@ -34,6 +35,8 @@ namespace rhi
              out = Backend::Null;
+         else if (std::strcmp(lower, "metal") == 0)
+             out = Backend::Metal;
 +        else if (std::strcmp(lower, "opengl") == 0) // [gta-recomp]
 +            out = Backend::OpenGL;
          else
              return false;
          return true;
-@@ -44,6 +47,9 @@ namespace rhi
+@@ -51,6 +54,9 @@ namespace rhi
  #endif
- #if defined(VCS_HAVE_VULKAN)
-         case Backend::Vulkan: return true;
+ #if defined(VCS_HAVE_METAL)
+         case Backend::Metal: return true;
 +#endif
 +#if defined(VCS_HAVE_OPENGL) // [gta-recomp]
 +        case Backend::OpenGL: return true;
  #endif
          case Backend::Null: return true;
          default: return false;
-@@ -56,6 +62,8 @@ namespace rhi
-         return Backend::D3D11;
+@@ -65,6 +71,8 @@ namespace rhi
+         return Backend::Metal;
  #elif defined(VCS_HAVE_VULKAN)
          return Backend::Vulkan;
 +#elif defined(VCS_HAVE_OPENGL) // [gta-recomp] only the Switch port builds it, and builds neither of the above
@@ -144,10 +149,10 @@ index a1356c1..a3d67dd 100644
  #else
          return Backend::Null;
  #endif
-@@ -70,6 +78,9 @@ namespace rhi
+@@ -120,6 +128,9 @@ namespace rhi
  #endif
- #if defined(VCS_HAVE_VULKAN)
-         case Backend::Vulkan: return createVulkanDevice(desc, error);
+ #if defined(VCS_HAVE_METAL)
+         case Backend::Metal: return createMetalDevice(desc, error);
 +#endif
 +#if defined(VCS_HAVE_OPENGL) // [gta-recomp]
 +        case Backend::OpenGL: return createOpenGLDevice(desc, error);
@@ -155,38 +160,35 @@ index a1356c1..a3d67dd 100644
          case Backend::Null: return createNullDevice(desc, error);
          default: break;
 diff --git a/src/rhi/rhi.h b/src/rhi/rhi.h
-index b9ea870..ba39d9e 100644
+index 43c5fd1..cc93ca3 100644
 --- a/src/rhi/rhi.h
 +++ b/src/rhi/rhi.h
 @@ -1,6 +1,7 @@
  // Render hardware interface (docs/NATIVE_RENDERER.md): the small set of GPU operations the renderer needs, so the
  // renderer never sees a graphics API. One backend per API: D3D11 (rhi/d3d11, Windows), Vulkan (rhi/vulkan, Linux, and
--// Windows to compare) and null (rhi/null, no GPU work). Immutable pipelines, explicit passes, copies and readbacks as
-+// Windows to compare), null (rhi/null, no GPU work) and - [gta-recomp] in the Nintendo Switch port only - OpenGL 3.3
-+// core (the port's rhi_gl.cpp, on the context its platform layer owns; never part of the desktop build). Immutable pipelines, explicit passes, copies and readbacks as
+-// Windows to compare), Metal (rhi/metal, macOS) and null (rhi/null, no GPU work). Immutable pipelines, explicit passes, copies and readbacks as
++// Windows to compare), Metal (rhi/metal, macOS), null (rhi/null, no GPU work) and OpenGL 3.3 (Switch port).
++// Immutable pipelines, explicit passes, copies and readbacks as
  // plain operations.
  //
  // Threading: one device, used from one thread (the main thread). No API types appear in this header.
-@@ -228,11 +229,12 @@ namespace rhi
-         D3D11,
+@@ -230,9 +231,10 @@ namespace rhi
          Vulkan,
          Null, // no GPU work: textures read back as zeros (bring-up and tests of the CPU side)
-+        OpenGL, // [gta-recomp] the Switch port's backend (VCS_HAVE_OPENGL); after Null so stored setting values keep theirs
+         Metal, // macOS (after Null: the values are kept in vcs.ini)
++        OpenGL, // [gta-recomp] Switch (VCS_HAVE_OPENGL)
      };
--    const char *backendName(Backend backend);         // "D3D11", "Vulkan", "null"
--    bool backendFromName(const char *name, Backend &out); // d3d11 | vulkan | null, any case
-+    const char *backendName(Backend backend);         // "D3D11", "Vulkan", "null", "OpenGL"
-+    bool backendFromName(const char *name, Backend &out); // d3d11 | vulkan | null | opengl, any case
+-    const char *backendName(Backend backend);         // "D3D11", "Vulkan", "null", "Metal"
+-    bool backendFromName(const char *name, Backend &out); // d3d11 | vulkan | null | metal, any case
++    const char *backendName(Backend backend);         // "D3D11", "Vulkan", "null", "Metal", "OpenGL"
++    bool backendFromName(const char *name, Backend &out); // d3d11 | vulkan | null | metal | opengl, any case
      bool backendBuilt(Backend backend);               // compiled into this build
--    Backend defaultBackend();                         // D3D11 on Windows, Vulkan elsewhere
-+    Backend defaultBackend();                         // D3D11 on Windows, Vulkan elsewhere (OpenGL: the Switch port)
- 
-     // What the Vulkan backend needs from the window (the platform layer's SDL): opaque to the RHI.
-     struct VulkanWindow
-@@ -241,15 +243,30 @@ namespace rhi
-         bool (*createSurface)(void *instance, uint64_t *surface) = nullptr;  // VkInstance -> VkSurfaceKHR
-     };
- 
+     Backend defaultBackend();                         // D3D11 on Windows, Metal on macOS, Vulkan elsewhere
+
+@@ -258,6 +260,19 @@ namespace rhi
+     // The cards, the fastest first (D3D11: DXGI's high-performance ranking; Vulkan: discrete before integrated). D3D11
+     // where it is built (Windows), else Vulkan; software renderers left out. Empty when none can be listed.
+     std::vector<Gpu> listGpus();
 +    // [gta-recomp] What the OpenGL backend needs from the window: its GL context is made and owned by the platform layer
 +    // (SDL), current on the thread that creates and uses the device. The backend never makes a context or surface.
 +    struct GlWindow
@@ -200,24 +202,25 @@ index b9ea870..ba39d9e 100644
 +        bool (*loaderAvailable)() = nullptr;
 +        bool (*makeLoaderCurrent)(bool current) = nullptr;
 +    };
-+
+
      struct DeviceDesc
      {
-         Backend backend = defaultBackend();
+@@ -266,10 +281,11 @@ namespace rhi
          void *nativeWindow = nullptr; // D3D11: the HWND
          VulkanWindow vulkan;          // Vulkan
+         void *metalLayer = nullptr;   // Metal: the window's CAMetalLayer (platform::metalLayer)
 +        GlWindow gl;                  // [gta-recomp] OpenGL
          uint32_t width = 0;
          uint32_t height = 0;
          bool debug = false;     // API validation layer (when installed)
--        bool offscreen = false; // Vulkan: no swapchain, the back buffer is a texture (hidden windows: test runs)
-+        bool offscreen = false; // Vulkan, OpenGL: no swapchain, the back buffer is a texture (hidden windows: test runs)
+-        bool offscreen = false; // Vulkan / Metal: no swapchain, the back buffer is a texture (hidden windows: test runs)
++        bool offscreen = false; // Vulkan / Metal / OpenGL: no swapchain, the back buffer is a texture (hidden windows: test runs)
      };
- 
+
      class Device
-@@ -339,4 +356,5 @@ namespace rhi
-     std::unique_ptr<Device> createD3D11Device(const DeviceDesc &desc, std::string &error);
-     std::unique_ptr<Device> createVulkanDevice(const DeviceDesc &desc, std::string &error);
-     std::unique_ptr<Device> createNullDevice(const DeviceDesc &desc, std::string &error);
+@@ -365,4 +381,5 @@ namespace rhi
+     std::vector<Gpu> listMetalGpus();
+     // Fills in the ids (and " #2" names) of a list in its final order: shared by the backends so they agree.
+     void numberGpus(std::vector<Gpu> &gpus);
 +    std::unique_ptr<Device> createOpenGLDevice(const DeviceDesc &desc, std::string &error); // [gta-recomp] Switch port
  }

@@ -25,7 +25,7 @@
   },
   {
     "file": "src/debug/crash.cpp",
-    "line": 32,
+    "line": 38,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -33,33 +33,15 @@
   },
   {
     "file": "src/debug/crash.cpp",
-    "line": 109,
-    "category": "desktop_os",
+    "line": 204,
+    "category": "thread_time",
     "tokens": [
-      "__linux__"
+      "pthread_threadid_np"
     ]
   },
   {
     "file": "src/debug/crash.cpp",
-    "line": 202,
-    "category": "desktop_os",
-    "tokens": [
-      "_WIN32",
-      "__linux__"
-    ]
-  },
-  {
-    "file": "src/debug/crash.cpp",
-    "line": 211,
-    "category": "desktop_os",
-    "tokens": [
-      "_WIN32",
-      "__linux__"
-    ]
-  },
-  {
-    "file": "src/debug/crash.cpp",
-    "line": 222,
+    "line": 236,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -67,10 +49,18 @@
   },
   {
     "file": "src/debug/crash.cpp",
-    "line": 228,
+    "line": 245,
     "category": "desktop_os",
     "tokens": [
-      "__linux__"
+      "_WIN32"
+    ]
+  },
+  {
+    "file": "src/debug/crash.cpp",
+    "line": 256,
+    "category": "desktop_os",
+    "tokens": [
+      "_WIN32"
     ]
   },
   {
@@ -155,7 +145,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 38,
+    "line": 44,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -163,7 +153,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 47,
+    "line": 53,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -171,7 +161,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 182,
+    "line": 188,
     "category": "thread_time",
     "tokens": [
       "std::thread"
@@ -179,7 +169,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 242,
+    "line": 248,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -187,7 +177,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 266,
+    "line": 272,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -195,7 +185,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 267,
+    "line": 273,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -203,7 +193,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 269,
+    "line": 275,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -211,7 +201,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 388,
+    "line": 394,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -219,7 +209,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 404,
+    "line": 410,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -227,7 +217,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 406,
+    "line": 412,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -235,7 +225,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 514,
+    "line": 520,
     "category": "desktop_os",
     "tokens": [
       "__linux__"
@@ -243,7 +233,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 527,
+    "line": 539,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -251,7 +241,32 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 587,
+    "line": 542,
+    "category": "desktop_os",
+    "tokens": [
+      "__linux__"
+    ]
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 633,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_from_mach_thread_np",
+      "pthread_t"
+    ]
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 635,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_getname_np"
+    ]
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 656,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -259,42 +274,18 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 640,
+    "line": 714,
+    "category": "desktop_os",
+    "tokens": [
+      "__linux__"
+    ]
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 722,
     "category": "thread_time",
     "tokens": [
       "std::thread"
-    ]
-  },
-  {
-    "file": "src/debug/profiler.cpp",
-    "line": 685,
-    "category": "thread_time",
-    "tokens": [
-      "steady_clock"
-    ]
-  },
-  {
-    "file": "src/debug/profiler.cpp",
-    "line": 701,
-    "category": "thread_time",
-    "tokens": [
-      "steady_clock"
-    ]
-  },
-  {
-    "file": "src/debug/profiler.cpp",
-    "line": 703,
-    "category": "thread_time",
-    "tokens": [
-      "steady_clock"
-    ]
-  },
-  {
-    "file": "src/debug/profiler.cpp",
-    "line": 762,
-    "category": "thread_time",
-    "tokens": [
-      "steady_clock"
     ]
   },
   {
@@ -307,7 +298,39 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 778,
+    "line": 792,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 794,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 850,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 864,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "src/debug/profiler.cpp",
+    "line": 866,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -315,7 +338,7 @@
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 797,
+    "line": 885,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -419,7 +442,31 @@
   },
   {
     "file": "src/debug/selftest.cpp",
-    "line": 96,
+    "line": 49,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i"
+    ]
+  },
+  {
+    "file": "src/debug/selftest.cpp",
+    "line": 53,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i"
+    ]
+  },
+  {
+    "file": "src/debug/selftest.cpp",
+    "line": 109,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i"
+    ]
+  },
+  {
+    "file": "src/debug/selftest.cpp",
+    "line": 222,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -547,7 +594,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 21,
+    "line": 24,
     "category": "x86_simd",
     "tokens": [
       "immintrin"
@@ -555,7 +602,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 37,
+    "line": 41,
     "category": "thread_time",
     "tokens": [
       "fesetround"
@@ -563,24 +610,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 41,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_getcsr"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 53,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_getcsr",
-      "_mm_setcsr"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 187,
+    "line": 177,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -588,7 +618,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 344,
+    "line": 334,
     "category": "x86_simd",
     "tokens": [
       "_mm_loadu_ps"
@@ -596,7 +626,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 345,
+    "line": 335,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -605,7 +635,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 346,
+    "line": 336,
     "category": "x86_simd",
     "tokens": [
       "__m128",
@@ -614,7 +644,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 347,
+    "line": 337,
     "category": "x86_simd",
     "tokens": [
       "__m128",
@@ -623,7 +653,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 348,
+    "line": 338,
     "category": "x86_simd",
     "tokens": [
       "__m128",
@@ -632,7 +662,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 351,
+    "line": 341,
     "category": "x86_simd",
     "tokens": [
       "__m128",
@@ -641,7 +671,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 353,
+    "line": 343,
     "category": "x86_simd",
     "tokens": [
       "__m128"
@@ -649,7 +679,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 354,
+    "line": 344,
     "category": "x86_simd",
     "tokens": [
       "__m128",
@@ -659,7 +689,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 355,
+    "line": 345,
     "category": "x86_simd",
     "tokens": [
       "__m128",
@@ -668,7 +698,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 356,
+    "line": 346,
     "category": "x86_simd",
     "tokens": [
       "__m128",
@@ -677,10 +707,45 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 357,
+    "line": 347,
     "category": "x86_simd",
     "tokens": [
       "__m128"
+    ]
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 351,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128"
+    ]
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 358,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128",
+      "_mm_mul_ps"
+    ]
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 359,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_add_ps",
+      "_mm_mul_ps"
+    ]
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 360,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_add_ps",
+      "_mm_mul_ps"
     ]
   },
   {
@@ -688,7 +753,58 @@
     "line": 361,
     "category": "x86_simd",
     "tokens": [
-      "__m128"
+      "_mm_add_ps",
+      "_mm_mul_ps"
+    ]
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 363,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128",
+      "_mm_mul_ps",
+      "_mm_shuffle_ps"
+    ]
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 364,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_add_ps",
+      "_mm_mul_ps",
+      "_mm_shuffle_ps"
+    ]
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 365,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_add_ps",
+      "_mm_mul_ps",
+      "_mm_shuffle_ps"
+    ]
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 366,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128",
+      "_mm_mul_ps",
+      "_mm_shuffle_ps"
+    ]
+  },
+  {
+    "file": "src/game/vcs_hle_world.cpp",
+    "line": 367,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_add_ps",
+      "_mm_mul_ps",
+      "_mm_shuffle_ps"
     ]
   },
   {
@@ -696,8 +812,9 @@
     "line": 368,
     "category": "x86_simd",
     "tokens": [
-      "__m128",
-      "_mm_mul_ps"
+      "_mm_add_ps",
+      "_mm_mul_ps",
+      "_mm_shuffle_ps"
     ]
   },
   {
@@ -706,16 +823,8 @@
     "category": "x86_simd",
     "tokens": [
       "_mm_add_ps",
-      "_mm_mul_ps"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 370,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_add_ps",
-      "_mm_mul_ps"
+      "_mm_mul_ps",
+      "_mm_shuffle_ps"
     ]
   },
   {
@@ -723,83 +832,12 @@
     "line": 371,
     "category": "x86_simd",
     "tokens": [
-      "_mm_add_ps",
-      "_mm_mul_ps"
+      "_mm_store_ps"
     ]
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 373,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128",
-      "_mm_mul_ps",
-      "_mm_shuffle_ps"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 374,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_add_ps",
-      "_mm_mul_ps",
-      "_mm_shuffle_ps"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 375,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_add_ps",
-      "_mm_mul_ps",
-      "_mm_shuffle_ps"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 376,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128",
-      "_mm_mul_ps",
-      "_mm_shuffle_ps"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 377,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_add_ps",
-      "_mm_mul_ps",
-      "_mm_shuffle_ps"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 378,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_add_ps",
-      "_mm_mul_ps",
-      "_mm_shuffle_ps"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 379,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_add_ps",
-      "_mm_mul_ps",
-      "_mm_shuffle_ps"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 381,
+    "line": 372,
     "category": "x86_simd",
     "tokens": [
       "_mm_store_ps"
@@ -807,15 +845,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 382,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_store_ps"
-    ]
-  },
-  {
-    "file": "src/game/vcs_hle_world.cpp",
-    "line": 627,
+    "line": 617,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -823,7 +853,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 867,
+    "line": 857,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -831,7 +861,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 957,
+    "line": 947,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -839,7 +869,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 1217,
+    "line": 1207,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -847,7 +877,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 1330,
+    "line": 1320,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -855,7 +885,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 1384,
+    "line": 1374,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -863,7 +893,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 1446,
+    "line": 1436,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -871,7 +901,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 1532,
+    "line": 1522,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -879,7 +909,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 1792,
+    "line": 1782,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -887,7 +917,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 1942,
+    "line": 1932,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -895,7 +925,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 1943,
+    "line": 1933,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -903,7 +933,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2025,
+    "line": 2015,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -911,7 +941,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2065,
+    "line": 2055,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -919,7 +949,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2194,
+    "line": 2184,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -927,7 +957,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2277,
+    "line": 2267,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -935,7 +965,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2351,
+    "line": 2341,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -943,7 +973,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2355,
+    "line": 2345,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -951,7 +981,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2413,
+    "line": 2403,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -959,7 +989,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2414,
+    "line": 2404,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -967,7 +997,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2438,
+    "line": 2428,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -975,7 +1005,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2439,
+    "line": 2429,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -983,7 +1013,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2649,
+    "line": 2639,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -991,7 +1021,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2660,
+    "line": 2650,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -999,7 +1029,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2879,
+    "line": 2869,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1007,7 +1037,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2880,
+    "line": 2870,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1015,7 +1045,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2967,
+    "line": 2957,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -1023,7 +1053,7 @@
   },
   {
     "file": "src/game/vcs_hle_world.cpp",
-    "line": 2973,
+    "line": 2963,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -1047,7 +1077,7 @@
   },
   {
     "file": "src/game/vcs_input.cpp",
-    "line": 309,
+    "line": 320,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -1055,7 +1085,7 @@
   },
   {
     "file": "src/game/vcs_input.cpp",
-    "line": 313,
+    "line": 324,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -1071,7 +1101,7 @@
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 146,
+    "line": 153,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -1079,7 +1109,7 @@
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 783,
+    "line": 790,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -1087,7 +1117,7 @@
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 788,
+    "line": 795,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -1095,10 +1125,34 @@
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 843,
+    "line": 850,
     "category": "file_io",
     "tokens": [
       "fopen"
+    ]
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 971,
+    "category": "thread_time",
+    "tokens": [
+      "std::thread"
+    ]
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 972,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 976,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
     ]
   },
   {
@@ -1111,39 +1165,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 13,
-    "category": "x86_simd",
-    "tokens": [
-      "immintrin"
-    ]
-  },
-  {
-    "file": "src/game/vcs_rsl_world.cpp",
-    "line": 134,
-    "category": "thread_time",
-    "tokens": [
-      "thread_local"
-    ]
-  },
-  {
-    "file": "src/game/vcs_rsl_world.cpp",
-    "line": 142,
-    "category": "thread_time",
-    "tokens": [
-      "thread_local"
-    ]
-  },
-  {
-    "file": "src/game/vcs_rsl_world.cpp",
-    "line": 143,
-    "category": "thread_time",
-    "tokens": [
-      "thread_local"
-    ]
-  },
-  {
-    "file": "src/game/vcs_rsl_world.cpp",
-    "line": 145,
+    "line": 138,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1167,7 +1189,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 148,
+    "line": 149,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1175,7 +1197,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 154,
+    "line": 150,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1183,7 +1205,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 167,
+    "line": 151,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1191,7 +1213,55 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 424,
+    "line": 152,
+    "category": "thread_time",
+    "tokens": [
+      "thread_local"
+    ]
+  },
+  {
+    "file": "src/game/vcs_rsl_world.cpp",
+    "line": 158,
+    "category": "thread_time",
+    "tokens": [
+      "thread_local"
+    ]
+  },
+  {
+    "file": "src/game/vcs_rsl_world.cpp",
+    "line": 171,
+    "category": "thread_time",
+    "tokens": [
+      "thread_local"
+    ]
+  },
+  {
+    "file": "src/game/vcs_rsl_world.cpp",
+    "line": 447,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "src/game/vcs_rsl_world.cpp",
+    "line": 450,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "src/game/vcs_rsl_world.cpp",
+    "line": 460,
+    "category": "thread_time",
+    "tokens": [
+      "thread_local"
+    ]
+  },
+  {
+    "file": "src/game/vcs_rsl_world.cpp",
+    "line": 573,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -1200,7 +1270,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 428,
+    "line": 577,
     "category": "x86_simd",
     "tokens": [
       "__m128i"
@@ -1208,7 +1278,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 429,
+    "line": 578,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -1217,7 +1287,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 430,
+    "line": 579,
     "category": "x86_simd",
     "tokens": [
       "_mm_and_si128",
@@ -1229,7 +1299,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 641,
+    "line": 800,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1237,7 +1307,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 699,
+    "line": 858,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1245,7 +1315,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 1573,
+    "line": 1778,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1253,7 +1323,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 1584,
+    "line": 1789,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1261,7 +1331,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 1823,
+    "line": 2028,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1269,7 +1339,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 1831,
+    "line": 2036,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1277,7 +1347,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 1922,
+    "line": 2127,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1285,7 +1355,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 1930,
+    "line": 2135,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1293,7 +1363,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 1957,
+    "line": 2162,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1301,7 +1371,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2052,
+    "line": 2266,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1309,7 +1379,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2053,
+    "line": 2287,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1317,7 +1387,15 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2069,
+    "line": 2288,
+    "category": "thread_time",
+    "tokens": [
+      "thread_local"
+    ]
+  },
+  {
+    "file": "src/game/vcs_rsl_world.cpp",
+    "line": 2304,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -1325,7 +1403,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2152,
+    "line": 2387,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1333,7 +1411,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2169,
+    "line": 2404,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1341,7 +1419,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2176,
+    "line": 2411,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1349,7 +1427,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2680,
+    "line": 2922,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1357,7 +1435,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2681,
+    "line": 2923,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1365,7 +1443,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2714,
+    "line": 2956,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -1373,7 +1451,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2735,
+    "line": 2977,
     "category": "thread_time",
     "tokens": [
       "steady_clock",
@@ -1382,7 +1460,7 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2865,
+    "line": 3112,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -1576,7 +1654,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 49,
+    "line": 57,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -1584,7 +1662,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 55,
+    "line": 63,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -1592,7 +1670,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 58,
+    "line": 66,
     "category": "desktop_os",
     "tokens": [
       "windows.h"
@@ -1600,7 +1678,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 65,
+    "line": 73,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -1608,7 +1686,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 118,
+    "line": 126,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -1616,7 +1694,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 123,
+    "line": 131,
     "category": "desktop_os",
     "tokens": [
       "__linux__"
@@ -1624,7 +1702,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 137,
+    "line": 156,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -1632,7 +1710,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 141,
+    "line": 163,
     "category": "desktop_os",
     "tokens": [
       "XDG_DATA_HOME"
@@ -1640,7 +1718,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 150,
+    "line": 172,
     "category": "file_io",
     "tokens": [
       "ifstream"
@@ -1648,7 +1726,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 169,
+    "line": 191,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -1656,7 +1734,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 271,
+    "line": 293,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -1664,7 +1742,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 281,
+    "line": 303,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -1672,7 +1750,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 290,
+    "line": 312,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -1680,7 +1758,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 346,
+    "line": 373,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -1688,7 +1766,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 349,
+    "line": 376,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -1696,7 +1774,7 @@
   },
   {
     "file": "src/main.cpp",
-    "line": 903,
+    "line": 948,
     "category": "file_io",
     "tokens": [
       "cdrom0"
@@ -1712,7 +1790,7 @@
   },
   {
     "file": "src/platform/platform.h",
-    "line": 172,
+    "line": 175,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -1728,7 +1806,23 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 26,
+    "line": 7,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_metal"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 12,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_MetalView"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 36,
     "category": "sdl3",
     "tokens": [
       "SDL_Window"
@@ -1736,7 +1830,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 41,
+    "line": 52,
     "category": "sdl3",
     "tokens": [
       "SDL_Gamepad"
@@ -1744,7 +1838,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 43,
+    "line": 54,
     "category": "sdl3",
     "tokens": [
       "SDL_AudioStream"
@@ -1752,7 +1846,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 52,
+    "line": 63,
     "category": "sdl3",
     "tokens": [
       "SDL_Rect"
@@ -1760,7 +1854,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 94,
+    "line": 105,
     "category": "sdl3",
     "tokens": [
       "SDL_Scancode"
@@ -1768,7 +1862,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 103,
+    "line": 114,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_APOSTROPHE",
@@ -1778,7 +1872,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 104,
+    "line": 115,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_MINUS",
@@ -1788,7 +1882,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 105,
+    "line": 116,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_EQUALS",
@@ -1797,7 +1891,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 106,
+    "line": 117,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_BACKSLASH",
@@ -1806,7 +1900,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 107,
+    "line": 118,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_GRAVE",
@@ -1815,7 +1909,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 108,
+    "line": 119,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_ESCAPE",
@@ -1825,7 +1919,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 109,
+    "line": 120,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_BACKSPACE",
@@ -1835,7 +1929,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 110,
+    "line": 121,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_DOWN",
@@ -1845,7 +1939,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 111,
+    "line": 122,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_PAGEDOWN",
@@ -1855,7 +1949,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 112,
+    "line": 123,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_END",
@@ -1865,7 +1959,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 113,
+    "line": 124,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_LALT",
@@ -1875,7 +1969,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 114,
+    "line": 125,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_RALT",
@@ -1885,7 +1979,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 115,
+    "line": 126,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_0",
@@ -1894,7 +1988,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 116,
+    "line": 127,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_KP_DIVIDE",
@@ -1903,7 +1997,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 117,
+    "line": 128,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_KP_MINUS",
@@ -1912,7 +2006,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 118,
+    "line": 129,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_KP_PLUS"
@@ -1920,7 +2014,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 121,
+    "line": 132,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_A",
@@ -1929,7 +2023,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 123,
+    "line": 134,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_1",
@@ -1938,7 +2032,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 125,
+    "line": 136,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_F1",
@@ -1947,7 +2041,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 126,
+    "line": 137,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_KP_0"
@@ -1955,7 +2049,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 128,
+    "line": 139,
     "category": "sdl3",
     "tokens": [
       "SDL_SCANCODE_KP_1",
@@ -1964,7 +2058,87 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 134,
+    "line": 145,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GamepadType"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 149,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GAMEPAD_TYPE_XBOX360"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 150,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GAMEPAD_TYPE_XBOXONE"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 152,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GAMEPAD_TYPE_PS3"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 153,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GAMEPAD_TYPE_PS4"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 154,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GAMEPAD_TYPE_PS5"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 156,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_PRO"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 157,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 158,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 159,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 166,
     "category": "sdl3",
     "tokens": [
       "SDL_JoystickID"
@@ -1972,7 +2146,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 138,
+    "line": 170,
     "category": "sdl3",
     "tokens": [
       "SDL_OpenGamepad"
@@ -1980,7 +2154,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 140,
+    "line": 172,
     "category": "sdl3",
     "tokens": [
       "SDL_GetGamepadName"
@@ -1988,7 +2162,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 145,
+    "line": 177,
     "category": "sdl3",
     "tokens": [
       "SDL_GamepadButton"
@@ -1996,7 +2170,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 146,
+    "line": 178,
     "category": "sdl3",
     "tokens": [
       "SDL_GAMEPAD_BUTTON_EAST",
@@ -2007,7 +2181,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 147,
+    "line": 179,
     "category": "sdl3",
     "tokens": [
       "SDL_GAMEPAD_BUTTON_BACK",
@@ -2018,7 +2192,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 148,
+    "line": 180,
     "category": "sdl3",
     "tokens": [
       "SDL_GAMEPAD_BUTTON_DPAD_UP",
@@ -2028,7 +2202,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 149,
+    "line": 181,
     "category": "sdl3",
     "tokens": [
       "SDL_GAMEPAD_BUTTON_DPAD_DOWN",
@@ -2038,7 +2212,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 151,
+    "line": 183,
     "category": "sdl3",
     "tokens": [
       "SDL_GamepadAxis"
@@ -2046,7 +2220,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 152,
+    "line": 184,
     "category": "sdl3",
     "tokens": [
       "SDL_GAMEPAD_AXIS_LEFTX",
@@ -2057,7 +2231,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 153,
+    "line": 185,
     "category": "sdl3",
     "tokens": [
       "SDL_GAMEPAD_AXIS_LEFT_TRIGGER",
@@ -2066,7 +2240,15 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 157,
+    "line": 188,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GetGamepadType"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 191,
     "category": "sdl3",
     "tokens": [
       "SDL_GetGamepadButton"
@@ -2074,7 +2256,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 160,
+    "line": 194,
     "category": "sdl3",
     "tokens": [
       "SDL_GetGamepadAxis"
@@ -2082,7 +2264,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 167,
+    "line": 201,
     "category": "sdl3",
     "tokens": [
       "SDL_DisplayID"
@@ -2090,7 +2272,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 170,
+    "line": 204,
     "category": "sdl3",
     "tokens": [
       "SDL_DisplayID",
@@ -2099,7 +2281,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 171,
+    "line": 205,
     "category": "sdl3",
     "tokens": [
       "SDL_DisplayID"
@@ -2107,7 +2289,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 175,
+    "line": 209,
     "category": "sdl3",
     "tokens": [
       "SDL_GetDisplayName"
@@ -2115,7 +2297,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 176,
+    "line": 210,
     "category": "sdl3",
     "tokens": [
       "SDL_Rect"
@@ -2123,7 +2305,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 177,
+    "line": 211,
     "category": "sdl3",
     "tokens": [
       "SDL_GetDisplayBounds"
@@ -2131,7 +2313,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 186,
+    "line": 220,
     "category": "sdl3",
     "tokens": [
       "SDL_free"
@@ -2139,7 +2321,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 194,
+    "line": 228,
     "category": "sdl3",
     "tokens": [
       "SDL_DisplayID"
@@ -2147,7 +2329,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 195,
+    "line": 229,
     "category": "sdl3",
     "tokens": [
       "SDL_Rect"
@@ -2155,7 +2337,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 196,
+    "line": 230,
     "category": "sdl3",
     "tokens": [
       "SDL_GetDisplayBounds",
@@ -2164,7 +2346,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 199,
+    "line": 233,
     "category": "sdl3",
     "tokens": [
       "SDL_GetWindowBordersSize"
@@ -2172,7 +2354,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 204,
+    "line": 238,
     "category": "sdl3",
     "tokens": [
       "SDL_SetWindowSize"
@@ -2180,7 +2362,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 205,
+    "line": 239,
     "category": "sdl3",
     "tokens": [
       "SDL_SetWindowPosition"
@@ -2188,7 +2370,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 207,
+    "line": 241,
     "category": "sdl3",
     "tokens": [
       "SDL_MaximizeWindow"
@@ -2196,7 +2378,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 217,
+    "line": 251,
     "category": "sdl3",
     "tokens": [
       "SDL_DisplayID",
@@ -2205,7 +2387,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 218,
+    "line": 252,
     "category": "sdl3",
     "tokens": [
       "SDL_Rect"
@@ -2213,7 +2395,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 219,
+    "line": 253,
     "category": "sdl3",
     "tokens": [
       "SDL_GetDisplayBounds"
@@ -2221,7 +2403,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 221,
+    "line": 255,
     "category": "sdl3",
     "tokens": [
       "SDL_GetDisplayName"
@@ -2229,7 +2411,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 245,
+    "line": 279,
     "category": "sdl3",
     "tokens": [
       "SDL_GetWindowFlags",
@@ -2238,7 +2420,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 246,
+    "line": 280,
     "category": "sdl3",
     "tokens": [
       "SDL_WINDOW_FULLSCREEN",
@@ -2247,7 +2429,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 248,
+    "line": 282,
     "category": "sdl3",
     "tokens": [
       "SDL_WINDOW_MAXIMIZED"
@@ -2255,7 +2437,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 251,
+    "line": 285,
     "category": "sdl3",
     "tokens": [
       "SDL_GetWindowPosition"
@@ -2263,7 +2445,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 252,
+    "line": 286,
     "category": "sdl3",
     "tokens": [
       "SDL_GetWindowSize"
@@ -2271,7 +2453,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 254,
+    "line": 288,
     "category": "sdl3",
     "tokens": [
       "SDL_GetTicksNS"
@@ -2279,7 +2461,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 267,
+    "line": 301,
     "category": "sdl3",
     "tokens": [
       "SDL_AudioStream"
@@ -2287,7 +2469,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 274,
+    "line": 308,
     "category": "sdl3",
     "tokens": [
       "SDL_PutAudioStreamData"
@@ -2295,7 +2477,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 328,
+    "line": 362,
     "category": "sdl3",
     "tokens": [
       "SDL_GetTicksNS"
@@ -2303,7 +2485,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 332,
+    "line": 366,
     "category": "sdl3",
     "tokens": [
       "SDL_SetWindowFullscreen"
@@ -2311,7 +2493,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 333,
+    "line": 367,
     "category": "sdl3",
     "tokens": [
       "SDL_GetError",
@@ -2320,7 +2502,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 334,
+    "line": 368,
     "category": "sdl3",
     "tokens": [
       "SDL_SyncWindow"
@@ -2328,7 +2510,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 342,
+    "line": 376,
     "category": "sdl3",
     "tokens": [
       "SDL_INIT_GAMEPAD",
@@ -2338,7 +2520,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 344,
+    "line": 378,
     "category": "sdl3",
     "tokens": [
       "SDL_GetError",
@@ -2347,7 +2529,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 347,
+    "line": 381,
     "category": "sdl3",
     "tokens": [
       "SDL_INIT_AUDIO",
@@ -2356,7 +2538,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 348,
+    "line": 382,
     "category": "sdl3",
     "tokens": [
       "SDL_GetError"
@@ -2364,7 +2546,27 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 351,
+    "line": 385,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_WINDOW_HIDDEN",
+      "SDL_WINDOW_RESIZABLE",
+      "SDL_WINDOW_VULKAN",
+      "SDL_WindowFlags"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 388,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_WINDOW_HIGH_PIXEL_DENSITY",
+      "SDL_WINDOW_METAL"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 390,
     "category": "sdl3",
     "tokens": [
       "SDL_CreateWindow"
@@ -2372,17 +2574,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 352,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_WINDOW_HIDDEN",
-      "SDL_WINDOW_RESIZABLE",
-      "SDL_WINDOW_VULKAN"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 355,
+    "line": 393,
     "category": "sdl3",
     "tokens": [
       "SDL_CreateWindow",
@@ -2391,7 +2583,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 368,
+    "line": 406,
     "category": "sdl3",
     "tokens": [
       "SDL_SetWindowFullscreen"
@@ -2399,7 +2591,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 371,
+    "line": 409,
     "category": "sdl3",
     "tokens": [
       "SDL_GetTicksNS"
@@ -2407,7 +2599,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 372,
+    "line": 410,
     "category": "sdl3",
     "tokens": [
       "SDL_ShowWindow"
@@ -2415,7 +2607,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 373,
+    "line": 411,
     "category": "sdl3",
     "tokens": [
       "SDL_SyncWindow"
@@ -2423,7 +2615,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 384,
+    "line": 422,
     "category": "sdl3",
     "tokens": [
       "ImGui_ImplSDL3_InitForOther"
@@ -2431,7 +2623,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 400,
+    "line": 438,
     "category": "sdl3",
     "tokens": [
       "ImGui_ImplSDL3_Shutdown"
@@ -2439,7 +2631,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 406,
+    "line": 444,
     "category": "sdl3",
     "tokens": [
       "SDL_CloseGamepad"
@@ -2447,7 +2639,15 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 409,
+    "line": 448,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_Metal_DestroyView"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 452,
     "category": "sdl3",
     "tokens": [
       "SDL_DestroyWindow"
@@ -2455,7 +2655,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 411,
+    "line": 454,
     "category": "sdl3",
     "tokens": [
       "SDL_Quit"
@@ -2463,7 +2663,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 420,
+    "line": 463,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -2471,7 +2671,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 421,
+    "line": 464,
     "category": "sdl3",
     "tokens": [
       "SDL_GetPointerProperty",
@@ -2481,84 +2681,10 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 432,
+    "line": 478,
     "category": "sdl3",
     "tokens": [
-      "SDL_Vulkan_GetInstanceExtensions"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 436,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_GetError",
-      "SDL_Vulkan_GetInstanceExtensions"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 443,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_Vulkan_CreateSurface"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 445,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_GetError",
-      "SDL_Vulkan_CreateSurface"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 469,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_Event"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 470,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_PollEvent"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 473,
-    "category": "sdl3",
-    "tokens": [
-      "ImGui_ImplSDL3_ProcessEvent"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 476,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_EVENT_QUIT"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 477,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_EVENT_WINDOW_CLOSE_REQUESTED"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 480,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_EVENT_WINDOW_MOVED"
+      "SDL_Metal_CreateView"
     ]
   },
   {
@@ -2566,23 +2692,8 @@
     "line": 481,
     "category": "sdl3",
     "tokens": [
-      "SDL_EVENT_WINDOW_RESIZED"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 482,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_EVENT_WINDOW_MAXIMIZED"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 483,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_EVENT_WINDOW_RESTORED"
+      "SDL_GetError",
+      "SDL_Metal_CreateView"
     ]
   },
   {
@@ -2590,31 +2701,15 @@
     "line": 484,
     "category": "sdl3",
     "tokens": [
-      "SDL_EVENT_WINDOW_LEAVE_FULLSCREEN"
+      "SDL_Metal_GetLayer"
     ]
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 487,
+    "line": 493,
     "category": "sdl3",
     "tokens": [
-      "SDL_EVENT_MOUSE_MOTION"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 488,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_GetTicksNS"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 496,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_EVENT_MOUSE_BUTTON_DOWN"
+      "SDL_Vulkan_GetInstanceExtensions"
     ]
   },
   {
@@ -2622,12 +2717,142 @@
     "line": 497,
     "category": "sdl3",
     "tokens": [
+      "SDL_GetError",
+      "SDL_Vulkan_GetInstanceExtensions"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 504,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_Vulkan_CreateSurface"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 506,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GetError",
+      "SDL_Vulkan_CreateSurface"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 530,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_Event"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 531,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_PollEvent"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 534,
+    "category": "sdl3",
+    "tokens": [
+      "ImGui_ImplSDL3_ProcessEvent"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 537,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_EVENT_QUIT"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 538,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_EVENT_WINDOW_CLOSE_REQUESTED"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 541,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_EVENT_WINDOW_MOVED"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 542,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_EVENT_WINDOW_RESIZED"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 543,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_EVENT_WINDOW_MAXIMIZED"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 544,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_EVENT_WINDOW_RESTORED"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 545,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_EVENT_WINDOW_LEAVE_FULLSCREEN"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 548,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_EVENT_MOUSE_MOTION"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 549,
+    "category": "sdl3",
+    "tokens": [
       "SDL_GetTicksNS"
     ]
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 499,
+    "line": 557,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_EVENT_MOUSE_BUTTON_DOWN"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 558,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GetTicksNS"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 560,
     "category": "sdl3",
     "tokens": [
       "SDL_EVENT_MOUSE_WHEEL"
@@ -2635,7 +2860,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 501,
+    "line": 562,
     "category": "sdl3",
     "tokens": [
       "SDL_MOUSEWHEEL_FLIPPED"
@@ -2643,7 +2868,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 510,
+    "line": 571,
     "category": "sdl3",
     "tokens": [
       "SDL_EVENT_WINDOW_FOCUS_LOST"
@@ -2651,7 +2876,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 513,
+    "line": 574,
     "category": "sdl3",
     "tokens": [
       "SDL_SetWindowRelativeMouseMode"
@@ -2659,7 +2884,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 517,
+    "line": 578,
     "category": "sdl3",
     "tokens": [
       "SDL_EVENT_GAMEPAD_ADDED"
@@ -2667,7 +2892,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 520,
+    "line": 581,
     "category": "sdl3",
     "tokens": [
       "SDL_EVENT_GAMEPAD_REMOVED"
@@ -2675,7 +2900,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 521,
+    "line": 582,
     "category": "sdl3",
     "tokens": [
       "SDL_GetGamepadID"
@@ -2683,7 +2908,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 523,
+    "line": 584,
     "category": "sdl3",
     "tokens": [
       "SDL_CloseGamepad"
@@ -2691,7 +2916,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 526,
+    "line": 587,
     "category": "sdl3",
     "tokens": [
       "SDL_GetGamepads",
@@ -2700,7 +2925,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 530,
+    "line": 591,
     "category": "sdl3",
     "tokens": [
       "SDL_free"
@@ -2708,7 +2933,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 539,
+    "line": 600,
     "category": "sdl3",
     "tokens": [
       "SDL_GetTicksNS"
@@ -2716,7 +2941,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 543,
+    "line": 604,
     "category": "sdl3",
     "tokens": [
       "SDL_GetKeyboardState"
@@ -2724,7 +2949,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 557,
+    "line": 618,
     "category": "sdl3",
     "tokens": [
       "SDL_GetMouseState",
@@ -2733,7 +2958,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 560,
+    "line": 621,
     "category": "sdl3",
     "tokens": [
       "SDL_GetWindowPixelDensity"
@@ -2741,7 +2966,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 561,
+    "line": 622,
     "category": "sdl3",
     "tokens": [
       "SDL_GetMouseFocus"
@@ -2749,7 +2974,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 566,
+    "line": 627,
     "category": "sdl3",
     "tokens": [
       "SDL_BUTTON_LMASK"
@@ -2757,7 +2982,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 567,
+    "line": 628,
     "category": "sdl3",
     "tokens": [
       "SDL_BUTTON_RMASK"
@@ -2765,7 +2990,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 568,
+    "line": 629,
     "category": "sdl3",
     "tokens": [
       "SDL_BUTTON_MMASK"
@@ -2773,74 +2998,10 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 570,
+    "line": 631,
     "category": "sdl3",
     "tokens": [
       "SDL_BUTTON_LMASK"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 571,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_BUTTON_RMASK"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 572,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_BUTTON_MMASK"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 573,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_BUTTON_X1MASK"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 574,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_BUTTON_X2MASK"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 575,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_GetTicksNS"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 607,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_SetWindowRelativeMouseMode"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 617,
-    "category": "sdl3",
-    "tokens": [
-      "SDL_RumbleGamepad"
-    ]
-  },
-  {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 621,
-    "category": "thread_time",
-    "tokens": [
-      "steady_clock"
     ]
   },
   {
@@ -2848,12 +3009,76 @@
     "line": 632,
     "category": "sdl3",
     "tokens": [
+      "SDL_BUTTON_RMASK"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 633,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_BUTTON_MMASK"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 634,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_BUTTON_X1MASK"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 635,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_BUTTON_X2MASK"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 636,
+    "category": "sdl3",
+    "tokens": [
       "SDL_GetTicksNS"
     ]
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 642,
+    "line": 668,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_SetWindowRelativeMouseMode"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 678,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_RumbleGamepad"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 682,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 693,
+    "category": "sdl3",
+    "tokens": [
+      "SDL_GetTicksNS"
+    ]
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 703,
     "category": "sdl3",
     "tokens": [
       "SDL_HideCursor",
@@ -2862,7 +3087,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 646,
+    "line": 707,
     "category": "sdl3",
     "tokens": [
       "ImGui_ImplSDL3_NewFrame"
@@ -2870,7 +3095,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 663,
+    "line": 724,
     "category": "sdl3",
     "tokens": [
       "SDL_DisplayID",
@@ -2880,7 +3105,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 664,
+    "line": 725,
     "category": "sdl3",
     "tokens": [
       "SDL_DisplayMode",
@@ -2889,7 +3114,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 668,
+    "line": 729,
     "category": "sdl3",
     "tokens": [
       "SDL_DelayPrecise"
@@ -2897,7 +3122,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 674,
+    "line": 735,
     "category": "sdl3",
     "tokens": [
       "SDL_GetTicksNS"
@@ -2905,7 +3130,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 688,
+    "line": 749,
     "category": "sdl3",
     "tokens": [
       "SDL_DelayPrecise"
@@ -2913,7 +3138,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 691,
+    "line": 752,
     "category": "sdl3",
     "tokens": [
       "SDL_GetTicksNS"
@@ -2921,7 +3146,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 693,
+    "line": 754,
     "category": "sdl3",
     "tokens": [
       "SDL_DelayPrecise"
@@ -2929,7 +3154,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 696,
+    "line": 757,
     "category": "sdl3",
     "tokens": [
       "SDL_DelayPrecise"
@@ -2937,7 +3162,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 713,
+    "line": 774,
     "category": "sdl3",
     "tokens": [
       "SDL_GetWindowSizeInPixels"
@@ -2945,7 +3170,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 718,
+    "line": 779,
     "category": "sdl3",
     "tokens": [
       "SDL_GetWindowFlags",
@@ -2954,7 +3179,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 736,
+    "line": 799,
     "category": "sdl3",
     "tokens": [
       "SDL_GetGamepadName"
@@ -2962,7 +3187,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 759,
+    "line": 822,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -2970,7 +3195,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 818,
+    "line": 881,
     "category": "sdl3",
     "tokens": [
       "SDL_INIT_AUDIO",
@@ -2979,7 +3204,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 826,
+    "line": 889,
     "category": "sdl3",
     "tokens": [
       "SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES",
@@ -2988,7 +3213,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 827,
+    "line": 890,
     "category": "sdl3",
     "tokens": [
       "SDL_AUDIO_S16",
@@ -2997,7 +3222,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 829,
+    "line": 892,
     "category": "sdl3",
     "tokens": [
       "SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK",
@@ -3006,7 +3231,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 832,
+    "line": 895,
     "category": "sdl3",
     "tokens": [
       "SDL_GetError"
@@ -3014,7 +3239,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 835,
+    "line": 898,
     "category": "sdl3",
     "tokens": [
       "SDL_ResumeAudioStreamDevice"
@@ -3022,7 +3247,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 842,
+    "line": 905,
     "category": "sdl3",
     "tokens": [
       "SDL_DestroyAudioStream"
@@ -3030,7 +3255,7 @@
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 902,
+    "line": 965,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -3046,7 +3271,7 @@
   },
   {
     "file": "src/rhi/d3d11/rhi_d3d11.cpp",
-    "line": 827,
+    "line": 941,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3054,7 +3279,7 @@
   },
   {
     "file": "src/rhi/d3d11/rhi_d3d11.cpp",
-    "line": 901,
+    "line": 1015,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3062,7 +3287,7 @@
   },
   {
     "file": "src/rhi/d3d11/rhi_d3d11.cpp",
-    "line": 903,
+    "line": 1017,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3070,7 +3295,7 @@
   },
   {
     "file": "src/rhi/rhi.h",
-    "line": 323,
+    "line": 343,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3102,7 +3327,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 1157,
+    "line": 1193,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3110,7 +3335,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 1174,
+    "line": 1210,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3118,7 +3343,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 1205,
+    "line": 1241,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3126,7 +3351,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 1435,
+    "line": 1513,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3134,7 +3359,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 1735,
+    "line": 1813,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3142,7 +3367,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 1811,
+    "line": 1889,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3150,7 +3375,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 1871,
+    "line": 1949,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3158,7 +3383,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2417,
+    "line": 2495,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3166,7 +3391,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2428,
+    "line": 2506,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3174,15 +3399,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2696,
-    "category": "thread_time",
-    "tokens": [
-      "steady_clock"
-    ]
-  },
-  {
-    "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2698,
+    "line": 2774,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3198,7 +3415,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2778,
+    "line": 2854,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3206,7 +3423,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2808,
+    "line": 2856,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3214,7 +3431,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2812,
+    "line": 2886,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3222,7 +3439,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2818,
+    "line": 2890,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3230,7 +3447,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2827,
+    "line": 2896,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3238,7 +3455,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 2857,
+    "line": 2905,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3246,7 +3463,7 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 3012,
+    "line": 2935,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -3254,7 +3471,15 @@
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "line": 3013,
+    "line": 3090,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "src/rhi/vulkan/rhi_vulkan.cpp",
+    "line": 3091,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -4135,23 +4360,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 108,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_add_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 110,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_sub_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 114,
+    "line": 116,
     "category": "x86_simd",
     "tokens": [
       "_mm_adds_epu8"
@@ -4159,7 +4368,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 116,
+    "line": 118,
     "category": "x86_simd",
     "tokens": [
       "_mm_subs_epu8"
@@ -4167,7 +4376,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 252,
+    "line": 257,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -4176,56 +4385,10 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 262,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 263,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_set1_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 264,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_set1_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 265,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_set1_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 266,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_set1_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
     "line": 267,
     "category": "x86_simd",
     "tokens": [
-      "__m128i",
-      "_mm_and_si128",
-      "_mm_slli_epi32"
+      "__m128i"
     ]
   },
   {
@@ -4234,8 +4397,7 @@
     "category": "x86_simd",
     "tokens": [
       "__m128i",
-      "_mm_and_si128",
-      "_mm_slli_epi32"
+      "_mm_set1_epi32"
     ]
   },
   {
@@ -4244,8 +4406,7 @@
     "category": "x86_simd",
     "tokens": [
       "__m128i",
-      "_mm_and_si128",
-      "_mm_slli_epi32"
+      "_mm_set1_epi32"
     ]
   },
   {
@@ -4254,8 +4415,7 @@
     "category": "x86_simd",
     "tokens": [
       "__m128i",
-      "_mm_and_si128",
-      "_mm_slli_epi32"
+      "_mm_set1_epi32"
     ]
   },
   {
@@ -4263,51 +4423,56 @@
     "line": 271,
     "category": "x86_simd",
     "tokens": [
+      "__m128i",
+      "_mm_set1_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 272,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_and_si128",
+      "_mm_slli_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 273,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_and_si128",
+      "_mm_slli_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 274,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_and_si128",
+      "_mm_slli_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 275,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_and_si128",
+      "_mm_slli_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 276,
+    "category": "x86_simd",
+    "tokens": [
       "_mm_or_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 279,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 280,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_set1_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 281,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_set1_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 282,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_set1_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 283,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_set1_epi32"
     ]
   },
   {
@@ -4315,9 +4480,7 @@
     "line": 284,
     "category": "x86_simd",
     "tokens": [
-      "__m128i",
-      "_mm_and_si128",
-      "_mm_srli_epi32"
+      "__m128i"
     ]
   },
   {
@@ -4326,8 +4489,7 @@
     "category": "x86_simd",
     "tokens": [
       "__m128i",
-      "_mm_and_si128",
-      "_mm_srli_epi32"
+      "_mm_set1_epi32"
     ]
   },
   {
@@ -4336,8 +4498,7 @@
     "category": "x86_simd",
     "tokens": [
       "__m128i",
-      "_mm_and_si128",
-      "_mm_srli_epi32"
+      "_mm_set1_epi32"
     ]
   },
   {
@@ -4346,8 +4507,7 @@
     "category": "x86_simd",
     "tokens": [
       "__m128i",
-      "_mm_and_si128",
-      "_mm_srli_epi32"
+      "_mm_set1_epi32"
     ]
   },
   {
@@ -4355,12 +4515,61 @@
     "line": 288,
     "category": "x86_simd",
     "tokens": [
+      "__m128i",
+      "_mm_set1_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 289,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_and_si128",
+      "_mm_srli_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 290,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_and_si128",
+      "_mm_srli_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 291,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_and_si128",
+      "_mm_srli_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 292,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_and_si128",
+      "_mm_srli_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 293,
+    "category": "x86_simd",
+    "tokens": [
       "_mm_or_si128"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 296,
+    "line": 301,
     "category": "x86_simd",
     "tokens": [
       "__m128i"
@@ -4368,7 +4577,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 297,
+    "line": 302,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -4377,7 +4586,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 298,
+    "line": 303,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -4386,7 +4595,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 299,
+    "line": 304,
     "category": "x86_simd",
     "tokens": [
       "_mm_unpackhi_epi64",
@@ -4395,46 +4604,11 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 306,
+    "line": 311,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
       "_mm_mul_epu32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 307,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_mul_epu32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 309,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si64"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 310,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si64",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 311,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si64"
     ]
   },
   {
@@ -4442,24 +4616,6 @@
     "line": 312,
     "category": "x86_simd",
     "tokens": [
-      "_mm_cvtsi128_si64",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 321,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_mul_epu32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 322,
-    "category": "x86_simd",
-    "tokens": [
       "__m128i",
       "_mm_mul_epu32",
       "_mm_srli_si128"
@@ -4467,7 +4623,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 324,
+    "line": 314,
     "category": "x86_simd",
     "tokens": [
       "_mm_cvtsi128_si64"
@@ -4475,7 +4631,24 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 325,
+    "line": 315,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 316,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 317,
     "category": "x86_simd",
     "tokens": [
       "_mm_cvtsi128_si64",
@@ -4487,30 +4660,13 @@
     "line": 326,
     "category": "x86_simd",
     "tokens": [
-      "_mm_cvtsi128_si64"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 327,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si64",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 336,
-    "category": "x86_simd",
-    "tokens": [
       "__m128i",
       "_mm_mul_epu32"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 337,
+    "line": 327,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -4520,7 +4676,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 339,
+    "line": 329,
     "category": "x86_simd",
     "tokens": [
       "_mm_cvtsi128_si64"
@@ -4528,7 +4684,24 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 340,
+    "line": 330,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 331,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 332,
     "category": "x86_simd",
     "tokens": [
       "_mm_cvtsi128_si64",
@@ -4540,30 +4713,13 @@
     "line": 341,
     "category": "x86_simd",
     "tokens": [
-      "_mm_cvtsi128_si64"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 342,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si64",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 351,
-    "category": "x86_simd",
-    "tokens": [
       "__m128i",
       "_mm_mul_epu32"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 352,
+    "line": 342,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -4573,7 +4729,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 354,
+    "line": 344,
     "category": "x86_simd",
     "tokens": [
       "_mm_cvtsi128_si64"
@@ -4581,7 +4737,24 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 355,
+    "line": 345,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 346,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 347,
     "category": "x86_simd",
     "tokens": [
       "_mm_cvtsi128_si64",
@@ -4593,388 +4766,13 @@
     "line": 356,
     "category": "x86_simd",
     "tokens": [
-      "_mm_cvtsi128_si64"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 357,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si64",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 388,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_madd_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 389,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 390,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 391,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 392,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 404,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_shuffle_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 405,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_shuffle_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 406,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_mullo_epi16",
-      "_mm_shuffle_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 407,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_mullo_epi16",
-      "_mm_shuffle_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 408,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_add_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 409,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_extract_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 410,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_extract_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 411,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_extract_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 412,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_extract_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 423,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_madd_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 424,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 425,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 426,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 427,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 438,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_shuffle_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 439,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_shuffle_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 440,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_mullo_epi16",
-      "_mm_shuffle_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 441,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_mullo_epi16",
-      "_mm_shuffle_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 442,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_sub_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 443,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_extract_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 444,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_extract_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 445,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_extract_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 446,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_extract_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 458,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_shufflehi_epi16",
-      "_mm_shufflelo_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 466,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_setr_epi8"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 475,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_madd_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 476,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 477,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 478,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 479,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_cvtsi128_si32",
-      "_mm_srli_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 491,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 492,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 495,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_store_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 496,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_store_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 508,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_set_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 524,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_shuffle_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 532,
-    "category": "x86_simd",
-    "tokens": [
       "__m128i",
       "_mm_mul_epu32"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 533,
+    "line": 357,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -4984,7 +4782,15 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 534,
+    "line": 359,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 360,
     "category": "x86_simd",
     "tokens": [
       "_mm_cvtsi128_si64",
@@ -4993,7 +4799,15 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 535,
+    "line": 361,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 362,
     "category": "x86_simd",
     "tokens": [
       "_mm_cvtsi128_si64",
@@ -5002,23 +4816,253 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 537,
+    "line": 393,
     "category": "x86_simd",
     "tokens": [
-      "_mm_set_epi32"
+      "__m128i",
+      "_mm_madd_epi16"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 556,
+    "line": 394,
     "category": "x86_simd",
     "tokens": [
-      "_mm_unpackhi_epi64"
+      "_mm_cvtsi128_si32"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 564,
+    "line": 395,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 396,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 397,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 409,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_shuffle_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 410,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_shuffle_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 411,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_mullo_epi16",
+      "_mm_shuffle_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 412,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_mullo_epi16",
+      "_mm_shuffle_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 413,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_add_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 414,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_extract_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 415,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_extract_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 416,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_extract_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 417,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_extract_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 428,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_madd_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 429,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 430,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 431,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 432,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 443,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_shuffle_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 444,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_shuffle_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 445,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_mullo_epi16",
+      "_mm_shuffle_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 446,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_mullo_epi16",
+      "_mm_shuffle_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 447,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_sub_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 448,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_extract_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 449,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_extract_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 450,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_extract_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 451,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_extract_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 463,
     "category": "x86_simd",
     "tokens": [
       "_mm_shufflehi_epi16",
@@ -5027,7 +5071,172 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 572,
+    "line": 471,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_setr_epi8"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 480,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_madd_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 481,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 482,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 483,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 484,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 496,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 497,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 500,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_store_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 501,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_store_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 513,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_set_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 529,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_shuffle_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 537,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_mul_epu32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 538,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_mul_epu32",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 539,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 540,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_cvtsi128_si64",
+      "_mm_srli_si128"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 542,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_set_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 561,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_unpackhi_epi64"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 569,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_shufflehi_epi16",
+      "_mm_shufflelo_epi16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
+    "line": 577,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -5036,7 +5245,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 573,
+    "line": 578,
     "category": "x86_simd",
     "tokens": [
       "_mm_set_epi16"
@@ -5044,7 +5253,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "line": 581,
+    "line": 586,
     "category": "x86_simd",
     "tokens": [
       "_mm_shuffle_epi32"
@@ -8444,29 +8653,24 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 736,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_abs_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 737,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_abs_epi16"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
     "line": 738,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
-      "_mm_abs_epi8"
+      "_mm_abs_epi32",
+      "_mm_min_epu32",
+      "_mm_set1_epi32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 739,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_abs_epi16",
+      "_mm_min_epu16",
+      "_mm_set1_epi16"
     ]
   },
   {
@@ -8474,7 +8678,17 @@
     "line": 741,
     "category": "x86_simd",
     "tokens": [
-      "__m128i"
+      "__m128i",
+      "_mm_adds_epu16"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 742,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_subs_epu16"
     ]
   },
   {
@@ -8483,12 +8697,29 @@
     "category": "x86_simd",
     "tokens": [
       "__m128i",
+      "_mm_abs_epi8"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 746,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 748,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
       "_mm_add_epi32"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 744,
+    "line": 749,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8499,7 +8730,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 745,
+    "line": 750,
     "category": "x86_simd",
     "tokens": [
       "_mm_set1_epi32",
@@ -8508,7 +8739,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 746,
+    "line": 751,
     "category": "x86_simd",
     "tokens": [
       "_mm_or_si128"
@@ -8516,7 +8747,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 748,
+    "line": 753,
     "category": "x86_simd",
     "tokens": [
       "__m128i"
@@ -8524,7 +8755,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 750,
+    "line": 755,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8533,7 +8764,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 752,
+    "line": 757,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8544,7 +8775,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 753,
+    "line": 758,
     "category": "x86_simd",
     "tokens": [
       "_mm_set1_epi32",
@@ -8553,28 +8784,10 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 754,
+    "line": 759,
     "category": "x86_simd",
     "tokens": [
       "_mm_andnot_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 757,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 760,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_castps_si128",
-      "_mm_castsi128_ps",
-      "_mm_shuffle_ps"
     ]
   },
   {
@@ -8587,19 +8800,20 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 764,
+    "line": 765,
     "category": "x86_simd",
     "tokens": [
-      "__m128i"
+      "_mm_castps_si128",
+      "_mm_castsi128_ps",
+      "_mm_shuffle_ps"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 766,
+    "line": 767,
     "category": "x86_simd",
     "tokens": [
-      "__m128i",
-      "_mm_setr_epi8"
+      "__m128i"
     ]
   },
   {
@@ -8607,46 +8821,12 @@
     "line": 769,
     "category": "x86_simd",
     "tokens": [
-      "__m128i",
-      "_mm_shuffle_epi8"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 770,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_shuffle_epi8"
+      "__m128i"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
     "line": 771,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_unpacklo_epi64"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 773,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 775,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 777,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8655,7 +8835,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 780,
+    "line": 774,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8664,7 +8844,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 781,
+    "line": 775,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8673,7 +8853,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 782,
+    "line": 776,
     "category": "x86_simd",
     "tokens": [
       "_mm_unpacklo_epi64"
@@ -8681,7 +8861,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 784,
+    "line": 778,
     "category": "x86_simd",
     "tokens": [
       "__m128i"
@@ -8689,7 +8869,58 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 780,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 782,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_setr_epi8"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 785,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_shuffle_epi8"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 786,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_shuffle_epi8"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
     "line": 787,
+    "category": "x86_simd",
+    "tokens": [
+      "_mm_unpacklo_epi64"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 789,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 792,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8699,7 +8930,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 788,
+    "line": 793,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8709,7 +8940,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 791,
+    "line": 796,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8720,43 +8951,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 794,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_custom_sllv_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 795,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_custom_srlv_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 796,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_custom_srav_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 798,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_custom_sllv_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 812,
+    "line": 802,
     "category": "x86_simd",
     "tokens": [
       "__m128i"
@@ -8764,29 +8959,26 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 817,
+    "line": 803,
     "category": "x86_simd",
     "tokens": [
-      "__m128i",
-      "_mm_custom_srlv_epi32"
+      "__m128i"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 820,
+    "line": 804,
     "category": "x86_simd",
     "tokens": [
-      "__m128i",
-      "_mm_storeu_si128"
+      "__m128i"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 821,
+    "line": 807,
     "category": "x86_simd",
     "tokens": [
-      "__m128i",
-      "_mm_storeu_si128"
+      "__m128i"
     ]
   },
   {
@@ -8794,49 +8986,12 @@
     "line": 826,
     "category": "x86_simd",
     "tokens": [
-      "__m128i",
-      "_mm_loadu_si128"
+      "_mm_set_epi64x"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 829,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_custom_srav_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 832,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_storeu_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 833,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_storeu_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 838,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_loadu_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 842,
+    "line": 830,
     "category": "x86_simd",
     "tokens": [
       "__m128i"
@@ -8844,7 +8999,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 844,
+    "line": 832,
     "category": "x86_simd",
     "tokens": [
       "_mm_set1_epi64x"
@@ -8852,7 +9007,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 847,
+    "line": 835,
     "category": "x86_simd",
     "tokens": [
       "_mm_unpacklo_epi64"
@@ -8860,7 +9015,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 848,
+    "line": 836,
     "category": "x86_simd",
     "tokens": [
       "_mm_unpackhi_epi64"
@@ -8868,7 +9023,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 849,
+    "line": 837,
     "category": "x86_simd",
     "tokens": [
       "_mm_packs_epi32"
@@ -8876,7 +9031,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 850,
+    "line": 838,
     "category": "x86_simd",
     "tokens": [
       "_mm_packs_epi32",
@@ -8885,7 +9040,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 851,
+    "line": 839,
     "category": "x86_simd",
     "tokens": [
       "_mm_packs_epi32",
@@ -8895,7 +9050,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 908,
+    "line": 896,
     "category": "x86_simd",
     "tokens": [
       "__m128i"
@@ -8903,7 +9058,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 915,
+    "line": 903,
     "category": "x86_simd",
     "tokens": [
       "_mm_setzero_si128"
@@ -8911,7 +9066,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 925,
+    "line": 913,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8920,7 +9075,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 928,
+    "line": 916,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8929,7 +9084,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 930,
+    "line": 918,
     "category": "x86_simd",
     "tokens": [
       "_mm_or_si128",
@@ -8938,7 +9093,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 931,
+    "line": 919,
     "category": "x86_simd",
     "tokens": [
       "_mm_bsrli_si128",
@@ -8947,7 +9102,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 938,
+    "line": 926,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8956,7 +9111,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 939,
+    "line": 927,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8965,7 +9120,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 944,
+    "line": 932,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8974,7 +9129,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 948,
+    "line": 936,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -8984,7 +9139,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 983,
+    "line": 971,
     "category": "x86_simd",
     "tokens": [
       "_mm_set_epi64x"
@@ -8992,7 +9147,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 987,
+    "line": 975,
     "category": "x86_simd",
     "tokens": [
       "__m128i"
@@ -9000,7 +9155,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 988,
+    "line": 976,
     "category": "x86_simd",
     "tokens": [
       "_mm_unpacklo_epi64"
@@ -9008,7 +9163,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 989,
+    "line": 977,
     "category": "x86_simd",
     "tokens": [
       "_mm_shufflehi_epi16",
@@ -9017,7 +9172,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 990,
+    "line": 978,
     "category": "x86_simd",
     "tokens": [
       "_mm_shuffle_epi32"
@@ -9025,7 +9180,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 991,
+    "line": 979,
     "category": "x86_simd",
     "tokens": [
       "_mm_shuffle_epi32"
@@ -9033,7 +9188,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 1001,
+    "line": 989,
     "category": "x86_simd",
     "tokens": [
       "_mm_setzero_si128"
@@ -9041,7 +9196,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 1003,
+    "line": 991,
     "category": "x86_simd",
     "tokens": [
       "__m128i"
@@ -9049,10 +9204,19 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 1009,
+    "line": 997,
     "category": "x86_simd",
     "tokens": [
       "_mm_cvtsi128_si64"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
+    "line": 1007,
+    "category": "x86_simd",
+    "tokens": [
+      "__m128i",
+      "_mm_cvtsi64_si128"
     ]
   },
   {
@@ -9066,7 +9230,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 1031,
+    "line": 1029,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -9075,16 +9239,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 1041,
-    "category": "x86_simd",
-    "tokens": [
-      "__m128i",
-      "_mm_cvtsi64_si128"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "line": 1051,
+    "line": 1039,
     "category": "x86_simd",
     "tokens": [
       "__m128i",
@@ -9229,87 +9384,63 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 26,
-    "category": "thread_time",
+    "line": 27,
+    "category": "x86_simd",
     "tokens": [
-      "steady_clock"
+      "xmmintrin"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 28,
-    "category": "thread_time",
+    "line": 31,
+    "category": "desktop_os",
     "tokens": [
-      "condition_variable"
+      "_WIN32"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 30,
+    "line": 39,
     "category": "thread_time",
     "tokens": [
-      "steady_clock"
+      "fesetround"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 34,
-    "category": "thread_time",
+    "line": 40,
+    "category": "x86_simd",
     "tokens": [
-      "condition_variable"
+      "_mm_getcsr"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 38,
-    "category": "thread_time",
+    "line": 43,
+    "category": "x86_simd",
     "tokens": [
-      "steady_clock"
+      "_mm_getcsr"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 51,
-    "category": "thread_time",
+    "line": 44,
+    "category": "x86_simd",
     "tokens": [
-      "condition_variable"
+      "_mm_setcsr"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 65,
-    "category": "thread_time",
+    "line": 56,
+    "category": "x86_simd",
     "tokens": [
-      "condition_variable"
+      "_mm_pause"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 69,
-    "category": "thread_time",
-    "tokens": [
-      "steady_clock"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 76,
-    "category": "thread_time",
-    "tokens": [
-      "condition_variable"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 80,
-    "category": "thread_time",
-    "tokens": [
-      "steady_clock"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 92,
+    "line": 88,
     "category": "thread_time",
     "tokens": [
       "std::thread"
@@ -9317,7 +9448,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 104,
+    "line": 90,
     "category": "thread_time",
     "tokens": [
       "std::thread"
@@ -9325,15 +9456,143 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "line": 120,
+    "line": 91,
     "category": "thread_time",
     "tokens": [
       "std::thread"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 113,
+    "category": "desktop_os",
+    "tokens": [
+      "_WIN32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 114,
+    "category": "thread_time",
+    "tokens": [
+      "std::thread"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 116,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_t"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 122,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 124,
+    "category": "thread_time",
+    "tokens": [
+      "condition_variable"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
     "line": 126,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 130,
+    "category": "thread_time",
+    "tokens": [
+      "condition_variable"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 134,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 147,
+    "category": "thread_time",
+    "tokens": [
+      "condition_variable"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 161,
+    "category": "thread_time",
+    "tokens": [
+      "condition_variable"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 165,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 172,
+    "category": "thread_time",
+    "tokens": [
+      "condition_variable"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 176,
+    "category": "thread_time",
+    "tokens": [
+      "steady_clock"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 188,
+    "category": "thread_time",
+    "tokens": [
+      "std::thread"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 200,
+    "category": "thread_time",
+    "tokens": [
+      "std::thread"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 216,
+    "category": "thread_time",
+    "tokens": [
+      "std::thread"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
+    "line": 222,
     "category": "thread_time",
     "tokens": [
       "std::thread"
@@ -11353,7 +11612,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 88,
+    "line": 90,
     "category": "file_io",
     "tokens": [
       "sceMcTblGetDir"
@@ -11361,7 +11620,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 94,
+    "line": 96,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11369,7 +11628,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 133,
+    "line": 135,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11377,7 +11636,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 136,
+    "line": 138,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11385,7 +11644,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 146,
+    "line": 148,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11393,7 +11652,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 147,
+    "line": 149,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11401,7 +11660,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 157,
+    "line": 159,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11409,7 +11668,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 175,
+    "line": 177,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11417,15 +11676,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 266,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 324,
+    "line": 268,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11441,7 +11692,15 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 330,
+    "line": 328,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 332,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -11449,7 +11708,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 333,
+    "line": 335,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11457,7 +11716,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 334,
+    "line": 336,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11465,7 +11724,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 353,
+    "line": 355,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11473,7 +11732,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 356,
+    "line": 358,
     "category": "file_io",
     "tokens": [
       "ifstream"
@@ -11481,15 +11740,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 369,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 384,
+    "line": 371,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11498,6 +11749,14 @@
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
     "line": 386,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 388,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -11505,7 +11764,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 392,
+    "line": 394,
     "category": "desktop_os",
     "tokens": [
       "__linux__"
@@ -11513,7 +11772,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 404,
+    "line": 413,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -11521,23 +11780,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 408,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 411,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 412,
+    "line": 417,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11553,7 +11796,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 451,
+    "line": 421,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11561,7 +11804,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 465,
+    "line": 429,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11569,7 +11812,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 467,
+    "line": 460,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11577,7 +11820,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 481,
+    "line": 474,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11585,7 +11828,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 482,
+    "line": 476,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11593,10 +11836,10 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 487,
+    "line": 490,
     "category": "file_io",
     "tokens": [
-      "ifstream"
+      "filesystem"
     ]
   },
   {
@@ -11609,23 +11852,15 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 493,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
     "line": 496,
     "category": "file_io",
     "tokens": [
-      "filesystem"
+      "ifstream"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 503,
+    "line": 500,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11633,7 +11868,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 523,
+    "line": 502,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11641,7 +11876,31 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 525,
+    "line": 505,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 512,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 532,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 534,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -11649,7 +11908,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 528,
+    "line": 537,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11657,7 +11916,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 530,
+    "line": 539,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11665,7 +11924,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 531,
+    "line": 540,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11673,15 +11932,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 545,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 572,
+    "line": 554,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11697,7 +11948,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 600,
+    "line": 590,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11705,7 +11956,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 602,
+    "line": 609,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11713,7 +11964,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 623,
+    "line": 611,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11721,7 +11972,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 625,
+    "line": 632,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11729,7 +11980,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 637,
+    "line": 634,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11737,7 +11988,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 640,
+    "line": 646,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11745,7 +11996,15 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 652,
+    "line": 649,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 661,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -11753,7 +12012,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 659,
+    "line": 668,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11761,7 +12020,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 662,
+    "line": 671,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11769,7 +12028,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 797,
+    "line": 806,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11777,7 +12036,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 828,
+    "line": 837,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11785,7 +12044,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 838,
+    "line": 847,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11793,7 +12052,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 872,
+    "line": 881,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -11801,7 +12060,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 908,
+    "line": 917,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11809,7 +12068,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 910,
+    "line": 919,
     "category": "desktop_os",
     "tokens": [
       "_WIN32"
@@ -11817,7 +12076,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 921,
+    "line": 930,
     "category": "desktop_os",
     "tokens": [
       "__linux__"
@@ -11825,7 +12084,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 931,
+    "line": 950,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11833,7 +12092,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 961,
+    "line": 980,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11841,26 +12100,10 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1025,
+    "line": 1044,
     "category": "file_io",
     "tokens": [
       "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1035,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1041,
-    "category": "thread_time",
-    "tokens": [
-      "steady_clock"
     ]
   },
   {
@@ -11874,33 +12117,9 @@
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
     "line": 1060,
-    "category": "file_io",
+    "category": "thread_time",
     "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1066,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1068,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1072,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
+      "steady_clock"
     ]
   },
   {
@@ -11913,7 +12132,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1078,
+    "line": 1079,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11921,7 +12140,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1083,
+    "line": 1085,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11929,7 +12148,47 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1116,
+    "line": 1087,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1091,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1092,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1097,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1102,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1135,
     "category": "file_io",
     "tokens": [
       "ifstream"
@@ -11937,39 +12196,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1124,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1126,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1132,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1133,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1144,
+    "line": 1143,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11985,7 +12212,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1156,
+    "line": 1151,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -11993,7 +12220,39 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1197,
+    "line": 1152,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1163,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1164,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1175,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1216,
     "category": "file_io",
     "tokens": [
       "sceMcChangeThreadPriority"
@@ -12001,7 +12260,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1202,
+    "line": 1221,
     "category": "file_io",
     "tokens": [
       "sceMcChdir"
@@ -12009,23 +12268,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1228,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1230,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1231,
+    "line": 1247,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12036,12 +12279,28 @@
     "line": 1249,
     "category": "file_io",
     "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1250,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1268,
+    "category": "file_io",
+    "tokens": [
       "sceMcClose"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1269,
+    "line": 1288,
     "category": "file_io",
     "tokens": [
       "sceMcDelete"
@@ -12049,7 +12308,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1290,
+    "line": 1309,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12057,7 +12316,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1292,
+    "line": 1311,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12065,7 +12324,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1294,
+    "line": 1313,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12073,15 +12332,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1303,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1304,
+    "line": 1322,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12092,7 +12343,7 @@
     "line": 1323,
     "category": "file_io",
     "tokens": [
-      "sceMcEnd"
+      "filesystem"
     ]
   },
   {
@@ -12100,12 +12351,20 @@
     "line": 1342,
     "category": "file_io",
     "tokens": [
+      "sceMcEnd"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1361,
+    "category": "file_io",
+    "tokens": [
       "sceMcFlush"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1358,
+    "line": 1377,
     "category": "file_io",
     "tokens": [
       "sceMcFormat"
@@ -12113,31 +12372,31 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1370,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1372,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1374,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
     "line": 1389,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1391,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1393,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1408,
     "category": "file_io",
     "tokens": [
       "sceMcGetDir"
@@ -12145,47 +12404,31 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1423,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1425,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1426,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1438,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1441,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
     "line": 1442,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1444,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1445,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1457,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12201,7 +12444,23 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1511,
+    "line": 1461,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1479,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1530,
     "category": "file_io",
     "tokens": [
       "sceMcGetEntSpace"
@@ -12209,7 +12468,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1520,
+    "line": 1539,
     "category": "file_io",
     "tokens": [
       "sceMcGetInfo"
@@ -12217,7 +12476,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1575,
+    "line": 1594,
     "category": "file_io",
     "tokens": [
       "sceMcGetSlotMax"
@@ -12225,7 +12484,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1580,
+    "line": 1599,
     "category": "file_io",
     "tokens": [
       "sceMcInit"
@@ -12233,7 +12492,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1600,
+    "line": 1619,
     "category": "file_io",
     "tokens": [
       "sceMcMkdir"
@@ -12241,7 +12500,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1620,
+    "line": 1639,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12249,7 +12508,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1622,
+    "line": 1641,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12257,31 +12516,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1624,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1626,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1627,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1633,
+    "line": 1643,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12292,12 +12527,36 @@
     "line": 1645,
     "category": "file_io",
     "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1646,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1652,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1664,
+    "category": "file_io",
+    "tokens": [
       "sceMcOpen"
     ]
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1665,
+    "line": 1684,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12305,7 +12564,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1668,
+    "line": 1687,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12313,7 +12572,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1673,
+    "line": 1692,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12321,7 +12580,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1681,
+    "line": 1700,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12329,7 +12588,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1718,
+    "line": 1737,
     "category": "file_io",
     "tokens": [
       "sceMcRead"
@@ -12337,7 +12596,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1756,
+    "line": 1775,
     "category": "file_io",
     "tokens": [
       "sceMcRename"
@@ -12345,7 +12604,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1775,
+    "line": 1794,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12353,7 +12612,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1777,
+    "line": 1796,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12361,7 +12620,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1780,
+    "line": 1799,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12369,7 +12628,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1781,
+    "line": 1800,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12377,7 +12636,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1784,
+    "line": 1803,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12385,7 +12644,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1807,
+    "line": 1826,
     "category": "file_io",
     "tokens": [
       "sceMcSeek"
@@ -12393,7 +12652,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1829,
+    "line": 1848,
     "category": "file_io",
     "tokens": [
       "fseek"
@@ -12401,7 +12660,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1845,
+    "line": 1864,
     "category": "file_io",
     "tokens": [
       "sceMcSetFileInfo"
@@ -12409,7 +12668,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1863,
+    "line": 1882,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12417,7 +12676,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1866,
+    "line": 1885,
     "category": "file_io",
     "tokens": [
       "filesystem"
@@ -12425,7 +12684,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1878,
+    "line": 1897,
     "category": "file_io",
     "tokens": [
       "sceMcSync"
@@ -12433,7 +12692,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1922,
+    "line": 1941,
     "category": "file_io",
     "tokens": [
       "sceMcUnformat"
@@ -12441,31 +12700,31 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1934,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1936,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "line": 1938,
-    "category": "file_io",
-    "tokens": [
-      "filesystem"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
     "line": 1953,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1955,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1957,
+    "category": "file_io",
+    "tokens": [
+      "filesystem"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
+    "line": 1972,
     "category": "file_io",
     "tokens": [
       "sceMcWrite"
@@ -13193,7 +13452,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 90,
+    "line": 102,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -13201,7 +13460,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 608,
+    "line": 631,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -13209,7 +13468,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 827,
+    "line": 850,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -13217,7 +13476,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 2791,
+    "line": 2962,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -13225,7 +13484,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 2822,
+    "line": 2993,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -13233,7 +13492,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 3264,
+    "line": 3492,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -13241,7 +13500,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 3330,
+    "line": 3558,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -13249,7 +13508,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 3459,
+    "line": 3687,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -13257,7 +13516,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 3479,
+    "line": 3707,
     "category": "file_io",
     "tokens": [
       "fopen"
@@ -13265,7 +13524,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 4851,
+    "line": 5088,
     "category": "thread_time",
     "tokens": [
       "std::thread"
@@ -13273,7 +13532,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 5146,
+    "line": 5384,
     "category": "thread_time",
     "tokens": [
       "condition_variable"
@@ -13281,7 +13540,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 5148,
+    "line": 5386,
     "category": "thread_time",
     "tokens": [
       "std::thread"
@@ -13289,7 +13548,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "line": 5225,
+    "line": 5463,
     "category": "thread_time",
     "tokens": [
       "condition_variable"
@@ -13577,7 +13836,95 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "line": 10,
+    "line": 16,
+    "category": "desktop_os",
+    "tokens": [
+      "_WIN32"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 41,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_set_qos_class_self_np"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 43,
+    "category": "thread_time",
+    "tokens": [
+      "std::thread"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 50,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_attr_t"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 51,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_attr_init"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 53,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_attr_setstacksize"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 55,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_create"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 56,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_attr_destroy"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 60,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_create"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 74,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_join"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 80,
+    "category": "thread_time",
+    "tokens": [
+      "pthread_detach"
+    ]
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
+    "line": 95,
     "category": "desktop_os",
     "tokens": [
       "windows.h"
@@ -13585,7 +13932,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "line": 24,
+    "line": 109,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -13593,7 +13940,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "line": 31,
+    "line": 116,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -13601,7 +13948,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "line": 35,
+    "line": 120,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -13609,7 +13956,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "line": 38,
+    "line": 123,
     "category": "thread_time",
     "tokens": [
       "condition_variable"
@@ -13617,7 +13964,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "line": 40,
+    "line": 125,
     "category": "thread_time",
     "tokens": [
       "condition_variable"
@@ -14066,23 +14413,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 13,
-    "category": "x86_simd",
-    "tokens": [
-      "immintrin"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 18,
-    "category": "x86_simd",
-    "tokens": [
-      "xmmintrin"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 40,
+    "line": 38,
     "category": "thread_time",
     "tokens": [
       "condition_variable"
@@ -14090,7 +14421,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 41,
+    "line": 39,
     "category": "thread_time",
     "tokens": [
       "condition_variable"
@@ -14098,15 +14429,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 46,
-    "category": "thread_time",
-    "tokens": [
-      "std::thread"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 54,
+    "line": 52,
     "category": "thread_time",
     "tokens": [
       "steady_clock"
@@ -14114,7 +14437,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 65,
+    "line": 63,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -14122,7 +14445,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 66,
+    "line": 64,
     "category": "thread_time",
     "tokens": [
       "thread_local"
@@ -14130,7 +14453,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 104,
+    "line": 102,
     "category": "thread_time",
     "tokens": [
       "condition_variable"
@@ -14138,106 +14461,10 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 106,
-    "category": "thread_time",
-    "tokens": [
-      "std::thread"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 118,
+    "line": 116,
     "category": "thread_time",
     "tokens": [
       "condition_variable"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 146,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_pause"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 168,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_getcsr"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 169,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_setcsr"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 210,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_pause"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 224,
-    "category": "thread_time",
-    "tokens": [
-      "std::thread"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 242,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_getcsr"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 243,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_setcsr"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 334,
-    "category": "thread_time",
-    "tokens": [
-      "std::thread"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 346,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_getcsr"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 432,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_getcsr"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "line": 491,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_pause"
     ]
   },
   {
@@ -14567,30 +14794,6 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp",
-    "line": 2161,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_getcsr"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp",
-    "line": 2162,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_setcsr"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp",
-    "line": 2164,
-    "category": "x86_simd",
-    "tokens": [
-      "_mm_setcsr"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp",
     "line": 2175,
     "category": "thread_time",
     "tokens": [
@@ -14700,14 +14903,6 @@
     "category": "x86_simd",
     "tokens": [
       "_mm_extract_epi32"
-    ]
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp",
-    "line": 3156,
-    "category": "thread_time",
-    "tokens": [
-      "std::thread"
     ]
   },
   {

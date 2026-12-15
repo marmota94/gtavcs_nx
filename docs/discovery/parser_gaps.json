@@ -1,22 +1,22 @@
 [
   {
     "file": "src/debug/crash.cpp",
-    "line": 73,
+    "line": 79,
     "kind": "ERROR"
   },
   {
     "file": "src/debug/crash.cpp",
-    "line": 102,
+    "line": 108,
     "kind": "ERROR"
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 608,
+    "line": 687,
     "kind": "ERROR"
   },
   {
     "file": "src/debug/profiler.cpp",
-    "line": 608,
+    "line": 687,
     "kind": "ERROR"
   },
   {
@@ -41,27 +41,27 @@
   },
   {
     "file": "src/game/vcs_aim.cpp",
-    "line": 209,
+    "line": 217,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_aim.cpp",
-    "line": 223,
+    "line": 231,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_aim.cpp",
-    "line": 243,
+    "line": 251,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_aim.cpp",
-    "line": 258,
+    "line": 266,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_carcam.cpp",
-    "line": 266,
+    "line": 287,
     "kind": "ERROR"
   },
   {
@@ -82,6 +82,86 @@
   {
     "file": "src/game/vcs_display.cpp",
     "line": 169,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_driveby.cpp",
+    "line": 91,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 246,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 303,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 339,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 356,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 375,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 389,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 409,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 423,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 437,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 479,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 523,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 552,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 565,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 585,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_effects_timing.cpp",
+    "line": 602,
     "kind": "ERROR"
   },
   {
@@ -156,57 +236,57 @@
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 157,
+    "line": 168,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 361,
+    "line": 383,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 369,
+    "line": 391,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 377,
+    "line": 399,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 384,
+    "line": 406,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 401,
+    "line": 423,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 408,
+    "line": 430,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 419,
+    "line": 441,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 452,
+    "line": 474,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 478,
+    "line": 500,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_hud.cpp",
-    "line": 486,
+    "line": 508,
     "kind": "ERROR"
   },
   {
@@ -235,48 +315,48 @@
     "kind": "ERROR"
   },
   {
-    "file": "src/game/vcs_overrides.cpp",
-    "line": 81,
+    "file": "src/game/vcs_music_timing.cpp",
+    "line": 49,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 105,
+    "line": 88,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 121,
+    "line": 112,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 135,
+    "line": 128,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 155,
+    "line": 142,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 178,
+    "line": 162,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 188,
+    "line": 185,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 216,
+    "line": 195,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 230,
+    "line": 223,
     "kind": "ERROR"
   },
   {
@@ -286,77 +366,77 @@
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 252,
+    "line": 244,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 261,
+    "line": 259,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 279,
+    "line": 268,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 335,
+    "line": 286,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 358,
+    "line": 342,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 607,
+    "line": 365,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 684,
+    "line": 614,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 715,
+    "line": 691,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 739,
+    "line": 722,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 776,
+    "line": 746,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 851,
+    "line": 783,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 905,
+    "line": 858,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 911,
+    "line": 912,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 965,
+    "line": 918,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 970,
+    "line": 972,
     "kind": "ERROR"
   },
   {
@@ -366,57 +446,102 @@
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 1022,
+    "line": 984,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 1055,
+    "line": 1029,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 1068,
+    "line": 1062,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 1094,
+    "line": 1075,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 1115,
+    "line": 1101,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 1140,
+    "line": 1124,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 1154,
+    "line": 1149,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 1251,
+    "line": 1163,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_overrides.cpp",
-    "line": 1306,
+    "line": 1267,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_overrides.cpp",
+    "line": 1322,
     "kind": ";"
   },
   {
-    "file": "src/game/vcs_physics_timing.cpp",
-    "line": 124,
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 381,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_particle_timing.cpp",
+    "line": 581,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_physics_timing.cpp",
-    "line": 151,
+    "line": 148,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_physics_timing.cpp",
+    "line": 174,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_physics_timing.cpp",
+    "line": 224,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_physics_timing.cpp",
+    "line": 275,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 645,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 814,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 821,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_prompts.cpp",
+    "line": 828,
     "kind": "ERROR"
   },
   {
@@ -426,62 +551,72 @@
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2138,
+    "line": 2373,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2220,
+    "line": 2455,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2225,
+    "line": 2460,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2231,
+    "line": 2466,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2280,
+    "line": 2515,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2318,
+    "line": 2553,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2338,
+    "line": 2573,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2347,
+    "line": 2582,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2374,
+    "line": 2609,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2389,
+    "line": 2624,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_rsl_world.cpp",
-    "line": 2404,
+    "line": 2639,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 116,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_script_fixes.cpp",
+    "line": 137,
     "kind": "ERROR"
   },
   {
     "file": "src/game/vcs_script_timing.cpp",
-    "line": 372,
+    "line": 387,
     "kind": "ERROR"
   },
   {
@@ -560,19 +695,79 @@
     "kind": "ERROR"
   },
   {
-    "file": "src/platform/platform_sdl3.cpp",
-    "line": 267,
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 138,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 286,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 297,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 309,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 343,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/game/vcs_world_detail.cpp",
+    "line": 352,
     "kind": "ERROR"
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 761,
+    "line": 301,
+    "kind": "ERROR"
+  },
+  {
+    "file": "src/platform/platform_sdl3.cpp",
+    "line": 824,
     "kind": ")"
   },
   {
     "file": "src/platform/platform_sdl3.cpp",
-    "line": 761,
+    "line": 824,
     "kind": "ERROR"
+  },
+  {
+    "file": "src/rhi/d3d11/rhi_d3d11.cpp",
+    "line": 88,
+    "kind": ";"
+  },
+  {
+    "file": "src/rhi/d3d11/rhi_d3d11.cpp",
+    "line": 89,
+    "kind": ";"
+  },
+  {
+    "file": "src/rhi/d3d11/rhi_d3d11.cpp",
+    "line": 90,
+    "kind": ";"
+  },
+  {
+    "file": "src/rhi/d3d11/rhi_d3d11.cpp",
+    "line": 91,
+    "kind": ";"
+  },
+  {
+    "file": "src/rhi/d3d11/rhi_d3d11.cpp",
+    "line": 95,
+    "kind": ";"
+  },
+  {
+    "file": "src/rhi/d3d11/rhi_d3d11.cpp",
+    "line": 96,
+    "kind": ";"
   },
   {
     "file": "src/rhi/vulkan/rhi_vulkan.cpp",
@@ -3061,7 +3256,7 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/include/runtime/gs/gs_hw.h",
-    "line": 68,
+    "line": 69,
     "kind": "type_identifier"
   },
   {

@@ -110,7 +110,9 @@ ends in the first report at t=0: the `progress` and `threads` lines, then nothin
 thread's swscaler line follows). The next call there was the first `clocks` line, which opened three clkrst sessions to
 **pcv** (and apm, psm). Atmosphère crash reports of the same moment: **pcv** aborted (User Break, 0xCC0B), then
 **nvservices** (0xE401); the fatal service itself then aborted (the user's photo: Title ID 0100000000000034,
-std::abort, `report_681e6ed0983.bin`); the user pressed POWER. The run before with the same NRO (clocks-docked) read
+std::abort); the user pressed POWER. The raw report is retained privately at
+`build/evidence/M10/crash-wide0/report_681e6ed0983.bin` (SHA-256 `bc5312db5fa81480545b16484b2df0eb8d083cae150e79bce9a7bcb3f3166fb8`).
+The run before with the same NRO (clocks-docked) read
 the clocks without trouble; sys-clk on this console also holds pcv sessions.
 
 Fix (src/switch/clocks.c): no clkrst and no apm: the line keeps the performance mode (applet), the charger and battery

@@ -35,8 +35,8 @@ class GlslShadersTest(unittest.TestCase):
         names = [v[3] for v in found]
         self.assertEqual(len(names), 39)
         self.assertEqual(len(set(names)), 39)
-        # what upstream's gs_shaders.cpp uses for the D3D11 / Vulkan backends is what the generator made
-        used = set(re.findall(r"\{(k\w+?)(?:_spv)?, sizeof", (UPSTREAM / "src/render/gs_shaders.cpp").read_text()))
+        # The GLSL generator covers the same variants as the desktop backends.
+        used = set(re.findall(r"\{(k\w+?)(?:_spv|_msl)?, sizeof", (UPSTREAM / "src/render/gs_shaders.cpp").read_text()))
         self.assertEqual(used, set(names))
         header, manifest = self.generate()
         for name in names:

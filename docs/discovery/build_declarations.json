@@ -51,132 +51,137 @@
   },
   {
     "file": "CMakeLists.txt",
-    "line": 42,
-    "statement_start": "set(_vcs_jobs 1)"
-  },
-  {
-    "file": "CMakeLists.txt",
-    "line": 45,
-    "statement_start": "set(_vcs_jobs ${_vcs_cores})"
-  },
-  {
-    "file": "CMakeLists.txt",
-    "line": 47,
-    "statement_start": "set(VCS_COMPILE_JOBS ${_vcs_jobs} CACHE STRING \"Parallel compile jobs (default: one per 2 GB of memory, at most one per core)\")"
-  },
-  {
-    "file": "CMakeLists.txt",
-    "line": 48,
-    "statement_start": "set(PS2X_LTO_JOBS ${_vcs_jobs} CACHE STRING \"Parallel ThinLTO backend jobs at the game's link\")"
-  },
-  {
-    "file": "CMakeLists.txt",
-    "line": 50,
-    "statement_start": "set(CMAKE_JOB_POOL_COMPILE vcs_compile)"
-  },
-  {
-    "file": "CMakeLists.txt",
-    "line": 54,
-    "statement_start": "set(VCS_HAVE_GENERATED OFF)"
+    "line": 31,
+    "statement_start": "set(CMAKE_REQUIRED_FLAGS \"-Werror\")"
   },
   {
     "file": "CMakeLists.txt",
     "line": 56,
+    "statement_start": "set(_vcs_jobs 1)"
+  },
+  {
+    "file": "CMakeLists.txt",
+    "line": 59,
+    "statement_start": "set(_vcs_jobs ${_vcs_cores})"
+  },
+  {
+    "file": "CMakeLists.txt",
+    "line": 61,
+    "statement_start": "set(VCS_COMPILE_JOBS ${_vcs_jobs} CACHE STRING \"Parallel compile jobs (default: one per 2 GB of memory, at most one per core)\")"
+  },
+  {
+    "file": "CMakeLists.txt",
+    "line": 62,
+    "statement_start": "set(PS2X_LTO_JOBS ${_vcs_jobs} CACHE STRING \"Parallel ThinLTO backend jobs at the game's link\")"
+  },
+  {
+    "file": "CMakeLists.txt",
+    "line": 64,
+    "statement_start": "set(CMAKE_JOB_POOL_COMPILE vcs_compile)"
+  },
+  {
+    "file": "CMakeLists.txt",
+    "line": 68,
+    "statement_start": "set(VCS_HAVE_GENERATED OFF)"
+  },
+  {
+    "file": "CMakeLists.txt",
+    "line": 70,
     "statement_start": "set(VCS_HAVE_GENERATED ON)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 58,
+    "line": 72,
     "statement_start": "set(PS2X_BUILD_RUNTIME ${VCS_HAVE_GENERATED} CACHE BOOL \"\" FORCE)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 71,
+    "line": 85,
     "statement_start": "set(PS2X_RUNNER_SOURCE_DIR \"${VCS_GENERATED_DIR}\" CACHE PATH \"\" FORCE)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 72,
+    "line": 86,
     "statement_start": "set(PS2X_RUNNER_EXTRA_SOURCES \"${VCS_SOURCES}\" CACHE STRING \"\" FORCE)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 73,
+    "line": 87,
     "statement_start": "set(PS2X_RUNNER_MAIN \"${CMAKE_SOURCE_DIR}/src/main.cpp\" CACHE FILEPATH \"\" FORCE)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 75,
+    "line": 89,
     "statement_start": "set(PS2X_PARALLEL_GS_DIR \"${CMAKE_SOURCE_DIR}/third_party/parallel-gs\" CACHE PATH \"\" FORCE)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 77,
+    "line": 91,
     "statement_start": "add_subdirectory(src/platform)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 78,
+    "line": 92,
     "statement_start": "add_subdirectory(src/rhi)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 79,
+    "line": 93,
     "statement_start": "add_subdirectory(src/render)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 80,
+    "line": 94,
     "statement_start": "add_library(vcs_host INTERFACE)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 81,
+    "line": 95,
     "statement_start": "target_link_libraries(vcs_host INTERFACE vcs_platform vcs_render)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 82,
+    "line": 96,
     "statement_start": "set(PS2X_HOST_PLATFORM_TARGET vcs_host CACHE STRING \"\" FORCE)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 84,
+    "line": 98,
     "statement_start": "add_subdirectory(third_party/PS2Recomp)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 91,
+    "line": 105,
     "statement_start": "set(VCS_GAME_DIR \"\" CACHE PATH \"Where vcs.exe, its DLLs and vcs.ini go (empty: build/ for build/release)\")"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 100,
+    "line": 114,
     "statement_start": "target_link_libraries(ps2EntryRunner PRIVATE vcs_host) # main.cpp: settings menu (Dear ImGui), presenter aspect"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 124,
+    "line": 153,
     "statement_start": "target_compile_options(${t} PRIVATE /Z7)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 131,
+    "line": 160,
     "statement_start": "target_link_libraries(ps2EntryRunner PRIVATE dbghelp)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 138,
+    "line": 167,
     "statement_start": "target_compile_options(${t} PRIVATE -g -gcodeview)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 145,
+    "line": 174,
     "statement_start": "target_link_libraries(ps2EntryRunner PRIVATE dbghelp)"
   },
   {
     "file": "CMakeLists.txt",
-    "line": 152,
+    "line": 181,
     "statement_start": "target_compile_options(${t} PRIVATE -gline-tables-only -fno-omit-frame-pointer)"
   },
   {
@@ -226,87 +231,132 @@
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 78,
-    "statement_start": "find_package(PkgConfig REQUIRED)"
-  },
-  {
-    "file": "launcher/CMakeLists.txt",
     "line": 79,
     "statement_start": "find_package(Python3 REQUIRED COMPONENTS Interpreter)"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 84,
+    "line": 85,
+    "statement_start": "set(_msl_stage vert)"
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 87,
+    "statement_start": "set(_msl_stage frag)"
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 99,
+    "statement_start": "set(VCS_ICNS \"${VCS_LAUNCHER_SHADERS}/launcher.icns\")"
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 108,
+    "statement_start": "set(_vcs_objcxx"
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 113,
+    "statement_start": "add_executable(VCSLauncher MACOSX_BUNDLE"
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 122,
+    "statement_start": "target_link_libraries(VCSLauncher PRIVATE \"-framework AppKit\" \"-framework Metal\" \"-framework QuartzCore\""
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 125,
+    "statement_start": "target_compile_options(VCSLauncher PRIVATE -Wall -Wextra -Wno-missing-field-initializers -Wno-unused-parameter"
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 133,
+    "statement_start": "find_package(PkgConfig REQUIRED)"
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 134,
+    "statement_start": "find_package(Python3 REQUIRED COMPONENTS Interpreter)"
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 139,
     "statement_start": "set(VCS_WAYLAND_PROTOCOLS_DIR \"\" CACHE PATH \"wayland-protocols' XML folder (empty: the system's)\")"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 104,
+    "line": 159,
     "statement_start": "set(_glsl_stage vert)"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 106,
+    "line": 161,
     "statement_start": "set(_glsl_stage frag)"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 128,
+    "line": 183,
     "statement_start": "set(VCS_PROTOCOL_DIR \"${CMAKE_CURRENT_BINARY_DIR}/protocols\")"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 130,
+    "line": 185,
     "statement_start": "set(VCS_PROTOCOL_SOURCES)"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 140,
+    "line": 195,
     "statement_start": "set(_optional FALSE)"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 142,
+    "line": 197,
     "statement_start": "set(_optional TRUE)"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 149,
+    "line": 204,
     "statement_start": "set(_xml \"\")"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 152,
+    "line": 207,
     "statement_start": "set(_xml \"${VCS_WAYLAND_PROTOCOLS_DIR}/${_candidate}\")"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 163,
+    "line": 218,
     "statement_start": "set(VCS_HAVE_TOPLEVEL_ICON ON)"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 175,
+    "line": 230,
     "statement_start": "add_executable(VCSLauncher"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 194,
+    "line": 249,
     "statement_start": "target_link_libraries(VCSLauncher PRIVATE PkgConfig::VCS_LAUNCHER_LIBS ${CMAKE_DL_LIBS})"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 195,
+    "line": 250,
     "statement_start": "target_compile_options(VCSLauncher PRIVATE -Wall -Wextra -Wno-missing-field-initializers -fvisibility=hidden)"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 221,
+    "line": 274,
+    "statement_start": "set(VCS_VERSION_SHORT \"${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3}\")"
+  },
+  {
+    "file": "launcher/CMakeLists.txt",
+    "line": 281,
     "statement_start": "target_compile_options(VCSLauncher PRIVATE /W3 /utf-8)"
   },
   {
     "file": "launcher/CMakeLists.txt",
-    "line": 225,
+    "line": 285,
     "statement_start": "target_compile_options(VCSLauncher PRIVATE -Wall -Wno-missing-field-initializers -Wno-unknown-pragmas)"
   },
   {
@@ -386,132 +436,162 @@
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 5,
+    "line": 6,
     "statement_start": "set(VCS_SHADER_OUT \"${CMAKE_CURRENT_BINARY_DIR}/shaders\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 8,
+    "line": 9,
     "statement_start": "find_package(Python3 REQUIRED COMPONENTS Interpreter)"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 12,
+    "line": 13,
     "statement_start": "set(VCS_DXBC_CHECK_FXC \"\" CACHE FILEPATH \"fxc.exe to compare tools/hlsl_dxbc.py's DXBC with (empty: no check)\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 21,
+    "line": 33,
     "statement_start": "set(VCS_SHADER_HEADERS \"\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 24,
+    "line": 36,
     "statement_start": "set(src \"${CMAKE_CURRENT_SOURCE_DIR}/${source}\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 26,
+    "line": 38,
     "statement_start": "set(out \"${VCS_SHADER_OUT}/dxbc/${header}\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 27,
+    "line": 39,
     "statement_start": "set(defines \"\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 31,
+    "line": 43,
     "statement_start": "set(check \"\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 33,
+    "line": 45,
     "statement_start": "set(check --check-fxc \"${VCS_DXBC_CHECK_FXC}\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 45,
+    "line": 57,
     "statement_start": "set(out \"${VCS_SHADER_OUT}/spirv/${header}\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 48,
+    "line": 60,
     "statement_start": "set(stage vert)"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 50,
+    "line": 62,
     "statement_start": "set(stage frag)"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 52,
+    "line": 64,
     "statement_start": "set(defines \"\")"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 65,
+    "line": 78,
+    "statement_start": "set(out \"${VCS_SHADER_OUT}/msl/${header}\")"
+  },
+  {
+    "file": "src/render/CMakeLists.txt",
+    "line": 81,
+    "statement_start": "set(stage vert)"
+  },
+  {
+    "file": "src/render/CMakeLists.txt",
+    "line": 83,
+    "statement_start": "set(stage frag)"
+  },
+  {
+    "file": "src/render/CMakeLists.txt",
+    "line": 85,
+    "statement_start": "set(defines \"\")"
+  },
+  {
+    "file": "src/render/CMakeLists.txt",
+    "line": 99,
     "statement_start": "set(VCS_SHADER_HEADERS ${VCS_SHADER_HEADERS} PARENT_SCOPE)"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 87,
+    "line": 121,
     "statement_start": "add_library(vcs_render STATIC"
   },
   {
     "file": "src/render/CMakeLists.txt",
-    "line": 94,
+    "line": 128,
     "statement_start": "target_link_libraries(vcs_render PUBLIC vcs_rhi vcs_platform imgui)"
   },
   {
     "file": "src/rhi/CMakeLists.txt",
-    "line": 7,
+    "line": 8,
     "statement_start": "set(_vcs_vulkan_default OFF)"
   },
   {
     "file": "src/rhi/CMakeLists.txt",
-    "line": 9,
+    "line": 10,
     "statement_start": "set(_vcs_vulkan_default ON)"
   },
   {
     "file": "src/rhi/CMakeLists.txt",
-    "line": 12,
+    "line": 13,
     "statement_start": "set(VCS_RHI_D3D11 ${WIN32} CACHE INTERNAL \"\")"
   },
   {
     "file": "src/rhi/CMakeLists.txt",
     "line": 14,
-    "statement_start": "add_library(vcs_rhi STATIC rhi.cpp null/rhi_null.cpp)"
+    "statement_start": "set(VCS_RHI_METAL ${APPLE} CACHE INTERNAL \"\")"
   },
   {
     "file": "src/rhi/CMakeLists.txt",
     "line": 16,
+    "statement_start": "add_library(vcs_rhi STATIC rhi.cpp null/rhi_null.cpp)"
+  },
+  {
+    "file": "src/rhi/CMakeLists.txt",
+    "line": 18,
     "statement_start": "target_link_libraries(vcs_rhi PUBLIC imgui)"
   },
   {
     "file": "src/rhi/CMakeLists.txt",
-    "line": 21,
+    "line": 23,
     "statement_start": "target_link_libraries(vcs_rhi PRIVATE d3d11 dxgi d3dcompiler dxguid)"
   },
   {
     "file": "src/rhi/CMakeLists.txt",
-    "line": 26,
+    "line": 31,
+    "statement_start": "target_link_libraries(vcs_rhi PRIVATE \"-framework Metal\" \"-framework QuartzCore\" \"-framework Foundation\")"
+  },
+  {
+    "file": "src/rhi/CMakeLists.txt",
+    "line": 36,
     "statement_start": "FetchContent_Declare("
   },
   {
     "file": "src/rhi/CMakeLists.txt",
-    "line": 32,
+    "line": 42,
     "statement_start": "FetchContent_Declare("
   },
   {
     "file": "src/rhi/CMakeLists.txt",
-    "line": 39,
+    "line": 49,
     "statement_start": "FetchContent_Declare("
   },
   {
     "file": "src/rhi/CMakeLists.txt",
-    "line": 53,
+    "line": 63,
     "statement_start": "target_link_libraries(vcs_rhi PRIVATE Vulkan::Headers ${CMAKE_DL_LIBS})"
   },
   {
@@ -596,47 +676,47 @@
   },
   {
     "file": "third_party/PS2Recomp/CMakeLists.txt",
-    "line": 71,
+    "line": 76,
     "statement_start": "add_compile_options(-march=armv8-a+fp+simd)"
   },
   {
     "file": "third_party/PS2Recomp/CMakeLists.txt",
-    "line": 77,
+    "line": 82,
     "statement_start": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -march=armv8-a+fp+simd+crypto+crc\")"
   },
   {
     "file": "third_party/PS2Recomp/CMakeLists.txt",
-    "line": 80,
+    "line": 85,
     "statement_start": "add_compile_options(-march=armv8-a+fp+simd)"
   },
   {
     "file": "third_party/PS2Recomp/CMakeLists.txt",
-    "line": 86,
+    "line": 91,
     "statement_start": "add_subdirectory(\"ps2xRecomp\")"
   },
   {
     "file": "third_party/PS2Recomp/CMakeLists.txt",
-    "line": 90,
+    "line": 95,
     "statement_start": "add_subdirectory(\"ps2xIOP\")"
   },
   {
     "file": "third_party/PS2Recomp/CMakeLists.txt",
-    "line": 91,
+    "line": 96,
     "statement_start": "add_subdirectory(\"ps2xRuntime\")"
   },
   {
     "file": "third_party/PS2Recomp/CMakeLists.txt",
-    "line": 95,
+    "line": 100,
     "statement_start": "add_subdirectory(\"ps2xAnalyzer\")"
   },
   {
     "file": "third_party/PS2Recomp/CMakeLists.txt",
-    "line": 99,
+    "line": 104,
     "statement_start": "add_subdirectory(\"ps2xTest\")"
   },
   {
     "file": "third_party/PS2Recomp/CMakeLists.txt",
-    "line": 103,
+    "line": 108,
     "statement_start": "add_subdirectory(\"ps2xStudio\")"
   },
   {
@@ -1021,212 +1101,272 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 215,
-    "statement_start": "set(FFMPEG_PREBUILT_TAG \"n7.1-241205\")"
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 218,
-    "statement_start": "set(FFMPEG_PREBUILT_URL"
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 222,
-    "statement_start": "set(FFMPEG_PREFIX_DIR \"${CMAKE_BINARY_DIR}/ThirdParty/ffmpeg-prefix\")"
+    "line": 221,
+    "statement_start": "set(_ffmpeg_jobs 4)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
     "line": 223,
-    "statement_start": "set(FFMPEG_SOURCE_DIR \"${FFMPEG_PREFIX_DIR}/src/ffmpeg_external\")"
-  },
-  {
-    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 224,
-    "statement_start": "set(FFMPEG_INCLUDE_DIR \"${FFMPEG_SOURCE_DIR}/include\")"
+    "statement_start": "set(FFMPEG_SOURCE_VERSION \"7.1.2\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
     "line": 225,
-    "statement_start": "set(FFMPEG_LIB_DIR \"${FFMPEG_SOURCE_DIR}/bin\")"
+    "statement_start": "set(FFMPEG_SOURCE_URL \"https://ffmpeg.org/releases/ffmpeg-${FFMPEG_SOURCE_VERSION}.tar.xz\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 226,
-    "statement_start": "set(FFMPEG_BIN_DIR \"${FFMPEG_SOURCE_DIR}/bin\")"
+    "line": 227,
+    "statement_start": "set(FFMPEG_PREFIX_DIR \"${CMAKE_BINARY_DIR}/ThirdParty/ffmpeg-prefix\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 244,
-    "statement_start": "add_library(ffmpeg_avcodec STATIC IMPORTED GLOBAL)"
+    "line": 228,
+    "statement_start": "set(FFMPEG_INSTALL_DIR \"${FFMPEG_PREFIX_DIR}/install\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 251,
-    "statement_start": "add_library(ffmpeg_avformat STATIC IMPORTED GLOBAL)"
+    "line": 229,
+    "statement_start": "set(FFMPEG_INCLUDE_DIR \"${FFMPEG_INSTALL_DIR}/include\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 258,
-    "statement_start": "add_library(ffmpeg_avutil STATIC IMPORTED GLOBAL)"
+    "line": 230,
+    "statement_start": "set(FFMPEG_LIB_DIR \"${FFMPEG_INSTALL_DIR}/lib\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 265,
-    "statement_start": "add_library(ffmpeg_swresample STATIC IMPORTED GLOBAL)"
+    "line": 234,
+    "statement_start": "set(_ffmpeg_sdk \"${CMAKE_OSX_SYSROOT}\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 272,
-    "statement_start": "add_library(ffmpeg_swscale STATIC IMPORTED GLOBAL)"
+    "line": 238,
+    "statement_start": "set(_ffmpeg_flags \"-arch arm64 -mmacosx-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET} -isysroot ${_ffmpeg_sdk}\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 279,
+    "line": 261,
     "statement_start": "add_library(ffmpeg INTERFACE)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 263,
+    "statement_start": "add_library(ffmpeg_${_lib} STATIC IMPORTED GLOBAL)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 268,
+    "statement_start": "target_link_libraries(ffmpeg INTERFACE ffmpeg_${_lib})"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 273,
+    "statement_start": "set(FFMPEG_PREBUILT_TAG \"n7.1-241205\")"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 276,
+    "statement_start": "set(FFMPEG_PREBUILT_URL"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
     "line": 280,
-    "statement_start": "target_link_libraries(ffmpeg INTERFACE"
+    "statement_start": "set(FFMPEG_PREFIX_DIR \"${CMAKE_BINARY_DIR}/ThirdParty/ffmpeg-prefix\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 295,
-    "statement_start": "set(PS2X_FFMPEG_BIN_DIR \"${FFMPEG_BIN_DIR}\" CACHE INTERNAL \"Directory containing FFmpeg runtime DLLs\")"
+    "line": 281,
+    "statement_start": "set(FFMPEG_SOURCE_DIR \"${FFMPEG_PREFIX_DIR}/src/ffmpeg_external\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 296,
-    "statement_start": "set(PS2X_COPY_FFMPEG_DLLS_SCRIPT"
+    "line": 282,
+    "statement_start": "set(FFMPEG_INCLUDE_DIR \"${FFMPEG_SOURCE_DIR}/include\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 301,
-    "statement_start": "find_package(PkgConfig REQUIRED)"
+    "line": 283,
+    "statement_start": "set(FFMPEG_LIB_DIR \"${FFMPEG_SOURCE_DIR}/bin\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 310,
-    "statement_start": "add_library(ffmpeg INTERFACE)"
+    "line": 284,
+    "statement_start": "set(FFMPEG_BIN_DIR \"${FFMPEG_SOURCE_DIR}/bin\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 311,
-    "statement_start": "target_link_libraries(ffmpeg INTERFACE PkgConfig::FFMPEG)"
+    "line": 302,
+    "statement_start": "add_library(ffmpeg_avcodec STATIC IMPORTED GLOBAL)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 309,
+    "statement_start": "add_library(ffmpeg_avformat STATIC IMPORTED GLOBAL)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 316,
+    "statement_start": "add_library(ffmpeg_avutil STATIC IMPORTED GLOBAL)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 323,
+    "statement_start": "add_library(ffmpeg_swresample STATIC IMPORTED GLOBAL)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 330,
+    "statement_start": "add_library(ffmpeg_swscale STATIC IMPORTED GLOBAL)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
     "line": 337,
+    "statement_start": "add_library(ffmpeg INTERFACE)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 338,
+    "statement_start": "target_link_libraries(ffmpeg INTERFACE"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 353,
+    "statement_start": "set(PS2X_FFMPEG_BIN_DIR \"${FFMPEG_BIN_DIR}\" CACHE INTERNAL \"Directory containing FFmpeg runtime DLLs\")"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 354,
+    "statement_start": "set(PS2X_COPY_FFMPEG_DLLS_SCRIPT"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 359,
+    "statement_start": "find_package(PkgConfig REQUIRED)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 368,
+    "statement_start": "add_library(ffmpeg INTERFACE)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 369,
+    "statement_start": "target_link_libraries(ffmpeg INTERFACE PkgConfig::FFMPEG)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
+    "line": 395,
     "statement_start": "add_library(ps2_runtime STATIC"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 370,
+    "line": 428,
     "statement_start": "set(PS2X_PARALLEL_GS_DIR \"\" CACHE PATH \"paraLLEl-GS source tree (optional Vulkan GS renderer)\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 374,
+    "line": 432,
     "statement_start": "set(CMAKE_MSVC_RUNTIME_LIBRARY \"MultiThreaded$<$<CONFIG:Debug>:Debug>DLL\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 375,
+    "line": 433,
     "statement_start": "set(PARALLEL_GS_STANDALONE ON CACHE BOOL \"\" FORCE)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 376,
+    "line": 434,
     "statement_start": "add_subdirectory(\"${PS2X_PARALLEL_GS_DIR}\" \"${CMAKE_BINARY_DIR}/parallel-gs\" EXCLUDE_FROM_ALL)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 380,
+    "line": 438,
     "statement_start": "target_link_libraries(ps2_runtime PRIVATE parallel-gs)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 422,
+    "line": 480,
     "statement_start": "target_link_libraries(ps2_runtime PRIVATE ws2_32)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 435,
+    "line": 493,
     "statement_start": "set(PS2X_RUNNER_SOURCE_DIR \"${CMAKE_CURRENT_SOURCE_DIR}/src/runner\" CACHE PATH \"Directory with generated runner sources\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 436,
+    "line": 494,
     "statement_start": "set(PS2X_RUNNER_EXTRA_SOURCES \"\" CACHE STRING \"Extra sources compiled into ps2EntryRunner\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 437,
+    "line": 495,
     "statement_start": "set(PS2X_RUNNER_MAIN \"\" CACHE FILEPATH \"Replacement main() source for ps2EntryRunner\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 444,
+    "line": 502,
     "statement_start": "set(RUNNER_MAIN_CPP \"${PS2X_RUNNER_SOURCE_DIR}/main.cpp\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 445,
+    "line": 503,
     "statement_start": "set(ROOT_MAIN_CPP \"${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 456,
+    "line": 514,
     "statement_start": "add_library(ps2EntryRunner SHARED"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 462,
+    "line": 520,
     "statement_start": "add_executable(ps2EntryRunner"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 475,
+    "line": 533,
     "statement_start": "set(PS2X_RUNNER_PCH_HEADERS"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 505,
+    "line": 563,
     "statement_start": "target_compile_options(ps2EntryRunner PRIVATE /FS)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 513,
+    "line": 571,
     "statement_start": "target_link_libraries(ps2_runtime PUBLIC ps2_host_backend ffmpeg ps2_iop)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 514,
+    "line": 572,
     "statement_start": "target_link_libraries(ps2EntryRunner"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 524,
+    "line": 582,
     "statement_start": "target_link_libraries(ps2EntryRunner PRIVATE imgui)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 538,
+    "line": 596,
     "statement_start": "set(VITA_MKSFOEX_FLAGS \"${VITA_MKSFOEX_FLAGS} -d PARENTAL_LEVEL=1\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 539,
+    "line": 597,
     "statement_start": "set(VITA_MKSFOEX_FLAGS \"${VITA_MKSFOEX_FLAGS} -d ATTRIBUTE2=12\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 542,
+    "line": 600,
     "statement_start": "set(PS2X_VITA_VPK_FILES \"\")"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/CMakeLists.txt",
-    "line": 550,
+    "line": 608,
     "statement_start": "set(PS2X_VITA_MODULE_PATH \"${CMAKE_CURRENT_SOURCE_DIR}/vita/module/${PS2X_VITA_MODULE}\")"
   },
   {
@@ -1266,47 +1406,67 @@
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
-    "line": 35,
+    "line": 25,
+    "statement_start": "set(_ps2x_arch_msvc \"\")"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
+    "line": 26,
+    "statement_start": "set(_ps2x_arch_clang \"-mcpu=apple-m1\")"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
+    "line": 40,
     "statement_start": "target_compile_options(${TargetName} PRIVATE"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
-    "line": 39,
+    "line": 44,
     "statement_start": "target_compile_options(${TargetName} PRIVATE $<$<CONFIG:Release>:-flto=thin>)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
-    "line": 50,
+    "line": 55,
     "statement_start": "target_compile_options(${TargetName} PRIVATE $<$<CONFIG:Release>:-fprofile-instr-generate>)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
-    "line": 59,
+    "line": 64,
     "statement_start": "target_compile_options(${TargetName} PRIVATE $<$<CONFIG:Release>:-fprofile-instr-use=${PS2X_PGO}"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
-    "line": 70,
+    "line": 78,
+    "statement_start": "target_compile_options(${TargetName} PRIVATE -ffp-contract=off -fno-strict-aliasing"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
+    "line": 81,
     "statement_start": "target_compile_options(${TargetName} PRIVATE"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
-    "line": 76,
+    "line": 89,
     "statement_start": "target_compile_options(${TargetName} PRIVATE $<$<CONFIG:Release>:-flto=thin>)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
-    "line": 90,
+    "line": 98,
+    "statement_start": "target_compile_options(${TargetName} PRIVATE $<$<CONFIG:Release>:-flto=thin>)"
+  },
+  {
+    "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
+    "line": 112,
     "statement_start": "target_compile_options(${TargetName} PRIVATE $<$<CONFIG:Release>:-fprofile-instr-generate>)"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
-    "line": 96,
+    "line": 118,
     "statement_start": "target_compile_options(${TargetName} PRIVATE $<$<CONFIG:Release>:-fprofile-instr-use=${PS2X_PGO}"
   },
   {
     "file": "third_party/PS2Recomp/ps2xRuntime/cmake/ReleaseMode.cmake",
-    "line": 103,
+    "line": 125,
     "statement_start": "target_compile_options(${TargetName} PRIVATE"
   },
   {
@@ -1518,5 +1678,90 @@
     "file": "third_party/PS2Recomp/ps2xTest/gs_cache/CMakeLists.txt",
     "line": 36,
     "statement_start": "target_link_libraries(${target} PRIVATE ps2_gs_cache_backend_under_test)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 9,
+    "statement_start": "set(ENABLE_OPT OFF CACHE BOOL \"\" FORCE)            # no SPIRV-Tools optimiser (and no SPIRV-Tools download)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 10,
+    "statement_start": "set(ENABLE_SPVREMAPPER OFF CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 11,
+    "statement_start": "set(ENABLE_GLSLANG_BINARIES ON CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 12,
+    "statement_start": "set(ENABLE_HLSL ON CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 13,
+    "statement_start": "set(GLSLANG_TESTS OFF CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 14,
+    "statement_start": "set(GLSLANG_ENABLE_INSTALL OFF CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 15,
+    "statement_start": "set(BUILD_EXTERNAL OFF CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 16,
+    "statement_start": "set(BUILD_SHARED_LIBS OFF CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 17,
+    "statement_start": "FetchContent_Declare("
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 24,
+    "statement_start": "set(SPIRV_CROSS_CLI ON CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 25,
+    "statement_start": "set(SPIRV_CROSS_ENABLE_TESTS OFF CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 26,
+    "statement_start": "set(SPIRV_CROSS_SHARED OFF CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 27,
+    "statement_start": "set(SPIRV_CROSS_STATIC ON CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 28,
+    "statement_start": "set(SPIRV_CROSS_ENABLE_C_API OFF CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 29,
+    "statement_start": "set(SPIRV_CROSS_ENABLE_UTIL ON CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 30,
+    "statement_start": "set(SPIRV_CROSS_SKIP_INSTALL ON CACHE BOOL \"\" FORCE)"
+  },
+  {
+    "file": "tools/shader_tools/CMakeLists.txt",
+    "line": 31,
+    "statement_start": "FetchContent_Declare("
   }
 ]

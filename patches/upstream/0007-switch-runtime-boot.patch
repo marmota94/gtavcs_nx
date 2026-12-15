@@ -1,8 +1,8 @@
 diff --git a/docs/PS2RECOMP_PATCHES.md b/docs/PS2RECOMP_PATCHES.md
-index c4edb10..0ba3c12 100644
+index e8453f6..c06aad6 100644
 --- a/docs/PS2RECOMP_PATCHES.md
 +++ b/docs/PS2RECOMP_PATCHES.md
-@@ -369,3 +369,17 @@ retain their existing subtraction. This affects diagnostics, not guest timing.
+@@ -378,3 +378,17 @@ retain their existing subtraction. This affects diagnostics, not guest timing.
  wrapped in NX_NO_GENERATOR_TESTS so the Switch runtime runner can build the other
  expansion and float-semantics cases without linking a host tool into the target.
  Upstream's own test target does not define it and is unchanged.
@@ -20,28 +20,11 @@ index c4edb10..0ba3c12 100644
 +| `ps2xRuntime/include/runtime/ps2_host_fs.h` (new), `Kernel/Stubs/MemoryCard.cpp`, `src/settings/settings.cpp` | `ps2x::replaceFile` (rename onto an existing file) and `ps2x::removeTree` (`remove_all`). Elsewhere these are the `std::filesystem` calls; on `__SWITCH__` they move the old file aside / walk the tree, because the Switch SD card fails `rename` onto a file with EEXIST and `remove_all` with EIO (measured on hardware, Switch port M03). Used for vcs.ini, card backup zips, card renames and card format / unformat. A format whose old files cannot be removed now fails with a log line instead of reporting success | Settings could not be saved twice, and a card format left the old saves while reporting a formatted card |
 +| `src/game/vcs_stream.cpp`, `vcs_stream.h` | The stream reader thread is kept (was detached) and `stopStreamReader()` finishes its queue and joins it; reads after the stop are refused with a log line | The Switch port releases the folder disc before the process ends; a detached reader could still copy from it |
 +| `ps2xRuntime/src/lib/ps2_control.cpp`, `include/runtime/ps2_control.h` | `ps2control::submit(line)`: a command queued as if from the socket, answered through a future | Scripted Switch runs have no socket client |
-diff --git a/src/game/vcs_hle_world.cpp b/src/game/vcs_hle_world.cpp
-index 7112fac..46561a0 100644
---- a/src/game/vcs_hle_world.cpp
-+++ b/src/game/vcs_hle_world.cpp
-@@ -18,7 +18,12 @@
- #include "game/vcs_hle_world.h"
- 
- #include <algorithm>
-+// [gta-recomp] the runtime's intrinsic boundary on ARM (USE_SSE2NEON: sse2neon with its precise options)
-+#if defined(USE_SSE2NEON)
-+#include "sse2neon.h"
-+#else
- #include <immintrin.h>
-+#endif
- #include <chrono>
- #include <cfenv>
- #include <cmath>
 diff --git a/src/game/vcs_rsl_world.cpp b/src/game/vcs_rsl_world.cpp
-index f30e0a6..24c8d97 100644
+index 8ab71e2..7068208 100644
 --- a/src/game/vcs_rsl_world.cpp
 +++ b/src/game/vcs_rsl_world.cpp
-@@ -10,7 +10,12 @@
+@@ -10,6 +10,12 @@
  #include "runtime/ps2_write_watch.h"
  
  #include <algorithm>
@@ -49,7 +32,7 @@ index f30e0a6..24c8d97 100644
 +#if defined(USE_SSE2NEON)
 +#include "sse2neon.h"
 +#else
- #include <immintrin.h>
++#include <immintrin.h>
 +#endif
  #include <atomic>
  #include <chrono>
@@ -161,10 +144,10 @@ index 0000000..4a04269
 +    void installHooks(PS2Runtime &runtime);
 +}
 diff --git a/src/main.cpp b/src/main.cpp
-index 0348cf6..c187a2c 100644
+index de3c31e..8dfd267 100644
 --- a/src/main.cpp
 +++ b/src/main.cpp
-@@ -37,6 +37,8 @@
+@@ -41,6 +41,8 @@
  #include "runtime/ps2_control.h"
  #include "util/sha1.h"
  
@@ -172,8 +155,8 @@ index 0348cf6..c187a2c 100644
 +
  #include "imgui.h"
  
- #include <algorithm>
-@@ -74,6 +76,7 @@ namespace
+ #if defined(__APPLE__)
+@@ -82,6 +84,7 @@ namespace
      using vcs::disc::kElfName;
      using vcs::disc::kElfSha1;
  
@@ -181,7 +164,7 @@ index 0348cf6..c187a2c 100644
      class MappedDisc final : public IPS2DiscImage
      {
      public:
-@@ -113,6 +116,8 @@ namespace
+@@ -121,6 +124,8 @@ namespace
          const vcs::IsoImage &m_iso;
      };
  
@@ -190,7 +173,7 @@ index 0348cf6..c187a2c 100644
      fs::path exeDirectory()
      {
  #if defined(_WIN32)
-@@ -129,6 +134,7 @@ namespace
+@@ -148,6 +153,7 @@ namespace
          return fs::current_path();
      }
  
@@ -198,7 +181,7 @@ index 0348cf6..c187a2c 100644
      fs::path dataDirectory()
      {
          // VCS_DATA_DIR: another save / cache folder (scripted test runs start from an empty memory card)
-@@ -164,6 +170,8 @@ namespace
+@@ -186,6 +192,8 @@ namespace
          return {};
      }
  
@@ -207,7 +190,7 @@ index 0348cf6..c187a2c 100644
      void setEnv(const char *name, const std::string &value)
      {
  #if defined(_WIN32)
-@@ -252,6 +260,8 @@ namespace
+@@ -274,6 +282,8 @@ namespace
          std::fprintf(stderr, "[settings] Alt+Enter: %s\n", next ? "full screen" : "windowed");
      }
  
@@ -216,7 +199,7 @@ index 0348cf6..c187a2c 100644
      // Each host frame, before the menus draw: the screenshot key (Keyboard > Menus, F8) saves this frame's picture as
      // shown - menus and overlays included, at the window's size - as screenshots/vcs_<date>_<time>.png next to vcs.exe
      // (VCS_SCREENSHOT_DIR: another folder). The notices of earlier shots are left out of it; nothing while the settings
-@@ -263,7 +273,7 @@ namespace
+@@ -285,7 +295,7 @@ namespace
              return;
          ui::hideScreenshotNotices();
          const char *env = std::getenv("VCS_SCREENSHOT_DIR");
@@ -225,7 +208,7 @@ index 0348cf6..c187a2c 100644
          std::error_code ec;
          fs::create_directories(dir, ec);
          const std::time_t t = std::time(nullptr);
-@@ -752,6 +762,7 @@ namespace
+@@ -794,6 +804,7 @@ namespace
          });
      }
  
@@ -233,7 +216,7 @@ index 0348cf6..c187a2c 100644
      fs::path firstIsoIn(const fs::path &dir)
      {
          std::error_code ec;
-@@ -808,8 +819,73 @@ namespace
+@@ -850,8 +861,74 @@ namespace
          }
          return 0;
      }
@@ -261,6 +244,7 @@ index 0348cf6..c187a2c 100644
 +                                        ps2control::setGameInputBlocked(ui::settingsMenuBlocksInput() || ui::trainerMenuBlocksInput());
 +                                        vcs::input::onHostFrame(ui::settingsMenuOpen() || ui::trainerMenuBlocksInput());
 +                                        vcs::volume::onHostFrame();
++                                        vcs::prompts::onHostFrame();
 +                                        drawFrameRateCounter();
 +                                    },
 +                                    nullptr, nullptr);
@@ -307,22 +291,24 @@ index 0348cf6..c187a2c 100644
  int main(int argc, char *argv[])
  {
      vcs::installCrashHandlers();
-@@ -819,12 +895,12 @@ int main(int argc, char *argv[])
+@@ -861,14 +938,14 @@ int main(int argc, char *argv[])
          // (~5 fps), which only tools/run.py and the test tools used to override - vcs.exe started on its own got it
          if (const char *gs = std::getenv("PS2X_GS"); !gs || !*gs)
              setEnv("PS2X_GS", "hw");
 -        registerSettings();
 +        vcs::launcher::registerSettings();
          settings::load(exeDirectory() / "vcs.ini");
-         if (ps2control::hiddenMode())
-             settings::keepFile(); // a test run never changes the player's settings
+         // a test run never changes the player's settings: hidden, or shown (VCS_KEEP_SETTINGS=1 from
+         // toolchain.test_window when VCS_TEST_VISIBLE=1)
+         if (const char *keep = std::getenv("VCS_KEEP_SETTINGS"); ps2control::hiddenMode() || (keep && keep[0] == '1'))
+             settings::keepFile();
          settings::applyAll();
 -        restoreWindowPlacement();
 +        vcs::launcher::restoreWindowPlacement();
          const fs::path isoPath = locateIso(argc, argv);
          if (isoPath.empty())
          {
-@@ -874,20 +950,7 @@ int main(int argc, char *argv[])
+@@ -918,21 +995,7 @@ int main(int argc, char *argv[])
          }
  
          PS2Runtime runtime;
@@ -337,6 +323,7 @@ index 0348cf6..c187a2c 100644
 -                                        ps2control::setGameInputBlocked(ui::settingsMenuBlocksInput() || ui::trainerMenuBlocksInput());
 -                                        vcs::input::onHostFrame(ui::settingsMenuOpen() || ui::trainerMenuBlocksInput());
 -                                        vcs::volume::onHostFrame();
+-                                        vcs::prompts::onHostFrame();
 -                                        drawFrameRateCounter();
 -                                    },
 -                                    nullptr, nullptr);
@@ -344,7 +331,7 @@ index 0348cf6..c187a2c 100644
          if (!runtime.initialize("GTA: Vice City Stories"))
          {
              std::cerr << "Failed to initialize runtime" << std::endl;
-@@ -906,38 +969,7 @@ int main(int argc, char *argv[])
+@@ -951,38 +1014,7 @@ int main(int argc, char *argv[])
          paths.mcRoot = data / "mc0";
          PS2Runtime::setIoPaths(paths);
  
@@ -384,7 +371,7 @@ index 0348cf6..c187a2c 100644
          vcs::runSelfTest(runtime);
          vcs::startWatchdog(runtime);
          vcs::startProfiler(runtime);
-@@ -957,3 +989,4 @@ int main(int argc, char *argv[])
+@@ -1002,3 +1034,4 @@ int main(int argc, char *argv[])
      std::cerr.flush();
      std::_Exit(1);
  }
@@ -550,7 +537,7 @@ index 0000000..e225acd
 +    }
 +}
 diff --git a/third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp b/third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp
-index 36443cb..ea986d2 100644
+index b617e39..778a306 100644
 --- a/third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp
 +++ b/third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp
 @@ -5,6 +5,7 @@
@@ -561,7 +548,7 @@ index 36443cb..ea986d2 100644
  
  #if defined(_WIN32) // [gta-recomp] file creation times (card directory order)
  #ifndef WIN32_LEAN_AND_MEAN
-@@ -1032,7 +1033,7 @@ namespace ps2_stubs
+@@ -1051,7 +1052,7 @@ namespace ps2_stubs
                  }
              }
              std::error_code ec;
@@ -570,7 +557,7 @@ index 36443cb..ea986d2 100644
              return !ec;
          }
  
-@@ -1369,10 +1370,13 @@ namespace ps2_stubs
+@@ -1388,10 +1389,13 @@ namespace ps2_stubs
                  closeMcFilesForPortLocked(port);
                  const std::filesystem::path root = getMcRootPath(port);
                  std::error_code ec;
@@ -586,7 +573,7 @@ index 36443cb..ea986d2 100644
                  {
                      McPortState &state = g_mcPorts[static_cast<size_t>(port)];
                      state.currentDir = "/";
-@@ -1781,7 +1785,7 @@ namespace ps2_stubs
+@@ -1800,7 +1804,7 @@ namespace ps2_stubs
                          std::filesystem::exists(newHostPath.parent_path(), ec) && !ec)
                      {
                          backupMcCardsLocked(); // [gta-recomp]
@@ -595,7 +582,7 @@ index 36443cb..ea986d2 100644
                          result = ec ? kMcResultDeniedPermit : kMcResultSucceed;
                          if (!ec) // [gta-recomp] card directory order
                          {
-@@ -1933,10 +1937,13 @@ namespace ps2_stubs
+@@ -1952,10 +1956,13 @@ namespace ps2_stubs
                  closeMcFilesForPortLocked(port);
                  const std::filesystem::path root = getMcRootPath(port);
                  std::error_code ec;
@@ -633,7 +620,7 @@ index 21397b5..d517b8c 100644
      {
          g_screenshots.push_back({path, std::move(done)});
 diff --git a/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp b/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp
-index 0dcd5a6..39c9f56 100644
+index 947dbbf..d9c1679 100644
 --- a/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp
 +++ b/third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp
 @@ -3124,8 +3124,34 @@ void PS2Runtime::HandleIntegerOverflow(R5900Context *ctx)
@@ -648,7 +635,7 @@ index 0dcd5a6..39c9f56 100644
 +    {
 +        present::Picture frameTex, shownTex;
 +        std::atomic<bool> gameThreadFinished{false};
-+        std::thread gameThread;
++        ps2x::Thread gameThread;
 +        uint64_t tick = 0;
 +        bool active = false;
 +    };
@@ -689,8 +676,8 @@ index 0dcd5a6..39c9f56 100644
 +    loop.tick = 0;
 +    loop.gameThreadFinished.store(false, std::memory_order_relaxed);
  
--    std::thread gameThread([&]()
-+    loop.gameThread = std::thread([this, &loop]()
+-    ps2x::Thread gameThread(ps2x::kGuestThreadStack, true, [&]()
++    loop.gameThread = ps2x::Thread(ps2x::kGuestThreadStack, true, [this, &loop]()
                             {
          ThreadNaming::SetCurrentThreadName("GameThread");
          try

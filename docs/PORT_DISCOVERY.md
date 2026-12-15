@@ -1,9 +1,9 @@
 # Port discovery dossier
 
 Baseline: `gothamor/gta-vcs-recomp` commit
-`ecf150e53f87e4656dfe81eacd922839d952b282`, local supported PS2 executable SHA-1
-`d1832508caf0990c2291c0f255c96a889cce9f88`. This dossier is M00 discovery, not a
-claim that ARM64 code, GL rendering or audio has been built or run.
+`ec20ba4feb5acc33d1fd2ca61c2914497977bab1`, local supported PS2 executable SHA-1
+`d1832508caf0990c2291c0f255c96a889cce9f88`. The scoped source inventories were refreshed for v0.3.0 during M10.
+The original M00 architecture findings below describe v0.2.3 where dated.
 
 ## Complete scoped inventories
 
@@ -14,16 +14,16 @@ searchable automated work; do not replace them with a hand-selected function lis
 |---|---|
 | [summary.json](discovery/summary.json) | Exact counts, identity, scope and limits |
 | [source_files.json](discovery/source_files.json) | Every tracked C/C++ source/header in VCS src and PS2Recomp runtime, IOP and recompiler directories; LF-normalized SHA-256, byte count and parse status |
-| [source_functions.json](discovery/source_functions.json) | All 4,687 syntax-detected definitions, signature/declarator, namespace/class context and file/line span |
-| [source_declarators.json](discovery/source_declarators.json) | 7,488 function declarator nodes, including definitions/pointer declarators; not unique semantic functions |
+| [source_functions.json](discovery/source_functions.json) | All 4,917 syntax-detected definitions, signature/declarator, namespace/class context and file/line span |
+| [source_declarators.json](discovery/source_declarators.json) | 7,768 function declarator nodes, including definitions/pointer declarators; not unique semantic functions |
 | [guest_functions.json](discovery/guest_functions.json) | All 11,216 rows from functions.csv and extra_functions.csv, grouped by 10,383 unique entry addresses, with aliases/end/size and source map |
 | [runtime_call_macros.json](discovery/runtime_call_macros.json) | Named X-macro SDK/syscall entries missed by ordinary definition parsing, with macro/line |
 | [recompiler_config.json](discovery/recompiler_config.json) | Parsed generated configuration and maintained overrides: stubs, skipped/replaced functions, instruction patches and other supplied metadata |
 | [vu_uploads.json](discovery/vu_uploads.json) | All 23 supplied VU upload records: ELF source address, VU destination and instruction-pair count |
-| [includes.json](discovery/includes.json) | Every include site in scoped source; 2,315 sites, not resolved target transitive dependencies |
-| [build_declarations.json](discovery/build_declarations.json) | 304 CMake declaration-start locations across tracked upstream build files; full multiline semantics remain in owning CMake files |
+| [includes.json](discovery/includes.json) | Every include site in scoped source; 2,492 sites, not resolved target transitive dependencies |
+| [build_declarations.json](discovery/build_declarations.json) | 353 CMake declaration-start locations across tracked upstream build files; full multiline semantics remain in owning CMake files |
 | [portability_candidates.json](discovery/portability_candidates.json) | Lexical candidates with exact source locations/category/tokens; comments/dead paths can match, so these are audit work, not confirmed defects |
-| [parser_gaps.json](discovery/parser_gaps.json) | 667 error/missing nodes, prominently macro-heavy ps2_call_list.h; explicitly not treated as successful semantic parsing |
+| [parser_gaps.json](discovery/parser_gaps.json) | 706 error/missing nodes, prominently macro-heavy ps2_call_list.h; explicitly not treated as successful semantic parsing |
 | [disc_manifest.json](discovery/disc_manifest.json) | All 341 ISO9660 files and 28 directories, original paths/LBA/length, supported executable identity and source image size; no asset contents |
 
 The generator is [tools/discover_port.py](../tools/discover_port.py); pinned parser
@@ -37,8 +37,8 @@ M02/M04 rather than checking off nonexistent evidence.
 
 ## Actual boot chain to preserve
 
-Owning source: `upstream/src/main.cpp`, especially the initialization near lines
-835–944; lookup all definitions in the source index when that revision changes.
+Owning source: `upstream/src/main.cpp`. The source index records the current
+locations.
 
 1. `main` installs crash handlers/registers settings and discovers a supported ISO.
 2. `vcs::IsoImage::open`, `stageElf` and executable hash validation materialize the
@@ -118,7 +118,7 @@ required extension is chosen, explicitly regenerate/probe it and update the plan
 
 ## ARM64/runtime/recompiler audit
 
-661 lexical x86/SIMD candidate lines exist in the scoped source. These include
+644 lexical x86/SIMD candidate lines exist in the scoped source. These include
 guest register/memory/VU operations and possibly host-only code. Audit them by
 semantic operation, not a blind `_mm_*` rename. Signed/unsigned shifts, lane order,
 saturation, conversion edge cases, denormals and PS2 rounding affect correctness.
@@ -130,8 +130,8 @@ Establish compatibility in M02, preserve function-pointer ABI everywhere, and
 keep host generator tools separate from the target. No JIT/executable-memory
 assumption is acceptable without a source-backed need in a static recompile.
 
-Other audit counts: 80 desktop-OS candidates, 263 thread/time candidates, 650
-file-I/O candidates, 152 SDL candidates and 25 TODO/FIXME/unimplemented candidates.
+Other audit counts: 83 desktop-OS candidates, 284 thread/time candidates, 650
+file-I/O candidates, 170 SDL candidates and 25 TODO/FIXME/unimplemented candidates.
 These are locations to inspect, not counts of confirmed bugs. Main scheduler,
 IOP/native services, callbacks and every guest override must preserve yield/resume
 semantics. Upstream forbids assuming code following a wrapped guest call runs

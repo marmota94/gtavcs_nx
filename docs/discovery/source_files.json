@@ -1,8 +1,8 @@
 [
   {
     "path": "src/debug/crash.cpp",
-    "bytes": 11055,
-    "sha256": "53619b01debf2a84b1df5e699a236b91f10ffb120e41c787de7a32077e8021a0",
+    "bytes": 12484,
+    "sha256": "c802d72af0b3a91a2770e442eb27067b6a7e0a66a89e02f1e682ea93f173ecd7",
     "parse_has_error": true
   },
   {
@@ -25,8 +25,8 @@
   },
   {
     "path": "src/debug/profiler.cpp",
-    "bytes": 43697,
-    "sha256": "3344bb7eb3f6c7c63026e9229f0b38e719499c595f08262a7f50badab8dc6e06",
+    "bytes": 47097,
+    "sha256": "6c1856b5fb8a28db75a8f2a0e69b01741511b30f2480f67494f6b8bbc46fdc8e",
     "parse_has_error": true
   },
   {
@@ -73,8 +73,8 @@
   },
   {
     "path": "src/debug/selftest.cpp",
-    "bytes": 5921,
-    "sha256": "f827746249d530d29dfcaee22bac301732a02c4bb55baebe2b7486e1429d01f9",
+    "bytes": 11955,
+    "sha256": "2d6b3ebece3357c5bd46a71f9c0aa364ac5180862a7d7a4516552fdf6751e4cc",
     "parse_has_error": false
   },
   {
@@ -127,8 +127,8 @@
   },
   {
     "path": "src/game/vcs_aim.cpp",
-    "bytes": 29399,
-    "sha256": "2eb55386697489491c624e8bb74397ad7ea1dc87cda24a144b42d09eae0e4486",
+    "bytes": 29989,
+    "sha256": "e1ca8ac458adc336f03679efb4193e92efa06b68c431163bf59897ad5312b087",
     "parse_has_error": true
   },
   {
@@ -139,14 +139,14 @@
   },
   {
     "path": "src/game/vcs_carcam.cpp",
-    "bytes": 13753,
-    "sha256": "89c9b59caf223dd0abb327ceff52bff2a2e817dda4962d756fbb1ae8359c7345",
+    "bytes": 14903,
+    "sha256": "de281d1de332fefc43315133d06821896a5995e1c52e529ce8c793fa1966caee",
     "parse_has_error": true
   },
   {
     "path": "src/game/vcs_carcam.h",
-    "bytes": 1390,
-    "sha256": "e67c827e7a01ed245a692c47b4a12b2072c4c0ae971fa7c9f3f001affc1963d3",
+    "bytes": 1499,
+    "sha256": "139e4599ac213c138a2216eada29e75bd61c3450f5c76b16fa05cea1059e75e3",
     "parse_has_error": false
   },
   {
@@ -159,6 +159,30 @@
     "path": "src/game/vcs_display.h",
     "bytes": 1564,
     "sha256": "0631550d2d0ee3a020eef10ce4a94b6ca8095ffc36c30f2c9c5f569c964a1139",
+    "parse_has_error": false
+  },
+  {
+    "path": "src/game/vcs_driveby.cpp",
+    "bytes": 8434,
+    "sha256": "308ca85e1b7f9cf2b4f0f304a675d447521e415cb8faef1f4219a7e394e535f1",
+    "parse_has_error": true
+  },
+  {
+    "path": "src/game/vcs_driveby.h",
+    "bytes": 522,
+    "sha256": "f49727c765882c544848ce150569ea1f77fa30bf77953d970975f6f0b9c47e27",
+    "parse_has_error": false
+  },
+  {
+    "path": "src/game/vcs_effects_timing.cpp",
+    "bytes": 35072,
+    "sha256": "334a61322160aa538cb0139ec17a806e7fbdb4748e1eda679ada611b591fcfa4",
+    "parse_has_error": true
+  },
+  {
+    "path": "src/game/vcs_effects_timing.h",
+    "bytes": 1105,
+    "sha256": "5d7dc1988e3a3e12e4784e0f94e81d63d8cd467a30620d59bca572c12c87cef3",
     "parse_has_error": false
   },
   {
@@ -187,20 +211,32 @@
   },
   {
     "path": "src/game/vcs_frontend.cpp",
-    "bytes": 48488,
-    "sha256": "3a7e69a18438cc570dbfdf4df59806b065ff9b688f3939d70a1103cb840b80ba",
+    "bytes": 48589,
+    "sha256": "9aeb72b393adec88fbcd3c765f336ac73daad1c4fce22f875d4f6a0f17cd1c53",
     "parse_has_error": true
   },
   {
     "path": "src/game/vcs_frontend.h",
-    "bytes": 2175,
-    "sha256": "4ed2c9563ca8d666926f5e1bbc70f8833523430ef88ebd3eac1f300c5dab10b8",
+    "bytes": 2457,
+    "sha256": "c4fe1bdc9c36d22d632009ad877b0c641d383bee75a9b0b9809b2252c8957a98",
+    "parse_has_error": false
+  },
+  {
+    "path": "src/game/vcs_glyph_art.cpp",
+    "bytes": 32791,
+    "sha256": "fc7d1847e53bcbf3b496fcc288b5617df0b181a05b0e541642942b889db0e0ff",
+    "parse_has_error": false
+  },
+  {
+    "path": "src/game/vcs_glyph_art.h",
+    "bytes": 1100,
+    "sha256": "d5fa196674bed24c3ae2fda973dddb8b944c3e8f8e7e8b72cfbf8537cb10bcb0",
     "parse_has_error": false
   },
   {
     "path": "src/game/vcs_hle_world.cpp",
-    "bytes": 136409,
-    "sha256": "8c2c1b246b18b9c3abd3f61f51f9639fa45abb3dc92f7114a53f6bfae003f7e9",
+    "bytes": 136169,
+    "sha256": "6b0be5ed03d87265abc1a40fac8064b21751482b54c7c9f28a4cb842063026c7",
     "parse_has_error": false
   },
   {
@@ -211,8 +247,8 @@
   },
   {
     "path": "src/game/vcs_hud.cpp",
-    "bytes": 31898,
-    "sha256": "6e7f1bdf3401d740f4007c079eca6a4aae06965b1e451822b24bc7690f5c94da",
+    "bytes": 33712,
+    "sha256": "75a1d31c5039889bd02fb0a59fddfc6b8799561baa24fc8bd2d377ecdb07e3a9",
     "parse_has_error": true
   },
   {
@@ -235,14 +271,14 @@
   },
   {
     "path": "src/game/vcs_input.cpp",
-    "bytes": 58699,
-    "sha256": "0133c6a51802e8dd6b5a278f5d9d588454b887071e503c6cafee48c64e8cc4cc",
+    "bytes": 66341,
+    "sha256": "4206bdd67d5ddf95b1d6a486dd99b41d81e0a7b0944ff7540f2323513b7f904a",
     "parse_has_error": false
   },
   {
     "path": "src/game/vcs_input.h",
-    "bytes": 2077,
-    "sha256": "08060c9a0089da867198c983a40bdd589096a40df9019524b9c9e53ea8aaacbc",
+    "bytes": 2488,
+    "sha256": "14f3c31d43b6f8986334003cd30105095694d5cde1eba0b64cc534ec43fb1c65",
     "parse_has_error": false
   },
   {
@@ -258,21 +294,57 @@
     "parse_has_error": false
   },
   {
-    "path": "src/game/vcs_overrides.cpp",
-    "bytes": 64308,
-    "sha256": "363277eb96bddec7aa111f2bcfa54a25da2ea3a40bca726191f6cad8891b4951",
+    "path": "src/game/vcs_music_timing.cpp",
+    "bytes": 3918,
+    "sha256": "da9183fd8c00850acefd42748db84360636281e43a639c9011e0eb107466c857",
     "parse_has_error": true
   },
   {
+    "path": "src/game/vcs_music_timing.h",
+    "bytes": 621,
+    "sha256": "defb1d793404b06f00a571e0fbd1f42176c75f0a7f7436b508084722b64e8359",
+    "parse_has_error": false
+  },
+  {
+    "path": "src/game/vcs_overrides.cpp",
+    "bytes": 65584,
+    "sha256": "b1dc53099023059ae2b09377e4cba2e1fccbf99017830dbbc43a94b3b3ff25cf",
+    "parse_has_error": true
+  },
+  {
+    "path": "src/game/vcs_particle_timing.cpp",
+    "bytes": 28846,
+    "sha256": "d8671934c9e9a1719e23a2cbff446a9f4442966b4a3afe3ba51637927b532987",
+    "parse_has_error": true
+  },
+  {
+    "path": "src/game/vcs_particle_timing.h",
+    "bytes": 1000,
+    "sha256": "abce2e948fcebbac8a81c2a0194550db4fea22fa911a927dedaf7bf9b001ad52",
+    "parse_has_error": false
+  },
+  {
     "path": "src/game/vcs_physics_timing.cpp",
-    "bytes": 10923,
-    "sha256": "36b51c44ecb3c09af23a82511129b895b1a80d777b687561bfe30e577993c0eb",
+    "bytes": 19237,
+    "sha256": "37b7ff79f143ded61fdd0c4e60afa511a32979529811360045187e8a41a5163f",
     "parse_has_error": true
   },
   {
     "path": "src/game/vcs_physics_timing.h",
     "bytes": 993,
     "sha256": "f96ab1b33bef6f7cbab717690dc05506db923aedf774b8680b57b9e39b90cdec",
+    "parse_has_error": false
+  },
+  {
+    "path": "src/game/vcs_prompts.cpp",
+    "bytes": 53383,
+    "sha256": "d02ee51692a1bb5ae0e772cbecc420fa23215df9158cf9fc13f585158cc7644f",
+    "parse_has_error": true
+  },
+  {
+    "path": "src/game/vcs_prompts.h",
+    "bytes": 1337,
+    "sha256": "c04adce1eff92a954453e07e8c817a6ef4f306b2ef96824242ef508f386e9fc2",
     "parse_has_error": false
   },
   {
@@ -289,8 +361,8 @@
   },
   {
     "path": "src/game/vcs_rsl_world.cpp",
-    "bytes": 151996,
-    "sha256": "44eebcc283b6b07b6d25477ee8973539bc33bf94c14a4673439893d3339a31c2",
+    "bytes": 165842,
+    "sha256": "185de6eed57a43c5e281dbded6d5e20a43e77fc907b2dd385cf57a5281c7fffe",
     "parse_has_error": true
   },
   {
@@ -300,9 +372,21 @@
     "parse_has_error": false
   },
   {
+    "path": "src/game/vcs_script_fixes.cpp",
+    "bytes": 10958,
+    "sha256": "e102fac64b496482bf50d138f34e1c7d79eba0b376c14c857ddbb1443696291d",
+    "parse_has_error": true
+  },
+  {
+    "path": "src/game/vcs_script_fixes.h",
+    "bytes": 956,
+    "sha256": "5962882dcb100dcf443fa927c8cb1cf64c937c38699d10cb305a794656320a56",
+    "parse_has_error": false
+  },
+  {
     "path": "src/game/vcs_script_timing.cpp",
-    "bytes": 20801,
-    "sha256": "922157714e04cb4d5540a28b205052f1e3b9bdd1b99fe9602466f94aeca1422a",
+    "bytes": 21915,
+    "sha256": "c604e1d7c2b0776ea3b6ed07947000c410d1fbba3ec619ffc720b3bf4c03869d",
     "parse_has_error": true
   },
   {
@@ -384,27 +468,39 @@
     "parse_has_error": false
   },
   {
+    "path": "src/game/vcs_world_detail.cpp",
+    "bytes": 29378,
+    "sha256": "bb176e83883cd7dcdf4d38329adab63ca2f43f50977943689229e23cf1c83c95",
+    "parse_has_error": true
+  },
+  {
+    "path": "src/game/vcs_world_detail.h",
+    "bytes": 639,
+    "sha256": "f36ae1a0cedaea8f59b1af0b67be9ddc72abae4c049e27bfc457ffb7c2547cda",
+    "parse_has_error": false
+  },
+  {
     "path": "src/main.cpp",
-    "bytes": 41557,
-    "sha256": "ee953a3c906c40c2a8aeddfb69b1a9838028b5b85018853c98bc01e101dba8fd",
+    "bytes": 44018,
+    "sha256": "9b5f431510a16758a64463c944386de1ad6d8be2dc9220b26fdc14820dfbce0c",
     "parse_has_error": false
   },
   {
     "path": "src/platform/platform.h",
-    "bytes": 10320,
-    "sha256": "e1cba74f3d1f6b07d08fd2bb13902cc71b2d6f7af59bfc318446a54e0d03b6b5",
+    "bytes": 10748,
+    "sha256": "306f75fa60f5f9400b6f400f8670f8ad3401a74983262ac4b252c6d4373ec2e0",
     "parse_has_error": false
   },
   {
     "path": "src/platform/platform_sdl3.cpp",
-    "bytes": 38488,
-    "sha256": "9842633df33e161038f01e83eeb96c8c8f14c615d3a54644d2032a7ca5cd7539",
+    "bytes": 40641,
+    "sha256": "d6ff0cfdfefdb438f6ea1b43b8b4cfa4a35b6098873224f950fed5bf3e61e548",
     "parse_has_error": true
   },
   {
     "path": "src/render/gs_shaders.cpp",
-    "bytes": 7635,
-    "sha256": "7fe067cb50e0910f356a0f1de083ea25a9cb7411e7db3c0e56b7b0369a7708c1",
+    "bytes": 11377,
+    "sha256": "658b279be6781889119b6b90bf3e1dae40a3f33e193710cb21fbb2510b340233",
     "parse_has_error": false
   },
   {
@@ -415,14 +511,14 @@
   },
   {
     "path": "src/render/presenter.cpp",
-    "bytes": 13287,
-    "sha256": "240cb0ef48c98d883057bad73103a0aaa566f0e14f95e145e257ecf7df1329ae",
+    "bytes": 13572,
+    "sha256": "dfd63b28195160db5433bd0412108e44987dbd08e2f4a3f5c914c0c1543ab14b",
     "parse_has_error": false
   },
   {
     "path": "src/render/presenter.h",
-    "bytes": 3689,
-    "sha256": "3bef3d88254cd867d634c9480cabb8d80ab60182b09730a65c09c205cb88e71b",
+    "bytes": 3823,
+    "sha256": "5a936fdbcae35453f9e57eabebaae95962bb237e7e0a61e4a13c901cfff330f0",
     "parse_has_error": false
   },
   {
@@ -439,9 +535,9 @@
   },
   {
     "path": "src/rhi/d3d11/rhi_d3d11.cpp",
-    "bytes": 45532,
-    "sha256": "84390f69afd0f12307704d420c798e698a3a3733e75edd4b01e198da56ba3242",
-    "parse_has_error": false
+    "bytes": 52339,
+    "sha256": "1adc4736cf6d8f3cb6bc44200e2a9c96926aa1128e379938ba3dccedd270fac9",
+    "parse_has_error": true
   },
   {
     "path": "src/rhi/null/rhi_null.cpp",
@@ -451,20 +547,20 @@
   },
   {
     "path": "src/rhi/rhi.cpp",
-    "bytes": 2108,
-    "sha256": "cd89d8cba25eea1f6f1fd6111ad0282cbc9d810726675b977a3ea22a7c500d4c",
+    "bytes": 3769,
+    "sha256": "885cf683a91c89ce690ca62063cc583d9d4a75b50e5f93bbf837dd57d7c599dc",
     "parse_has_error": false
   },
   {
     "path": "src/rhi/rhi.h",
-    "bytes": 12910,
-    "sha256": "8690c8b6ae9939590723196af5cb60ea943b05e58a030318521b9f7c85c6d6ad",
+    "bytes": 14823,
+    "sha256": "babf3b344e9a5f9921f8d806eac7f865b676ce66d0a5fdd615e92d0cca2408c0",
     "parse_has_error": false
   },
   {
     "path": "src/rhi/vulkan/rhi_vulkan.cpp",
-    "bytes": 160055,
-    "sha256": "edee36a36270bfcd95d8f814c6c1ab04870a96fa91a1f414b2a911c7c0276e57",
+    "bytes": 166361,
+    "sha256": "a3cd69e36018b6654e5c185fae2fe312dc68e2ea9a91fc28d2a228b63cbda93b",
     "parse_has_error": true
   },
   {
@@ -493,8 +589,8 @@
   },
   {
     "path": "src/ui/settings_menu.cpp",
-    "bytes": 26905,
-    "sha256": "49197f24ce860212b91a13feb48dee8ed76c05fb6b2ca25755a0012aef7f3ba9",
+    "bytes": 27756,
+    "sha256": "32285c80f7334218aed89a76b5c170f3a45c0ff52fd05272b25f46f3188e9d6a",
     "parse_has_error": false
   },
   {
@@ -1081,8 +1177,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRecomp/src/lib/mmi_translation_helpers.cpp",
-    "bytes": 31575,
-    "sha256": "1402bdb9f81923a8c91c7fa790399a2563ebc5f7cd0c899b7c29cb7c6bafc5ee",
+    "bytes": 31939,
+    "sha256": "c27f6069df920e5dd3d408e56a720933db24dd3521f637d3685120bbe79b99ec",
     "parse_has_error": false
   },
   {
@@ -1171,8 +1267,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRuntime/include/ps2_guest_cc.h",
-    "bytes": 954,
-    "sha256": "1089783b0ba615e71d3e557576bed7800ed5b7373337f67963e14cbb521a9ed1",
+    "bytes": 1286,
+    "sha256": "24634f9b09ee5a6e7cf4f7530a2c8277360dd54efcf77aefff32809a4568b3cf",
     "parse_has_error": false
   },
   {
@@ -1201,8 +1297,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRuntime/include/ps2_runtime_macros.h",
-    "bytes": 43002,
-    "sha256": "0ad6d90ffd79759f3737edce812d45b5677543cec5b2c83e37f394d323ca038f",
+    "bytes": 43459,
+    "sha256": "d532f92861318316d413caf0d15b5c64f016006f978507a8e9fd7d0beb589899",
     "parse_has_error": true
   },
   {
@@ -1261,8 +1357,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRuntime/include/runtime/gs/gs_hw.h",
-    "bytes": 8301,
-    "sha256": "5ec4ee2b3979ab068de1546ec1948f076adc38d65ccd3ac305d985ee65c6589d",
+    "bytes": 9904,
+    "sha256": "dcaa84ff113a050dfe77f06329f81c0cd66294cf52a01bb0f09ff68a95b93bf5",
     "parse_has_error": true
   },
   {
@@ -1369,8 +1465,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRuntime/include/runtime/ps2_host_std.h",
-    "bytes": 5102,
-    "sha256": "08e888419ff713060b000808fb0836f8047fd78a61293a8d2c5c8d8ad4dc7aea",
+    "bytes": 9162,
+    "sha256": "722bccfc60e51bdb334d48362e0ffdf45deb210456ad832a7a3544dfea9fbad4",
     "parse_has_error": false
   },
   {
@@ -1621,8 +1717,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp",
-    "bytes": 85984,
-    "sha256": "f92562792395a4a52d664f38aee14ec6c11539432bfdff3cb174782279d7c8a9",
+    "bytes": 86908,
+    "sha256": "536cc76e1ac33d3514c28a663332e14c3dbc6b71079c0e248d256621707b0fc8",
     "parse_has_error": false
   },
   {
@@ -1879,8 +1975,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp",
-    "bytes": 278047,
-    "sha256": "01690d7218cd8089321c432faa567f1a560e19eb39d4eab2ccf70d44cb6637dd",
+    "bytes": 291905,
+    "sha256": "81bc3947d9df5057e383f5271ab72a793000e5d606c343da08702d51e1b25f04",
     "parse_has_error": false
   },
   {
@@ -1963,8 +2059,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_host_std.cpp",
-    "bytes": 1813,
-    "sha256": "ed94c0d9c59ebce85ec750dd385ddd5425beaaf4d3c2727b774f232a75ab07f9",
+    "bytes": 4160,
+    "sha256": "ba5624ac7ecd33309eb61032b5adbc81b2461f4b51964f961e3cf4b73f6e91b0",
     "parse_has_error": false
   },
   {
@@ -2011,8 +2107,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_render_worker.cpp",
-    "bytes": 21447,
-    "sha256": "47336d71c5f4c16ea46d8adaa513268ad7b1a800c958d1358a0f87063537c3d0",
+    "bytes": 21638,
+    "sha256": "4f66cbd3e39a2e9a4de77acde79fe6b987d569db05b99c3453cd530dcf225a8a",
     "parse_has_error": false
   },
   {
@@ -2023,8 +2119,8 @@
   },
   {
     "path": "third_party/PS2Recomp/ps2xRuntime/src/lib/ps2_runtime.cpp",
-    "bytes": 129899,
-    "sha256": "b1b7dfe3a4f0f23cb8a5bb0f7799549abb6ab070d75b2e9bc4f5e0e3d078581f",
+    "bytes": 130000,
+    "sha256": "f60abbd881a4c95b1ecb798f66056ab689be08cfbf16371b4e8f311eb3f3acef",
     "parse_has_error": true
   },
   {
