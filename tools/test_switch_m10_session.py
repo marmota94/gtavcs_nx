@@ -4,10 +4,30 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from switch_m10_session import check, route
+from switch_m10_session import cadence, check, route
 
 
 class RouteReportTests(unittest.TestCase):
+    def test_cadence_rejects_guest_stall_even_with_audio(self):
+        with TemporaryDirectory() as directory:
+            evidence = Path(directory)
+            session = SimpleNamespace(evidence=evidence, say=lambda line: None)
+            source = evidence / "timed-results.txt"
+            report = evidence / "timed-cadence.txt"
+            for middle, expected in ((250, True), (0, False)):
+                with self.subTest(middle=middle):
+                    source.write_text(
+                        "progress t=10.000 host_frames=600 game_frames=0 audio_frames=0\n"
+                        f"progress t=20.000 host_frames=1200 game_frames={middle} audio_frames=480000\n"
+                        "progress t=30.000 host_frames=1800 game_frames=500 audio_frames=960000\n"
+                        'command t=10.000 at=10 command="gameinfo" status=ok reply="ok | game time 0.0 s"\n'
+                        'command t=20.000 at=20 command="gameinfo" status=ok reply="ok | game time 10.0 s"\n'
+                        'command t=30.000 at=30 command="gameinfo" status=ok reply="ok | game time 20.0 s"\n'
+                    )
+                    self.assertEqual(cadence(session, "timed", 10, 30), expected)
+                    self.assertIn("SDL stereo frames pulled per second: 48000", report.read_text())
+            self.assertFalse(cadence(session, "timed", 21, 30))
+
     def test_window_and_counter_reporting(self):
         with TemporaryDirectory() as directory:
             evidence = Path(directory)

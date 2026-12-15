@@ -11,6 +11,11 @@ the earlier Switch generation. The overlay applies and reverses cleanly. The pac
 native comparisons with the upstream variable-shift implementation. The Switch uses its existing controller
 snapshot for the new prompt code and joins the prompt atlas worker when the core shuts down.
 
+Offline readiness checks passed on 2026-12-15. The production run-config parser accepted all 26
+tracked M10 configs and seven staged hardware variants. The run-config, host filesystem, input
+chord and settings suites passed under ASan/UBSan and with optimization. The 37 tooling tests
+include regression coverage for the fault-session verdict and the cadence progress report.
+
 **Status: in progress. No task is ticked yet.** This file is the working record; it becomes the proof table when the
 tasks close.
 
@@ -49,8 +54,8 @@ The first v0.3.0 rerun completed in handheld mode. See
 | M10-02 | Candidate captures contain native stream read counts, volumes and times and RSL cache churn alongside CPU, GPU, heap and audio counters. The route report sums underrun deltas in the measurement window. A measured instrumentation-on/off cost remains open. |
 | M10-03 | The matched stock handheld control confirmed the creation budget reduced the worst texture work in a slow host frame from 1,099 ms to 14 ms and game-frame p95 from 381.1 ms to 308.8 ms. Host RHI conformance passed (127/127 images, 91 byte-identical to software Vulkan). Visual recovery between stills and the deletion budget's independent effect remain open. |
 | M10-04 | Stock handheld cold/warm reached 9.1 / 9.3 game fps with 385.4 / 375.4 ms p95. Historical docked result is 14.2 game fps, 43.7 ms median and 196.9 ms p95 (`route-docked-4`). The original `route-docked-5` label has no archived result. Docked hardware is unavailable and the lowered docked target is open. |
-| M10-05 | Separate handheld probes confirmed 1280×720 and 1920×1080 internal rendering from the GS pass sizes. Output stayed 1280×720. The 15.0 / 10.1 game fps samples cover launch scenes. The outdoor route at each size remains open. |
-| M10-06 | The normal Switch limiter reached 24.9 game fps at Fort Baxter in a handheld precheck. The guest clock advanced 29.9 s over 30.0 s of host time. The first timed-mission probe stalled and was excluded. The 25/30/variable matrix still needs moving gameplay, timed mission and audible cadence evidence. |
+| M10-05 | Separate handheld probes confirmed 1280×720 and 1920×1080 internal rendering from the GS pass sizes. Output stayed 1280×720. The 15.0 / 10.1 game fps samples cover launch scenes. The seeded outdoor route is ready to exercise at each size. |
+| M10-06 | The normal Switch limiter reached 24.97 game flips/s at Fort Baxter in a handheld precheck. The guest clock advanced 29.9 s over 30.0 s of host time. The offline cadence report also rejected the stalled mission capture while SDL continued pulling about 48,000 stereo frames/s. The 25/30/variable matrix still needs moving gameplay, timed mission and audible cadence evidence. |
 | M10-07 | Historical `soak30-docked-5` completed 1,920 s with driving and five interior visits. The v0.3.0 docked soak still needs continuous gameplay, combat and mission evidence alongside heap and RSL cache samples. |
 | M10-08 | `m10-lifecycle.cfg` schedules the docked lifecycle run. Closing the task requires physical dock, sleep and controller transitions under load. |
 | M10-09 | The synthetic folder disc passes three failed reads followed by byte-identical recovery, and four failed reads followed by a zero-filled buffer and a named error, in ASan/UBSan and optimized builds. The unattended hardware check now requires the expected texture refusals, save-cut exit and a complete-size slot 1 after recovery. Candidate hardware faults and reopening the recovered save remain open. |

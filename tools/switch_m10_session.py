@@ -4,6 +4,7 @@
     python tools/switch_m10_session.py game <evidence-dir> <run.cfg> [--label NAME] [--prompt TEXT] [--keep-card]
                                                                      [--settings vcs.ini]
     python tools/switch_m10_session.py route <evidence-dir> <label> [--from 90] [--to 390]
+    python tools/switch_m10_session.py cadence <evidence-dir> <label> --from SEC --to SEC
     python tools/switch_m10_session.py profile <evidence-dir> <label> [--elf build/m04/private/gtavcs.elf] [--top 40]
     python tools/switch_m10_session.py check <evidence-dir> [--tag NAME]
 
@@ -24,6 +25,9 @@ game frame times):
   and the longest slow interval (consecutive frames over 40 ms, summed);
 - whole-run completed GPU queries and their GL_TIME_ELAPSED median / p95;
 - whole-run heap, streaming and cache counters, GL errors and new crash reports.
+
+`cadence` checks guest progress and reports measured game flips, guest-clock rate and SDL stereo frames
+pulled over a window in nxrun-results.txt. The window uses rig time. A zero-progress interval fails.
 
 `profile` reads a run's sampler output (<label>/samples.txt: VCS_NX_SAMPLE_THREAD in the run file, src/switch/sampler.c)
 and resolves each sampled pc and lr against the run's ELF symbols (the toolchain's nm in the container; the anchor
@@ -153,6 +157,48 @@ def route(session, label, start, end):
                    f"last counters {backlog[-1][1]} deferred / {backlog[-1][2]} draws skipped")
     text = "\n".join(out) + "\n"
     (session.evidence / f"{label}-route.txt").write_text(text)
+    for line in out:
+        session.say(line)
+    return ok
+
+
+def cadence(session, label, start, end):
+    if not 0 <= start < end < float("inf"):
+        raise ValueError("cadence window must be finite, nonnegative and increasing")
+    path = session.evidence / f"{label}-results.txt"
+    log = path.read_text(errors="replace") if path.is_file() else ""
+    progress = [(float(t), int(frames), int(audio)) for t, frames, audio in re.findall(
+        r"^progress t=([\d.]+) host_frames=\d+ game_frames=(\d+).*? audio_frames=(\d+)\b", log, re.M
+    ) if start <= float(t) <= end]
+    clock = [(float(t), float(guest)) for t, guest in re.findall(
+        r'^command t=([\d.]+) at=\S+ command="gameinfo" status=ok reply=".*?\| game time ([\d.]+) s\b', log, re.M
+    ) if start <= float(t) <= end]
+    out = [f"run {label}, window {start:g}-{end:g} s (rig time)"]
+    ok = False
+    if len(progress) < 2 or len(clock) < 2:
+        out.append("need two progress reports and two gameinfo checkpoints in the selected window")
+    else:
+        first, last = progress[0], progress[-1]
+        first_clock, last_clock = clock[0], clock[-1]
+        if all(a[0] < b[0] for points in (progress, clock) for a, b in zip(points, points[1:])):
+            durations = [b[0] - a[0] for a, b in zip(progress, progress[1:])]
+            rates = [(b[1] - a[1]) / dt for a, b, dt in zip(progress, progress[1:], durations)]
+            audio = [(b[2] - a[2]) / dt for a, b, dt in zip(progress, progress[1:], durations)]
+            guest = last_clock[1] - first_clock[1]
+            wall = last_clock[0] - first_clock[0]
+            elapsed = last[0] - first[0]
+            out.append(f"{first[0]:.3f}-{last[0]:.3f} s: {(last[1] - first[1]) / elapsed:.2f} game flips/s, "
+                       f"{min(rates):.2f}-{max(rates):.2f} per reporting interval")
+            out.append(f"{first_clock[0]:.3f}-{last_clock[0]:.3f} s: {guest:.1f} guest seconds in {wall:.3f} wall seconds")
+            out.append(f"SDL stereo frames pulled per second: {(last[2] - first[2]) / elapsed:.0f}, "
+                       f"{min(audio):.0f}-{max(audio):.0f} per reporting interval")
+            ok = min(rates) > 0 and min(audio) > 0 and all(a[1] < b[1] for a, b in zip(clock, clock[1:]))
+            if not ok:
+                out.append("stopped or reversed game, guest-clock or audio progress within the selected window")
+        else:
+            out.append("report timestamps must increase")
+    report = "\n".join(out) + "\n"
+    (session.evidence / f"{label}-cadence.txt").write_text(report)
     for line in out:
         session.say(line)
     return ok
@@ -337,17 +383,19 @@ def main():
         a = ap.parse_args()
         session = m04.Session(a.evidence)
         return 0 if profile(session, a.label, a.elf, a.top) else 1
-    if len(sys.argv) > 1 and sys.argv[1] == "route":
+    if len(sys.argv) > 1 and sys.argv[1] in ("route", "cadence"):
         ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
         ap.add_argument("command")
         ap.add_argument("evidence")
         ap.add_argument("label")
-        ap.add_argument("--from", dest="start", type=float, default=90)
-        ap.add_argument("--to", dest="end", type=float, default=390)
+        ap.add_argument("--from", dest="start", type=float, default=90, required=sys.argv[1] == "cadence")
+        ap.add_argument("--to", dest="end", type=float, default=390, required=sys.argv[1] == "cadence")
         a = ap.parse_args()
         session = m04.Session(a.evidence)
-        ok = route(session, a.label, a.start, a.end)
-        session.say(f"RESULT route {'PASS' if ok else 'FAIL'}")
+        report = cadence if a.command == "cadence" else route
+        ok = report(session, a.label, a.start, a.end)
+        check_name = "cadence progress" if a.command == "cadence" else "route"
+        session.say(f"RESULT {check_name} {'PASS' if ok else 'FAIL'}")
         return 0 if ok else 1
     return m09.main()
 

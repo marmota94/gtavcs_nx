@@ -66,14 +66,16 @@ queue drains, the geometry and HUD recover after streaming, and the run exits cl
 instrumentation cost with the same route and settings with the streaming/cache logs disabled if reporting
 an overhead figure. Use the host RHI conformance checks for numeric regression coverage.
 
-Use isolated copies of the same post–first mission test card if the opening mission reaches different
-scenes across the two launches. For the handheld comparison, skip intro movies, prime the exterior
-from the barracks, spawn and enter the car at 48–50 s, and start the city cruise at 58 s. Verify that
-the camera and player are outdoors and driving throughout the 90–160 s sample.
+Use `tests/switch/m10-seeded-route.cfg` if the opening mission reaches different scenes across
+launches. Give each variant its own profile and matching output paths, copy the same post–first
+mission test card into each profile's `mc0`, and launch with `--keep-card`. The rig primes the
+exterior, spawns the car at 48–50 s, and starts the cruise at 58 s. Verify outdoor driving throughout
+the 90–160 s sample. For the instrumentation control, remove only the `VCS_STREAM_LOG` and
+`VCS_RSL_WORLD_LOG` lines from the copy.
 
 ## Native internal resolution and cadence
 
-For native-resolution attempts, derive two configs from the same route. Set `PS2X_HW_SCALE=0`,
+For native-resolution gameplay attempts, derive two configs from the seeded route. Set `PS2X_HW_SCALE=0`,
 `PS2X_GL_PASS_TIME=1` and respectively `PS2X_HW_FRAME=1280x720` and `PS2X_HW_FRAME=1920x1080`.
 This tests both internal sizes on the docked output and holds presentation resolution constant.
 Confirm the picture's GS targets and active drawing area in the pass/target logs. GS allocations can
@@ -89,3 +91,15 @@ time, the mission timer and script progress to the same objective, and speech/mu
 and synchronization from an audio/video capture. Confirm the actual achieved pacing in the CSV before
 counting a 25 or 30 fps test. A cap under load may yield a lower rate. Track underruns separately from
 audible sync. Leave `VCS_TIMESTEP` unset and use the game's normal time step.
+
+For a rig-launched timed mission, first load an isolated copy of the post–first mission save,
+prime the exterior and check `gameinfo` for an advancing guest clock, outdoor play and no active
+mission. The early-story card used in the first attempt left its opening mission active. Keep a
+copy of the seed card for each cap and verify the intended mission phase before comparing timers.
+
+Run `python3 tools/switch_m10_session.py cadence "$evidence" "$label" --from "$start" --to "$end"`
+over each confirmed scene. The bounds use rig time. The report gives achieved game flips, elapsed
+guest time and the SDL audio consumption rate. Use the matching `perf.csv` interval for per-frame
+pacing and underruns. The report fails on a stopped clock or stalled game even if the audio device
+keeps pulling buffers. The mission objective's timer readings and an A/V capture are separate
+evidence for mission cadence and audible sync.
