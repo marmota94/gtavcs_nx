@@ -18,7 +18,7 @@ tasks close.
 
 | Piece | Where |
 |---|---|
-| The busy route (cruise over the city cells, 420 s, window 90-390 s) and its summary (fps, median / p95 / p99, slow intervals, stages, underruns, GPU, heap, the 25+ verdict) | `tests/switch/m10-route.cfg`, `tools/switch_m10_session.py route` |
+| The busy route (cruise over the city cells, 420 s, window 90-390 s) and its summary (fps, median / p95 / p99, slow intervals, stages, underruns, GPU, heap, stream reads and cache churn) | `tests/switch/m10-route.cfg`, `tools/switch_m10_session.py route` |
 | Each thread's CPU share and core mask on every report; the run's conditions (operation / performance mode, program ID - sys-clk's profiles are per title) | `src/switch/thread_stack.c`, `src/switch/clocks.c` |
 | A sampling profiler for the process's own threads (svcSetThreadActivity + svcGetThreadContext3; never the main thread) and its symbolizer against the run's ELF | `src/switch/sampler.c`, `tools/switch_m10_session.py profile` |
 | GPU time per pass (timestamps), CPU time of the GL backend by kind of call | `src/rhi/gl/rhi_gl.cpp` (`PS2X_GL_PASS_TIME`, `PS2X_GL_CPU_TIME`) |
@@ -37,6 +37,9 @@ tasks close.
 | route-docked-2 | 73de4f16 (trails recorded) | 7.9 | 79.6 / 377.1 ms | 43.9 ms | 51.2 (44.3) ms |
 | route-docked-3 | ff184544 (+ rings, NEON) | 10.9 | 49.9 / 279.5 ms | 35.9 ms | 23.5 (12.6) ms |
 | route-docked-4 | 4dfc629b (+ texture pool) | 14.2 | 43.7 / 196.9 ms | 34.4 ms | 24.0 (14.3) ms |
+
+The first v0.3.0 rerun completed in handheld mode. See
+[the hardware record](hardware/performance-v030.md) for the capture and its limits.
 
 ## Tasks
 

@@ -155,6 +155,10 @@ def game(session, config, label, prompt, keep_card, settings=None):
     if label and label != used:
         for p in session.evidence.glob(f"{used}-*"):
             p.rename(p.with_name(label + p.name[len(used):]))
+        for prefix in ("crash-before", "crash-after", "userdata-before", "userdata-after"):
+            listing = session.evidence / f"{prefix}-{used}.txt"
+            if listing.is_file():
+                listing.rename(listing.with_name(f"{prefix}-{label}.txt"))
         used = label
     out = session.evidence / used
     shots = SHOTS / used
