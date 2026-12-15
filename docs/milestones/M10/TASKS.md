@@ -45,12 +45,12 @@ The first v0.3.0 rerun completed in handheld mode. See
 
 | Task | Status |
 |---|---|
-| M10-01 | Cold-profile and preserved-profile warm relaunch procedures documented. The old dock clock reference is 1020 / 768 / 1600 MHz (`clocks-docked`). Record the current build, firmware and title-specific sys-clk settings with each comparison. |
-| M10-02 | The route enables native stream read/count/time and RSL cache churn logs alongside the CPU/GPU, heap and audio counters. The route report sums underrun deltas in the measurement window. Confirm the counters and overhead on the candidate. |
-| M10-03 | The pre-fix trace exposed texture creation and deletion bursts. The candidate caps GS texture creation and spreads GL deletion across frames. Host RHI conformance passed (127/127 images, 91 byte-identical to software Vulkan). Hardware comparison and visual recovery remain open. |
-| M10-04 | Historical busy-route result is 14.2 game fps, 43.7 ms median and 196.9 ms p95 (`route-docked-4`). The original `route-docked-5` label has no archived result. Set the lowered target from the v0.3.0 rerun and check it on a repeat. |
-| M10-05 | Separate native-frame 1280×720 and 1920×1080 settings documented. Internal draw size and gameplay limits require Switch captures. |
-| M10-06 | 25 fps is selectable through the existing frame limiter in the Switch build. The 25/30/variable matrix needs matching mission, game-time, audio and achieved frame-rate evidence. |
+| M10-01 | Cold-profile and preserved-profile warm relaunch procedures documented and exercised at stock handheld clocks. The old dock clock reference is 1020 / 768 / 1600 MHz (`clocks-docked`). The current candidate's docked conditions remain unverified. |
+| M10-02 | Candidate captures contain native stream read counts, volumes and times and RSL cache churn alongside CPU, GPU, heap and audio counters. The route report sums underrun deltas in the measurement window. A measured instrumentation-on/off cost remains open. |
+| M10-03 | The matched stock handheld control confirmed the creation budget reduced the worst texture work in a slow host frame from 1,099 ms to 14 ms and game-frame p95 from 381.1 ms to 308.8 ms. Host RHI conformance passed (127/127 images, 91 byte-identical to software Vulkan). Visual recovery between stills and the deletion budget's independent effect remain open. |
+| M10-04 | Stock handheld cold/warm reached 9.1 / 9.3 game fps with 385.4 / 375.4 ms p95. Historical docked result is 14.2 game fps, 43.7 ms median and 196.9 ms p95 (`route-docked-4`). The original `route-docked-5` label has no archived result. Docked hardware is unavailable and the lowered docked target is open. |
+| M10-05 | Separate handheld probes confirmed 1280×720 and 1920×1080 internal rendering from the GS pass sizes. Output stayed 1280×720. The 15.0 / 10.1 game fps samples cover launch scenes. The outdoor route at each size remains open. |
+| M10-06 | The normal Switch limiter reached 24.9 game fps at Fort Baxter in a handheld precheck. The guest clock advanced 29.9 s over 30.0 s of host time. The first timed-mission probe stalled and was excluded. The 25/30/variable matrix still needs moving gameplay, timed mission and audible cadence evidence. |
 | M10-07 | First docked soak run (soak30-docked). |
 | M10-08 | Run file ready (`m10-lifecycle.cfg`); needs the person and connected Joy-Cons. |
 | M10-09 | Faults implemented, runs ready. |

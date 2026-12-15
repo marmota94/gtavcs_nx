@@ -10,6 +10,11 @@ reference was 1020 MHz CPU, 768 MHz GPU and 1600 MHz EMC. For each rerun, keep t
 and any temporary overrides with the evidence. The current NRO reports operation/performance mode and
 program ID. The earlier direct clock read was removed after a console crash.
 
+When sys-clk is available, record its `context.csv` at a 10 s interval. If the launcher title has
+a clock profile, temporarily suspend that profile and verify that clocks reset before starting the
+route. Keep the pre-run and post-run CSV snapshots and restore the original configuration after
+testing. Record the charger state reported in the profile column. [sys-clk configuration reference](https://github.com/retronx-team/sys-clk#config)
+
 - **Cold profile**. Start with a fresh isolated test profile. The launch command below clears only
   `userdata/tests/m10-route`. A first launch after a console restart also gives a reproducible
   cold-boot case. Record whether the console was restarted. SD controller caches are unmeasured.
@@ -60,6 +65,11 @@ in `[rhi-spike]`, last deferred/skipped-draw counts and screenshots at matching 
 queue drains, the geometry and HUD recover after streaming, and the run exits cleanly. Confirm the
 instrumentation cost with the same route and settings with the streaming/cache logs disabled if reporting
 an overhead figure. Use the host RHI conformance checks for numeric regression coverage.
+
+Use isolated copies of the same post–first mission test card if the opening mission reaches different
+scenes across the two launches. For the handheld comparison, skip intro movies, prime the exterior
+from the barracks, spawn and enter the car at 48–50 s, and start the city cruise at 58 s. Verify that
+the camera and player are outdoors and driving throughout the 90–160 s sample.
 
 ## Native internal resolution and cadence
 
