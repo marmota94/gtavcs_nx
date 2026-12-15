@@ -151,5 +151,23 @@ synchronization at verified 25 and 30 gameplay fps remains open.
 The subsequent seeded 720p outdoor attempt returned to Sphaira, but FTP could no longer read
 the game log, boot log or result file. Sphaira showed the microSD at 0.0 GB. FTP acknowledged
 `NOOP` while read-only listings of `/switch`, the game folder and `/config/sys-clk` failed with
-I/O errors. This launch has no recoverable performance evidence. The 1080p outdoor attempt
-and the fault batch were left pending when the storage fault appeared.
+I/O errors. The 1080p outdoor attempt and fault batch paused while storage was unavailable.
+
+## Seeded native-resolution outdoor runs, 2026-12-15
+
+When the microSD became readable again, FTP recovered the original 720p launch's log, both CSVs
+and screenshots. The 1080p launch then completed from a separate copy of the same seed card.
+Both used `PS2X_HW_SCALE=0`, a distinct `PS2X_HW_FRAME`, and 1280×720 handheld output. The GS
+pass sizes below include bottom padding. Both runs showed the world and HUD and were outdoors with
+the rear vehicle camera at the measured checkpoints. Both ended after 180 s and recorded a clean
+exit, zero new crash reports, zero GL error lines and zero audio underruns in the measurement
+window. The original sys-clk config was back in place. Exact clocks were unmeasured.
+
+| Internal picture | GS target | Game frames / fps | Median / p95 / p99 | Longest interval above 40 ms | GPU p95, whole launch | Peak heap in use |
+|---|---|---|---|---|---|---|
+| 1280×720 | 1280×823 | 1,046 / 14.9 | 50.0 / 163.9 / 275.6 ms | 1.83 s | 46.17 ms | 861.9 MiB |
+| 1920×1080 | 1920×1234 | 501 / 7.2 | 96.5 / 511.9 / 599.0 ms | 1.72 s | 79.38 ms | 813.3 MiB |
+
+Game metrics use 90–160 s of `perf.csv`. At the 120 s rig checkpoint the 720p run had travelled
+1,859.5 m and the 1080p run 865.6 m. This shows the pace limit during real outdoor play. Different
+route distances in the sample prevent a matched-scene GPU or heap comparison.
