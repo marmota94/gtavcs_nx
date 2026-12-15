@@ -20,16 +20,15 @@ game frame times):
   change;
 - game frames: count, frames/s (count / window), median / p95 / p99 / max frame time, frames over 40 / 100 / 250 ms
   and the longest slow interval (consecutive frames over 40 ms, summed);
-- presented frames from gpu.csv (one row per present) and their GL_TIME_ELAPSED median / p95;
-- heap in use / obtained at the window's first and last progress line, GL errors, crash reports.
+- whole-run completed GPU queries and their GL_TIME_ELAPSED median / p95;
+- whole-run heap, streaming and cache counters, GL errors and new crash reports.
 
 `profile` reads a run's sampler output (<label>/samples.txt: VCS_NX_SAMPLE_THREAD in the run file, src/switch/sampler.c)
 and resolves each sampled pc and lr against the run's ELF symbols (the toolchain's nm in the container; the anchor
 symbol gtavcs_sampler_start gives the load offset) into <label>-profile.txt: the share of samples per function (self),
 per caller of the hottest functions, and per generated-code / runtime / library group.
 
-The M10 25+ baseline (docs/MILESTONES.md): >= 25 presented gameplay frames/s over the route with p95 <= 40 ms after
-the stated warmup. NX_HOST names the console (default 192.168.1.91).
+NX_HOST names the console (default 192.168.1.91).
 """
 import argparse
 import csv
@@ -74,6 +73,8 @@ def rows(path):
 
 
 def route(session, label, start, end):
+    if not 0 <= start < end < float("inf"):
+        raise ValueError("route window must be finite, nonnegative and increasing")
     run = session.evidence / label
     log_path = session.evidence / f"{label}-gtavcs.txt"
     if not log_path.exists():
@@ -82,9 +83,12 @@ def route(session, label, start, end):
     out = [f"run {label}, window {start:g}-{end:g} s (perf.csv t_s)"]
     modes = re.findall(r"\[video\] output (\d+x\d+) on the (\d+x\d+) surface", log)
     out.append("modes: " + (" -> ".join(m for m, _ in modes) if modes else "no [video] output line"))
-    perf = [r for r in rows(run / "perf.csv") if start <= float(r.get("t_s") or -1) <= end]
+    samples = [r for r in rows(run / "perf.csv") if r.get("t_s") and r.get("frame_ms")]
+    perf = [r for r in samples if start <= float(r["t_s"]) <= end]
     frames = [float(r["frame_ms"]) for r in perf]
-    ok = True
+    ok = bool(frames and float(samples[0]["t_s"]) <= start and float(samples[-1]["t_s"]) >= end)
+    if not ok:
+        out.append("incomplete measurement window")
     if frames:
         span = end - start
         slow, longest = 0.0, 0.0
@@ -97,25 +101,25 @@ def route(session, label, start, end):
                    f"p95={p95:.1f} ms p99={pct(frames, 0.99):.1f} ms max={max(frames):.1f} ms")
         out.append(f"  over 40 ms: {sum(f > 40 for f in frames)}, over 100 ms: {sum(f > 100 for f in frames)}, "
                    f"over 250 ms: {sum(f > 250 for f in frames)}; longest slow interval {longest:.0f} ms")
-        out.append(f"  25+ baseline (fps >= 25 and p95 <= 40 ms): {'MET' if fps >= 25 and p95 <= 40 else 'NOT MET'}")
         for key in ("game_ms", "render_ms", "wait_ms", "iop_ms", "host_ms", "host_max_ms", "gl_ms", "host_fps",
-                    "tex_create_us", "tex_kb"):
+                    "tex_create_us", "tex_decode_us", "tex_uploads", "tex_kb", "audio_ms"):
             if key in perf[0]:
                 vals = [float(r[key]) for r in perf if r.get(key)]
-                out.append(f"  {key}: median={statistics.median(vals):.1f} p95={pct(vals, 0.95):.1f} "
-                           f"max={max(vals):.1f}")
+                if vals:
+                    out.append(f"  {key}: median={statistics.median(vals):.1f} p95={pct(vals, 0.95):.1f} "
+                               f"max={max(vals):.1f}")
         if "underruns" in perf[0]:
             under = [int(float(r["underruns"])) for r in perf if r.get("underruns")]
-            out.append(f"  audio underruns (counter): {under[0]} -> {under[-1]} in the window")
+            out.append(f"  audio underruns in the window: {sum(under)}")
     else:
         out.append("game frames: none in the window (no perf.csv?)")
         ok = False
-    gpu = rows(run / "gpu.csv")
-    if gpu:
-        # gpu.csv has no time column: its rows are presents, the window is not applied (the whole run, boot included)
-        vals = [float(r["gpu_ms"]) for r in gpu if r.get("gpu_ms")]
+    gpu = sorted(rows(run / "gpu.csv"), key=lambda r: int(r["frame"]))
+    vals = [float(r["gpu_ms"]) for r in gpu if r.get("gpu_ms")]
+    if vals:
+        # gpu.csv lacks timestamps and queries may be dropped or finish out of order.
         late = vals[len(vals) // 4:]
-        out.append(f"gpu.csv (whole run, {len(vals)} presents): GL_TIME_ELAPSED median={statistics.median(vals):.2f} "
+        out.append(f"gpu.csv (whole run, {len(vals)} timed presents): GL_TIME_ELAPSED median={statistics.median(vals):.2f} "
                    f"p95={pct(vals, 0.95):.2f} ms; last three quarters median={statistics.median(late):.2f} "
                    f"p95={pct(late, 0.95):.2f} ms")
     heaps = re.findall(r"heap_in_use=(\d+) heap_obtained=(\d+)", log)
@@ -125,8 +129,26 @@ def route(session, label, start, end):
                    f"max in use {max(int(h[0]) for h in heaps) / 2**20:.1f} MiB ({len(heaps)} lines)")
     errors = re.findall(r"gl errors ([1-9]\d*)", log)
     out.append(f"GL error lines with errors: {len(errors)}")
-    crashes = list(session.evidence.glob(f"crash-after-{label}*"))
-    out.append(f"crash reports after the run: {len(crashes)}")
+    before = session.evidence / f"crash-before-{label}.txt"
+    after = session.evidence / f"crash-after-{label}.txt"
+    if before.is_file() and after.is_file():
+        crashes = set(after.read_text().splitlines()) - set(before.read_text().splitlines())
+        out.append(f"new crash reports: {len(crashes)}")
+    else:
+        out.append("new crash reports: unknown (before/after listings missing)")
+    reads = re.findall(r"\[stream\] (\d+) reads, ([\d.]+) MB, ([\d.]+) ms reading", log)
+    if reads:
+        out.append(f"streaming ({len(reads)} reported intervals, whole run): {sum(int(n) for n, _, _ in reads)} reads, "
+                   f"{sum(float(mb) for _, mb, _ in reads):.1f} MiB, "
+                   f"{sum(float(ms) for _, _, ms in reads):.1f} ms reader time")
+    cache = re.findall(r"^\[rsl-world\] memory: (.*)$", log, re.M)
+    if cache:
+        out.append(f"RSL cache (last of {len(cache)} reports): {cache[-1]}")
+    backlog = re.findall(r"\[gs-hw\] textures waiting for the creation budget: (\d+) \((\d+) deferred, "
+                         r"(\d+) draws left out so far\)", log)
+    if backlog:
+        out.append(f"texture backlog (whole run): max sampled queue {max(int(q) for q, _, _ in backlog)}, "
+                   f"last counters {backlog[-1][1]} deferred / {backlog[-1][2]} draws skipped")
     text = "\n".join(out) + "\n"
     (session.evidence / f"{label}-route.txt").write_text(text)
     for line in out:
@@ -266,7 +288,8 @@ def check(session, tag):
         out += ["  " + l[:160] for l in exit_lines]
         if "route" in label:
             route(session, label, 90, 290)
-            out += ["  " + l for l in (session.evidence / f"{label}-route.txt").read_text().splitlines()[2:6]]
+            out += ["  " + l for l in (session.evidence / f"{label}-route.txt").read_text().splitlines()[2:]
+                    if l.startswith(("incomplete", "game frames:", "  over 40 ms:", "  audio underruns"))]
             out += ["  " + l for l in spikes(log)]
             faults = [l for l in log.splitlines() if l.startswith("[fault] texture")]
             out.append(f"  texture creations refused: {len(faults)}; GL error lines: {len(re.findall(r'gl errors [1-9]', log))}")

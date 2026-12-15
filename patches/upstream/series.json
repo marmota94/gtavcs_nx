@@ -64,6 +64,10 @@
     {
       "path": "0017-join-prompt-atlas-worker.patch",
       "sha256": "0cbc3308309e0a11bd1e1e5fe1e32e8844ce2f83f32cdb99c453432519ea9b11"
+    },
+    {
+      "path": "0018-switch-25-fps-cap.patch",
+      "sha256": "71506b824cd14ca0fb8ad53d64a88ba8ff91f32de38824d2141d37e98c4a425d"
     }
   ]
 }

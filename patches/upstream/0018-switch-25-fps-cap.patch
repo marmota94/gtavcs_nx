@@ -1,0 +1,14 @@
+diff --git a/src/main.cpp b/src/main.cpp
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -590,6 +590,10 @@
+                      {"Display refresh (up to 240)", vcs::kCapRefresh},
+                      {"Unlimited (up to 240)", vcs::kCapUnlimited}};
+         s.defaultValue = 60;
++#ifdef __SWITCH__
++        // M10-06: use the normal frame limiter for the 25 fps cadence check.
++        s.choices.insert(s.choices.begin(), {"25", 25});
++#endif
+         s.env = "VCS_FPS";
+         s.onChange = [](int v) { vcs::setFrameCap(v); };
+         settings::add(s);

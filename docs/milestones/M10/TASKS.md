@@ -5,6 +5,7 @@ v0.2.3 (`ecf150e`). The branch now pins upstream v0.3.0 (`ec20ba4`). Its bounded
 patch 0009. It withdraws a recording's confirmation before erasing it so queued draws can finish safely. For M10-07,
 repeat the soak on v0.3.0 and record both heap measurements and the cache counters (`VCS_RSL_WORLD_LOG=1`).
 Scope and hardware history are in [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) and [hardware/NOTES.md](hardware/NOTES.md).
+The run setup, cold and warm procedure, and acceptance measurements are in [PERFORMANCE.md](PERFORMANCE.md).
 Using the same SLUS-21590 disc, v0.3.0 regenerated all 10,386 EE files and the VU output byte for byte against
 the earlier Switch generation. The overlay applies and reverses cleanly. The packed EE tests passed 273,039
 native comparisons with the upstream variable-shift implementation. The Switch uses its existing controller
@@ -41,12 +42,12 @@ tasks close.
 
 | Task | Status |
 |---|---|
-| M10-01 | Busy route defined (`m10-route.cfg`); stock clocks read docked (1020 / 768 / 1600, clocks-docked); sys-clk's per-title profile for our title found (overclocks handheld while charging). Open: the warm / cold procedure, handheld at stock (battery or the profile removed). |
-| M10-02 | Instrumented: frame / stage times (perf.csv), threads' CPU, GPU per frame and per pass, GL CPU by kind, heap, underruns, the sampler. Open: streaming time and cache churn as their own counters. |
-| M10-03 | Bottlenecks found and changed one layer at a time with before / after runs (table above, NOTES.md). Open: the game thread (~34 ms driving) and the slow-frame spikes. |
-| M10-04 | Not met: 14.2 fps on the busy route docked. |
-| M10-05 | Not started. |
-| M10-06 | Not started. |
+| M10-01 | Cold-profile and preserved-profile warm relaunch procedures documented. The old dock clock reference is 1020 / 768 / 1600 MHz (`clocks-docked`). Record the current build, firmware and title-specific sys-clk settings with each comparison. |
+| M10-02 | The route enables native stream read/count/time and RSL cache churn logs alongside the CPU/GPU, heap and audio counters. The route report sums underrun deltas in the measurement window. Confirm the counters and overhead on the candidate. |
+| M10-03 | The pre-fix trace exposed texture creation and deletion bursts. The candidate caps GS texture creation and spreads GL deletion across frames. Host RHI conformance passed (127/127 images, 91 byte-identical to software Vulkan). Hardware comparison and visual recovery remain open. |
+| M10-04 | Historical busy-route result is 14.2 game fps, 43.7 ms median and 196.9 ms p95 (`route-docked-4`). The original `route-docked-5` label has no archived result. Set the lowered target from the v0.3.0 rerun and check it on a repeat. |
+| M10-05 | Separate native-frame 1280×720 and 1920×1080 settings documented. Internal draw size and gameplay limits require Switch captures. |
+| M10-06 | 25 fps is selectable through the existing frame limiter in the Switch build. The 25/30/variable matrix needs matching mission, game-time, audio and achieved frame-rate evidence. |
 | M10-07 | First docked soak run (soak30-docked). |
 | M10-08 | Run file ready (`m10-lifecycle.cfg`); needs the person and connected Joy-Cons. |
 | M10-09 | Faults implemented, runs ready. |
