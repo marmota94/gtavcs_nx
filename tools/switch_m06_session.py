@@ -178,7 +178,7 @@ def game(session, config, label, prompt, keep_card, settings=None, expect_failur
         target = shots / name if name.lower().endswith(".png") else out / name
         m04.fetch(session, path, target)
         count += 1
-    session.say(f"{used}: read back {count} files from {folder} (screenshots private under {shots.relative_to(ROOT)})")
+    session.say(f"{used}: read back {count} files from {folder} (screenshots private under {shots})")
     return ok
 
 

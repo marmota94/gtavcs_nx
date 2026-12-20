@@ -1,0 +1,47 @@
+# Handheld deko3d comparison
+
+`VCS_RHI=deko3d` selects the Switch-native experimental renderer. It uses the existing GS and UI shader variants, compiled to DKSH with the pinned UAM. The RHI owns a single swapchain on the default libnx window. SDL still handles input and audio. Image and buffer storage is suballocated, dynamic uploads use reusable memory, and GPU fences protect memory reused across frames. OpenGL is the default.
+
+The local `build/evidence/M10/handheld-bundle/` contains three NROs and a checksum manifest.
+
+| File | Use |
+| --- | --- |
+| `deko3d-rhi.nro` | Public conformance suite and 120 native swapchain presents before gameplay tests |
+| `matrix-game.nro` | Private game candidate with OpenGL and deko3d built together |
+| `control-gl.nro` | Private OpenGL build from `8999e9c`, run at the beginning and end to check for drift |
+
+The private builds need the existing SLUS-21590 folder disc. The bundle contains no disc files or saves. Keep the NROs and gameplay captures local. The included reference contains synthetic Vulkan outputs for the 127 conformance images.
+
+## Run the batch
+
+Put the Switch in handheld mode with auto-sleep disabled and start Sphaira with full application memory, FTP and nxlink available. Use stock clocks for the launcher title, with sys-clk context logging at an interval of 10 seconds or less. The runner reads the clock log without changing the console profile. It uses the existing `m10-soldier-native-720p` post-Soldier test card by default. Pass `--seed-profile` with another isolated test profile if needed.
+
+From the repo, set `NX_HOST` to the console's LAN address and run:
+
+```bash
+NX_HOST=192.168.1.107 python3 tools/switch_m10_matrix.py run \
+  build/evidence/M10/handheld-bundle build/evidence/M10/handheld-run-01
+```
+
+The default batch runs the public test followed by 26 game launches. Allow at least 78 minutes of gameplay plus launch and transfer time. Keep the controls idle. Each launch uses a copy of the same seed and city route in a fresh test profile. The rig primes the exterior, spawns the car, starts cruise control, takes screenshots and exits. It uses separate NRO paths on the SD card and restores the previous `nxrun.cfg`. If FTP drops before restoration, the evidence directory contains `original-nxrun.cfg` when the SD card had one. The game continues to write its normal `gtavcs.log` file, which the launcher collects after each run.
+
+| Variant | Internal setting at 16:9 and 720p output |
+| --- | --- |
+| `wide` | 1× wide targets with the default 60 fps cap |
+| `narrow` | 1× original-width targets with the 16:9 camera |
+| `360p` | Explicit 640×360 internal frame |
+| `360p-cap30` | 640×360 with the game's 30 fps cap |
+| `360p-recorded` | 640×360 with recorded GS post-effects |
+| `360p-fulltex` | 640×360 with the texture creation time budget disabled |
+
+Two rounds run both backends for each setting and reverse the order. Each run measures seconds 90–160 of outdoor gameplay. The two archived controls provide context for drift. The paired candidate runs additionally record host presents that consumed new GS batches. The batch requires outdoor progress, nonblank screenshots, stock clocks and clean launch, render and audio evidence for a candidate to rank. Read `matrix-results.csv`, `matrix-ranking.txt`, the conformance report and the per-run summaries. Inspect the outdoor screenshots for missing world geometry, HUD or post-effects before selecting a setting. A 30 fps timing result requires at least 30 game frames and 30 GS-updated presents per second with both p95 intervals at or below 33.33 ms, in both repeats. Panel capture can confirm how many distinct gameplay frames were actually shown.
+
+The ranking can be regenerated offline.
+
+```bash
+python3 tools/switch_m10_matrix.py compare build/evidence/M10/handheld-run-01
+```
+
+## Build and verification
+
+The Switch cross-build uses the pinned deko3d 0.5.0 and UAM 1.1.0 packages. Use `python3 tools/build_game.py --jobs 1` for a fresh private candidate and `python3 tools/switch_m10_matrix.py prepare <new-directory>` to restage it against the archived OpenGL control and Vulkan reference. The runner has offline tests for launch ordering, stock clock filtering and ranking. Switch conformance, gameplay timing and panel output are pending hardware.

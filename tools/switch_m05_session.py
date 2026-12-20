@@ -64,10 +64,11 @@ def rhi(session, label, prompt):
     compare = subprocess.run([sys.executable, ROOT / "tools/rhi_compare.py", REFERENCE, out, "--report",
                               session.evidence / f"{label}-compare.json"], capture_output=True, text=True)
     (session.evidence / f"{label}-compare.txt").write_text(compare.stdout + compare.stderr)
+    sd_matches_local = m04.remote_sha256(RHI_SD) == local_sha
     session.say(f"{label}: summary={summary.splitlines()[:3]} compare_exit={compare.returncode} "
-                f"compare_tail={compare.stdout.strip().splitlines()[-1:]} sd_matches_local="
-                f"{m04.remote_sha256(RHI_SD) == local_sha} new_crashes={sorted(after - before)}")
-    return summary.startswith("DONE") and compare.returncode == 0 and after == before
+                f"compare_tail={compare.stdout.strip().splitlines()[-1:]} sd_matches_local={sd_matches_local} "
+                f"new_crashes={sorted(after - before)}")
+    return summary.startswith("DONE") and compare.returncode == 0 and sd_matches_local and after == before
 
 
 def game(session, config, prompt):

@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <unistd.h>
 #include <stdarg.h>
 #include <arpa/inet.h>
@@ -133,6 +134,14 @@ int main(int argc, char **argv)
     }
     setvbuf(log, NULL, _IOLBF, 0);
     diagnostic("[boot] checked chdir succeeded: %s\n", ASSET_ROOT);
+    const int prepared = gtavcs_core_prepare(ASSET_ROOT);
+    if (prepared != 0) {
+        diagnostic("[boot] startup configuration: %s\n", gtavcs_core_error());
+        result = prepared;
+        goto cleanup;
+    }
+    const char *renderer = getenv("VCS_RHI");
+    const int deko3d = renderer && strcasecmp(renderer, "deko3d") == 0;
     SDL_SetMainReady();
     /* SDL owns audren (opened by the core's platform layer) and the controllers. */
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER | SDL_INIT_TIMER) < 0)
@@ -147,12 +156,12 @@ int main(int argc, char **argv)
     }
     diagnostic("[boot] SDL %s; audio %s\n", SDL_GetCurrentVideoDriver(), SDL_GetCurrentAudioDriver());
 
-    if (SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3) < 0 ||
+    if (!deko3d && (SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3) < 0 ||
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3) < 0 ||
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE) < 0 ||
         SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1) < 0 ||
         SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24) < 0 ||
-        SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8) < 0) goto sdl_error;
+        SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8) < 0)) goto sdl_error;
 
     /* Fixed size, not SDL_WINDOW_RESIZABLE: switch-sdl2 2.28 resizes a resizable window at every dock change and
      * each resize leaks the EGL surface's buffers (+44 MB to 1080p; M05 third review). Never call SDL_SetWindowSize:
@@ -160,24 +169,26 @@ int main(int argc, char **argv)
      * mode's output size and the layer cropped to it (src/switch/output.c, M06-20). */
     window = SDL_CreateWindow("GTA VCS NX", SDL_WINDOWPOS_UNDEFINED,
         SDL_WINDOWPOS_UNDEFINED, GTAVCS_SURFACE_WIDTH, GTAVCS_SURFACE_HEIGHT,
-        SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
+        (deko3d ? 0 : SDL_WINDOW_OPENGL) | SDL_WINDOW_SHOWN);
     if (!window) goto sdl_error;
-    context = SDL_GL_CreateContext(window);
-    if (!context || SDL_GL_MakeCurrent(window, context) < 0) goto sdl_error;
-    if (!gladLoadGL((GLADloadfunc)SDL_GL_GetProcAddress) || !GLAD_GL_VERSION_3_3) {
-        diagnostic("[boot] OpenGL 3.3 entry points unavailable\n");
-        goto cleanup;
-    }
-    diagnostic("[boot] GL %s; renderer %s\n", glGetString(GL_VERSION), glGetString(GL_RENDERER));
-    {
+    gtavcs_platform_set_window(window);
+    if (deko3d) {
+        diagnostic("[boot] deko3d owns presentation\n");
+        gtavcs_output_update(GTAVCS_SURFACE_WIDTH, GTAVCS_SURFACE_HEIGHT, 1);
+    } else {
+        context = SDL_GL_CreateContext(window);
+        if (!context || SDL_GL_MakeCurrent(window, context) < 0) goto sdl_error;
+        if (!gladLoadGL((GLADloadfunc)SDL_GL_GetProcAddress) || !GLAD_GL_VERSION_3_3) {
+            diagnostic("[boot] OpenGL 3.3 entry points unavailable\n");
+            goto cleanup;
+        }
+        diagnostic("[boot] GL %s; renderer %s\n", glGetString(GL_VERSION), glGetString(GL_RENDERER));
         int surface_w, surface_h;
         SDL_GL_GetDrawableSize(window, &surface_w, &surface_h);
-        gtavcs_output_update(surface_w, surface_h); /* before the core: the renderer starts at the output size */
+        gtavcs_output_update(surface_w, surface_h, 0);
+        if (SDL_GL_SetSwapInterval(0) < 0)
+            diagnostic("[boot] swap interval 0 unavailable: %s\n", SDL_GetError());
     }
-    /* The core paces host frames (platform::waitNextFrame, 60 Hz); the RHI sets the
-     * interval from the Display > Vertical sync setting when it presents. */
-    if (SDL_GL_SetSwapInterval(0) < 0)
-        diagnostic("[boot] swap interval 0 unavailable: %s\n", SDL_GetError());
 
     /* From here the core owns the SDL event queue, the controllers and audio. */
     const int boot = gtavcs_core_boot(ASSET_ROOT);
@@ -224,13 +235,13 @@ int main(int argc, char **argv)
             gtavcs_core_set_focus(focused);
         }
         if (!focused) { SDL_Delay(20); continue; }
-        int width, height, window_w, window_h;
-        SDL_GL_GetDrawableSize(window, &width, &height);
+        int width = GTAVCS_SURFACE_WIDTH, height = GTAVCS_SURFACE_HEIGHT, window_w, window_h;
+        if (!deko3d) SDL_GL_GetDrawableSize(window, &width, &height);
         SDL_GetWindowSize(window, &window_w, &window_h);
         /* Docking (M05-10): every operation-mode or drawable change, with the frames presented and their mean
          * interval since the last one (a dock change that stops presentation shows as a collapsed interval). */
         const int mode = appletGetOperationMode();
-        gtavcs_output_update(width, height);
+        gtavcs_output_update(width, height, deko3d);
         int output_w, output_h;
         gtavcs_output_size(&output_w, &output_h);
         if (width != previous_width || height != previous_height || mode != previous_mode) {
@@ -252,7 +263,7 @@ int main(int argc, char **argv)
          * display owned. */
         if (gtavcs_core_presents()) {
             ++frames_presented;
-        } else if (width > 0 && height > 0) {
+        } else if (context && width > 0 && height > 0) {
             glViewport(0, 0, width, height);
             glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);

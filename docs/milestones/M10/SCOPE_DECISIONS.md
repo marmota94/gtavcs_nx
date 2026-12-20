@@ -54,3 +54,10 @@ be done (on battery, the profile removed, or docked only for now), the user chos
 
 What changes: M10-04, M10-07, M10-08 and M10-11 are done docked; their handheld parts move to **M16-06** (new). Nothing
 handheld is claimed in M10.
+
+## Handheld deko3d experiment (user decision, 2026-12-20)
+
+The user asked to implement deko3d and prepare a single handheld test batch while the Switch is unavailable.
+The experiment compares deko3d with OpenGL on the same stock-clock city route at 720p output and targets
+30 gameplay frames per second. OpenGL remains the default. The [test batch](DEKO3D.md) records the paired
+results when hardware is available. The existing M10 acceptance and independent review requirements apply.

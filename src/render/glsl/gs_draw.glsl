@@ -147,7 +147,20 @@ layout(location = 0, index = 1) out vec4 o_blend;
 // HLSL's ((c % size) + size) % size: % on a negative int truncates in HLSL and is undefined in GLSL 330
 int floorMod(int c, int size)
 {
+#if RHI_DEKO3D
+    // UAM approximates variable modulo using floats. GS wrap needs an exact remainder.
+    uint divisor = uint(size);
+    uint remainder = c < 0 ? 0u - uint(c) : uint(c);
+    for (int bit = findMSB(remainder) - findMSB(divisor); bit >= 0; --bit)
+    {
+        uint chunk = divisor << bit;
+        if (remainder >= chunk)
+            remainder -= chunk;
+    }
+    int r = int(remainder);
+#else
     int r = abs(c) % size;
+#endif
     return (c < 0 && r != 0) ? size - r : r;
 }
 

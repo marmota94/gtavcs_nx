@@ -62,6 +62,8 @@ pkg_check_modules(NX_ZLIB REQUIRED zlib)
 # runtime's MPEG decoder include.
 pkg_check_modules(NX_FFMPEG REQUIRED libavcodec>=61 libavutil>=59 libswscale>=8)
 find_library(NX_LIBRARY NAMES nx PATHS "${DEVKITPRO}/libnx/lib" NO_DEFAULT_PATH REQUIRED)
+find_library(NX_DEKO3D NAMES deko3d PATHS "${DEVKITPRO}/libnx/lib" NO_DEFAULT_PATH REQUIRED)
+find_program(NX_UAM NAMES uam PATHS "${DEVKITPRO}/tools/bin" NO_DEFAULT_PATH REQUIRED)
 execute_process(COMMAND dkp-pacman -Q libnx OUTPUT_VARIABLE NX_PACKAGE
     OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
 
@@ -84,6 +86,19 @@ add_custom_command(
     COMMENT "GLSL shader variants"
     VERBATIM)
 add_custom_target(nx_glsl DEPENDS "${NX_SHADER_DIR}/glsl/gs_shaders_glsl.h")
+add_custom_command(
+    OUTPUT "${NX_SHADER_DIR}/dksh/gs_shaders_dksh.h" "${CMAKE_CURRENT_BINARY_DIR}/dksh-manifest.json"
+    COMMAND "${NX_PYTHON}" -I "${PORT_ROOT}/tools/deko3d_shaders.py" --upstream "${upstream}" --uam "${NX_UAM}"
+            --out "${NX_SHADER_DIR}/dksh/gs_shaders_dksh.h" --manifest "${CMAKE_CURRENT_BINARY_DIR}/dksh-manifest.json"
+    DEPENDS ${nx_glsl_sources} "${PORT_ROOT}/tools/deko3d_shaders.py" "${PORT_ROOT}/tools/glsl_shaders.py"
+            "${upstream}/src/render/CMakeLists.txt"
+    COMMENT "deko3d shader variants"
+    VERBATIM)
+add_custom_target(nx_dksh DEPENDS "${NX_SHADER_DIR}/dksh/gs_shaders_dksh.h")
+add_library(nx_deko3d STATIC src/rhi/deko3d/rhi_deko3d.cpp)
+target_include_directories(nx_deko3d PRIVATE "${upstream}/src" "${PORT_ROOT}/src")
+target_compile_options(nx_deko3d PRIVATE -O2 -Wall -Wextra -ffp-contract=off)
+target_link_libraries(nx_deko3d PUBLIC "${NX_DEKO3D}")
 
 # Dear ImGui (upstream's pinned version) with its SDL2 input backend; the null RHI takes its draw data until M05.
 add_library(nx_imgui STATIC "${NX_IMGUI_DIR}/imgui.cpp" "${NX_IMGUI_DIR}/imgui_draw.cpp"
@@ -137,15 +152,14 @@ add_library(nx_core STATIC ${runtime_sources} ${kernel_sources} ${game_sources}
     src/switch/branch_trace.cpp src/devmenu/dev_menu.cpp)
 nx_cpu_options(nx_core)
 target_include_directories(nx_core PRIVATE "${upstream}/src" "${runtime}/src/lib" "${PORT_ROOT}/src" "${NX_SHADER_DIR}")
-add_dependencies(nx_core nx_glsl)
-# the OpenGL RHI (src/rhi/gl) is the Switch's renderer; the null backend stays selectable (VCS_RHI=null)
-target_compile_definitions(nx_core PUBLIC VCS_HAVE_OPENGL=1)
+add_dependencies(nx_core nx_glsl nx_dksh)
+target_compile_definitions(nx_core PUBLIC VCS_HAVE_OPENGL=1 VCS_HAVE_DEKO3D=1)
 # Movies (M07): vcs_movie.cpp keys them on __has_include and the runtime's MPEG decoder on PS2X_HAS_FFMPEG, so
 # FFmpeg's include folder goes on with the switch (one value in every library that holds runtime or game code).
 target_include_directories(nx_core PRIVATE ${NX_FFMPEG_INCLUDE_DIRS})
 target_compile_definitions(nx_core PRIVATE PS2X_HAS_FFMPEG=1 PS2X_ENABLE_IOP_RPC_TRACE=0 _POSIX_C_SOURCE=200809L
     VCS_LAUNCHER_NO_MAIN)
-target_link_libraries(nx_core PUBLIC ps2_iop nx_imgui nx_platform glad)
+target_link_libraries(nx_core PUBLIC ps2_iop nx_imgui nx_platform glad nx_deko3d)
 
 add_library(nx_self_registering STATIC ${self_registering_sources})
 nx_cpu_options(nx_self_registering)
@@ -178,10 +192,10 @@ target_link_libraries(nx_entry_check PRIVATE glad)
 add_library(nx_rhi_tests STATIC src/rhi_tests/rhi_conformance.cpp src/rhi/gl/rhi_gl.cpp
     "${upstream}/src/rhi/rhi.cpp" "${upstream}/src/rhi/null/rhi_null.cpp" "${upstream}/src/render/gs_shaders.cpp")
 target_include_directories(nx_rhi_tests PUBLIC "${PORT_ROOT}/src" "${upstream}/src" "${NX_SHADER_DIR}")
-target_compile_definitions(nx_rhi_tests PUBLIC VCS_HAVE_OPENGL=1)
+target_compile_definitions(nx_rhi_tests PUBLIC VCS_HAVE_OPENGL=1 VCS_HAVE_DEKO3D=1)
 target_compile_options(nx_rhi_tests PRIVATE -Wall -Wextra -ffp-contract=off)
-target_link_libraries(nx_rhi_tests PUBLIC glad nx_imgui)
-add_dependencies(nx_rhi_tests nx_glsl)
+target_link_libraries(nx_rhi_tests PUBLIC glad nx_imgui nx_deko3d)
+add_dependencies(nx_rhi_tests nx_glsl nx_dksh)
 add_executable(gtavcs_rhi_tests src/rhi_tests/switch_main.cpp src/platform/gl_loader_egl.cpp)
 set_target_properties(gtavcs_rhi_tests PROPERTIES SUFFIX ".elf")
 target_include_directories(gtavcs_rhi_tests PRIVATE ${NX_SDL2_INCLUDE_DIRS} ${NX_EGL_INCLUDE_DIRS})
@@ -197,6 +211,15 @@ nx_generate_nacp(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/gtavcs_rhi_tests.nacp"
     NAME "GTA VCS NX RHI tests" AUTHOR "gtavcs_nx contributors" VERSION "${PROJECT_VERSION}")
 nx_create_nro(gtavcs_rhi_tests OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/gtavcs_rhi_tests.nro"
     NACP "${CMAKE_CURRENT_BINARY_DIR}/gtavcs_rhi_tests.nacp")
+add_executable(gtavcs_deko3d_tests src/rhi_tests/switch_deko3d_main.cpp)
+set_target_properties(gtavcs_deko3d_tests PROPERTIES SUFFIX ".elf")
+target_compile_options(gtavcs_deko3d_tests PRIVATE -Wall -Wextra)
+target_link_options(gtavcs_deko3d_tests PRIVATE "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/gtavcs_deko3d_tests.map")
+target_link_libraries(gtavcs_deko3d_tests PRIVATE nx_rhi_tests "${NX_LIBRARY}" m)
+nx_generate_nacp(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/gtavcs_deko3d_tests.nacp"
+    NAME "GTA VCS NX deko3d tests" AUTHOR "gtavcs_nx contributors" VERSION "${PROJECT_VERSION}")
+nx_create_nro(gtavcs_deko3d_tests OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/gtavcs_deko3d_tests.nro"
+    NACP "${CMAKE_CURRENT_BINARY_DIR}/gtavcs_deko3d_tests.nacp")
 
 if(NOT NX_PRIVATE_GENERATED_ARCHIVE)
     # Source CI: every public piece compiles; without the user's generated code there is no game to link.
@@ -238,7 +261,7 @@ target_link_options(gtavcs PRIVATE
 target_link_libraries(gtavcs PRIVATE glad
     -Wl,--whole-archive "${NX_PRIVATE_GENERATED_ARCHIVE}" $<TARGET_FILE:nx_game_private>
     $<TARGET_FILE:nx_self_registering> -Wl,--no-whole-archive
-    -Wl,--start-group nx_game_private nx_self_registering nx_core nx_platform nx_imgui ps2_iop
+    -Wl,--start-group nx_game_private nx_self_registering nx_core nx_platform nx_imgui ps2_iop nx_deko3d "${NX_DEKO3D}"
     ${NX_SDL2_STATIC_LIBRARIES} ${NX_GL_STATIC_LIBRARIES} ${NX_EGL_STATIC_LIBRARIES} ${NX_ZLIB_STATIC_LIBRARIES}
     ${NX_FFMPEG_STATIC_LIBRARIES}
     "${NX_LIBRARY}" m -Wl,--end-group)

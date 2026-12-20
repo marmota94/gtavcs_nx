@@ -74,7 +74,9 @@ Switch video backend supplies EGL/GL hooks, not Vulkan hooks. Linking `vulkan`
 does not add SDL Vulkan support. No Vulkan library belongs in this baseline.
 An experimental NVK route requires a separately pinned driver AND compatible
 SDL backend and hardware feature tests; it is outside the current build.
-deko3d is a possible future backend behind the RHI, after measurements justify it.
+M10 adds deko3d behind the RHI as an experimental handheld performance comparison.
+It uses a native swapchain when explicitly selected with `VCS_RHI=deko3d`.
+The [handheld batch](docs/milestones/M10/DEKO3D.md) tests both backends.
 
 Upstream v0.3.0 uses **SDL3**, D3D11 on Windows, Vulkan on Linux and Metal on macOS.
 The Switch port owns the OpenGL RHI. Preserve its API-neutral platform/RHI seams.
@@ -159,7 +161,7 @@ Install devkitPro using its official instructions, then in a devkitPro-enabled
 Ubuntu/container environment install packages (not Ubuntu SDL/OpenGL packages):
 
 ```bash
-sudo dkp-pacman -Syu --needed switch-dev switch-cmake switch-pkg-config switch-sdl2 switch-mesa switch-ffmpeg
+sudo dkp-pacman -Syu --needed switch-dev switch-cmake switch-pkg-config switch-sdl2 switch-mesa switch-ffmpeg deko3d uam
 ```
 
 Omit `sudo` inside a root container. Install host CMake >=3.24 and Ninja using

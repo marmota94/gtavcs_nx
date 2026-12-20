@@ -57,6 +57,8 @@
 #include <string>
 #include <vector>
 
+uint32_t ps2LastFramesTaken(); // runtime's count of GS frames taken for the last host frame
+
 // src/switch/thread_stack.c and open_audit.c (linked into the NRO with --wrap)
 extern "C" unsigned gtavcs_threads_created(void);
 extern "C" size_t gtavcs_default_thread_stack(void);
@@ -98,6 +100,7 @@ namespace
         size_t nextCommand = 0;
         std::deque<Pending> pending;
         std::FILE *results = nullptr;
+        std::FILE *presents = nullptr;
         uint64_t frames = 0;
         std::string error;
     };
@@ -345,20 +348,16 @@ namespace
             std::fclose(core.results);
             core.results = nullptr;
         }
+        if (core.presents)
+            std::fclose(core.presents);
     }
+
+    RunConfig g_startupConfig;
 
     int boot(Core &core, const char *assetRoot)
     {
         logResources("boot");
-        // the run description is read from the default userdata before the profile is known
-        {
-            GamePaths base;
-            std::string error;
-            if (!resolveGamePaths(assetRoot, base, error))
-                return fail(error), GTAVCS_EXIT_ERROR;
-            if (!loadRunConfig(base.userdata + "/nxrun.cfg", core.config, error))
-                return fail(error), GTAVCS_EXIT_ERROR;
-        }
+        core.config = std::move(g_startupConfig);
         std::string error;
         if (!resolveGamePaths(assetRoot, core.paths, error, core.config.profile))
             return fail(error), GTAVCS_EXIT_ERROR;
@@ -382,6 +381,13 @@ namespace
         {
             setenv(name.c_str(), value.c_str(), 1);
             std::fprintf(stderr, "[core] env %s=%s\n", name.c_str(), value.c_str());
+        }
+        if (core.config.present && std::getenv("VCS_NX_PRESENT_STATS"))
+        {
+            core.presents = std::fopen((p.userdata + "/presents.csv").c_str(), "w");
+            if (!core.presents)
+                return fail("cannot write " + p.userdata + "/presents.csv"), GTAVCS_EXIT_ERROR;
+            std::fputs("t_s,gs_frames_taken\n", core.presents);
         }
         gtavcs_sampler_start(); // VCS_NX_SAMPLE_THREAD set only: a run's sampling profile of one thread
         // vcs_hle_world.cpp chooses the world path in a static initializer, before this run's environment exists: on
@@ -509,6 +515,25 @@ namespace
     }
 }
 
+extern "C" int gtavcs_core_prepare(const char *asset_root)
+{
+    try
+    {
+        GamePaths base;
+        std::string error;
+        if (!resolveGamePaths(asset_root, base, error) || !loadRunConfig(base.userdata + "/nxrun.cfg", g_startupConfig, error))
+            return fail(error), GTAVCS_EXIT_ERROR;
+        for (const auto &[name, value] : g_startupConfig.env)
+            if (name == "VCS_RHI" && setenv(name.c_str(), value.c_str(), 1) != 0)
+                return fail("cannot set the configured renderer"), GTAVCS_EXIT_ERROR;
+        return 0;
+    }
+    catch (...)
+    {
+        return fail("cannot read the startup configuration"), GTAVCS_EXIT_ERROR;
+    }
+}
+
 extern "C" int gtavcs_core_boot(const char *asset_root)
 {
     g_error.clear();
@@ -557,6 +582,9 @@ extern "C" int gtavcs_core_frame(void)
         {
             core.started = true;
             core.firstFrame = core.lastFrame = now;
+            const auto epoch = std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::system_clock::now().time_since_epoch()).count();
+            result(core, "wall", "epoch_ms=" + std::to_string(epoch));
         }
         // M10-09: a game file the folder disc could not read after its retries: stop with it named (the system's error
         // dialog shows it) instead of the game waiting on a black screen for data that never comes
@@ -573,6 +601,9 @@ extern "C" int gtavcs_core_frame(void)
             result(core, "stop", "reason=runtime frames=" + std::to_string(core.frames));
             return 0;
         }
+        if (core.presents)
+            std::fprintf(core.presents, "%.6f,%u\n", std::chrono::duration<double>(Clock::now() - core.firstFrame).count(),
+                         ps2LastFramesTaken());
         ++core.frames;
         runCommands(core);
         if (core.activeSeconds >= core.nextReport)
@@ -635,5 +666,5 @@ extern "C" const char *gtavcs_core_error(void) { return g_error.c_str(); }
 extern "C" int gtavcs_core_presents(void)
 {
     rhi::Device *device = present::device();
-    return device && device->backend() == rhi::Backend::OpenGL ? 1 : 0;
+    return device && device->backend() != rhi::Backend::Null ? 1 : 0;
 }

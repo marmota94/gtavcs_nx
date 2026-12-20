@@ -113,12 +113,16 @@ def stage_rhi_tests(build):
     """The public RHI conformance NRO and its map / shader manifest, to build/m05/rhi-tests (ignored)."""
     out = Path("/work") / RHI_TESTS.relative_to(ROOT)
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("gtavcs_rhi_tests.nro", "gtavcs_rhi_tests.map", "shader-manifest.json"):
+    for stem in ("gtavcs_rhi_tests", "gtavcs_deko3d_tests"):
+        linkmap = (build / f"{stem}.map").read_text(errors="replace")
+        if "libvcs_generated_cpu" in linkmap or "nx_game_private" in linkmap:
+            raise RuntimeError(f"Game code linked into {stem}")
+        for suffix in ("nro", "map"):
+            name = f"{stem}.{suffix}"
+            shutil.copyfile(build / name, out / name)
+        print(f"PASS {stem} NRO " + file_digest(out / f"{stem}.nro"), flush=True)
+    for name in ("shader-manifest.json", "dksh-manifest.json"):
         shutil.copyfile(build / name, out / name)
-    linkmap = (build / "gtavcs_rhi_tests.map").read_text(errors="replace")
-    if "libvcs_generated_cpu" in linkmap or "nx_game_private" in linkmap:
-        raise RuntimeError("Game code linked into the RHI tests NRO")
-    print("PASS RHI tests NRO " + file_digest(out / "gtavcs_rhi_tests.nro"), flush=True)
 
 
 def inside(args, log):
@@ -141,7 +145,8 @@ def inside(args, log):
         options.append(f"-DNX_GAME_ICON={icon.as_posix() if icon.is_file() else ''}")
     run(["cmake", "-S", "/work", "-B", build, "-G", "Ninja", *options], log)
     # the RHI conformance NRO (M05) is public: no game code, built in both modes
-    targets = (["nx_core", "nx_self_registering", "nx_entry_check"] if args.public else ["gtavcs_nro"]) + ["gtavcs_rhi_tests_nro"]
+    targets = (["nx_core", "nx_self_registering", "nx_entry_check"] if args.public else ["gtavcs_nro"])
+    targets += ["gtavcs_rhi_tests_nro", "gtavcs_deko3d_tests_nro"]
     run(["cmake", "--build", build, "--parallel", str(args.jobs), "--target", *targets, "--",
          "-k", "0"], log)
     if args.public:

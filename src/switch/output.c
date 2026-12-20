@@ -9,7 +9,7 @@
 static atomic_int output_width, output_height;
 static int crop_surface_width, crop_surface_height;
 
-int gtavcs_output_update(int surface_width, int surface_height)
+int gtavcs_output_update(int surface_width, int surface_height, int native_swapchain)
 {
     /* M08-02: VCS_NX_OUTPUT=1080 (a run's nxrun.cfg) draws the docked 1920x1080 output in handheld too, scaled down by
      * the panel: the menus' 1080p layout checked without a dock. Not a player setting. */
@@ -27,10 +27,10 @@ int gtavcs_output_update(int surface_width, int surface_height)
      * the buffer's rows surface_height - height .. surface_height. The whole surface is no crop at all (all zeros),
      * the M05 path. */
     const int whole = width == surface_width && height == surface_height;
-    const Result rc = whole ? nwindowSetCrop(nwindowGetDefault(), 0, 0, 0, 0)
-                            : nwindowSetCrop(nwindowGetDefault(), 0, surface_height - height, width, surface_height);
+    const Result rc = native_swapchain ? 0 : whole ? nwindowSetCrop(nwindowGetDefault(), 0, 0, 0, 0)
+                                                  : nwindowSetCrop(nwindowGetDefault(), 0, surface_height - height, width, surface_height);
     fprintf(stderr, "[video] output %dx%d on the %dx%d surface, crop %s (%08x)\n", width, height, surface_width,
-        surface_height, whole ? "none" : "lower-left", rc);
+        surface_height, whole ? "none" : native_swapchain ? "swapchain" : "lower-left", rc);
     if (R_FAILED(rc)) return 0; /* keep the previous size: the crop it was drawn for still applies */
     crop_surface_width = surface_width;
     crop_surface_height = surface_height;

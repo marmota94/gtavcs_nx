@@ -1,9 +1,8 @@
 // SDL2 implementation of upstream's platform.h for the Nintendo Switch (libnx + switch-sdl2 2.28).
 //
 // Translated from upstream's SDL3 platform_sdl3.cpp at the pinned revision. Differences, all deliberate:
-//   - No window is created here. src/main.c owns SDL_Init, the one SDL_WINDOW_OPENGL window and its GL context;
-//     init() adopts that window (SDL_GL_GetCurrentWindow) and refuses to start without it. shutdown() releases what
-//     init() made (Dear ImGui, the gamepad, audio) and leaves the window, the context and SDL_Quit to main.c.
+//   - src/main.c owns SDL_Init, the SDL window and the context on GL runs. init() adopts the window and shutdown()
+//     releases Dear ImGui, the gamepad and audio. The deko3d device owns its swapchain on the default NWindow.
 //   - The desktop window placement, full screen, mouse capture and cursor hiding have no Switch counterpart: they
 //     are accepted and remembered so the settings registry keeps working, and logged once.
 //   - Vulkan entry points report unavailable (the Switch baseline is OpenGL through SDL2/EGL; no Vulkan driver).
@@ -52,6 +51,7 @@ namespace platform
     namespace
     {
         SDL_Window *g_window = nullptr; // main.c's; never destroyed here
+        SDL_Window *g_createdWindow = nullptr;
         bool g_quit = false;
         bool g_imgui = false;
         uint64_t g_nextFrameNs = 0;
@@ -411,15 +411,21 @@ namespace platform
 
     bool fullscreen() { return g_fullscreen; }
 
+    extern "C" void gtavcs_platform_set_window(void *window)
+    {
+        g_createdWindow = static_cast<SDL_Window *>(window);
+    }
+
     bool init(const WindowDesc &desc)
     {
         if (g_window)
             return true;
-        g_window = SDL_GL_GetCurrentWindow();
-        if (!g_window || !SDL_GL_GetCurrentContext())
+        g_window = g_createdWindow;
+        const bool gl = g_window && (SDL_GetWindowFlags(g_window) & SDL_WINDOW_OPENGL);
+        if (!g_window || (gl && SDL_GL_GetCurrentWindow() != g_window))
         {
             // main.c makes the window and context first: a second window would be a second EGL surface
-            std::fprintf(stderr, "[platform] no current SDL GL window: main.c must create it before the runtime\n");
+            std::fprintf(stderr, "[platform] main.c must provide a window before the runtime\n");
             g_window = nullptr;
             return false;
         }
@@ -460,14 +466,14 @@ namespace platform
         // user's report: the PS2 positions felt swapped in the menus); the game keeps the physical positions
         io.ConfigNavSwapGamepadButtons = true;
         ImGui::StyleColorsDark();
-        g_imgui = ImGui_ImplSDL2_InitForOpenGL(g_window, SDL_GL_GetCurrentContext());
+        g_imgui = gl ? ImGui_ImplSDL2_InitForOpenGL(g_window, SDL_GL_GetCurrentContext()) : ImGui_ImplSDL2_InitForOther(g_window);
         // M05-09's second threading prototype: a loader context for the OpenGL RHI's free-threaded textures
-        if (const char *e = std::getenv("PS2X_GL_WORKER_CONTEXT"); e && *e && *e != '0')
+        if (const char *e = std::getenv("PS2X_GL_WORKER_CONTEXT"); gl && e && *e && *e != '0')
             gl_loader::create();
         if (!g_imgui)
             std::fprintf(stderr, "[platform] Dear ImGui SDL2 input backend failed\n");
         int w = 0, h = 0;
-        SDL_GL_GetDrawableSize(g_window, &w, &h);
+        outputSize(w, h);
         std::fprintf(stderr, "[platform] SDL2 %d.%d.%d adopted main.c's window %dx%d (asked %dx%d%s); ImGui %s\n",
                      SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_PATCHLEVEL, w, h, desc.width, desc.height,
                      desc.hidden ? ", hidden" : "", g_imgui ? "on" : "off");
@@ -501,7 +507,7 @@ namespace platform
     }
 
     bool ready() { return g_window != nullptr; }
-    void *nativeWindow() { return nullptr; }
+    void *nativeWindow() { return nwindowGetDefault(); }
     bool windowHidden() { return g_hiddenWindow; }
 
     const char *const *vulkanInstanceExtensions(uint32_t *count)

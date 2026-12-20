@@ -68,6 +68,10 @@
     {
       "path": "0018-switch-25-fps-cap.patch",
       "sha256": "71506b824cd14ca0fb8ad53d64a88ba8ff91f32de38824d2141d37e98c4a425d"
+    },
+    {
+      "path": "0019-deko3d-backend-seam.patch",
+      "sha256": "33e1d1ec2ab1fc1068e7f1f217fb7901f67f712ec94cb688868ac7697fae1627"
     }
   ]
 }

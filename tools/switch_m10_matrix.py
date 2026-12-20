@@ -1,0 +1,440 @@
+"""Stage, run and compare the M10 handheld renderer matrix.
+
+Prepare needs the two local builds and a host Vulkan conformance reference.
+Run needs Sphaira and a test profile with a post-Soldier memory card. The live
+card is never read or changed. Compare can run offline against saved captures.
+"""
+import argparse
+import csv
+import ftplib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import statistics
+import sys
+import zlib
+from datetime import datetime, timezone
+
+import switch_m05_session as m05
+import switch_m10_session as m10
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "tests/switch/m10-seeded-route.cfg"
+ROUTE = ROOT / "upstream/tools/routes/city.txt"
+MEST = ROOT / "build/evidence/M10"
+START, END = 90, 160
+BUDGET = 1000.0 / 30
+VARIANTS = {
+    "wide": {},
+    "narrow": {"PS2X_HW_WIDE_SCALE": "0"},
+    "360p": {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "640x360"},
+    "360p-cap30": {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "640x360", "VCS_FPS": "30"},
+    "360p-recorded": {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "640x360", "PS2X_HW_POSTFX": "0"},
+    "360p-fulltex": {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "640x360", "PS2X_HW_TEX_BUDGET_MS": "0"},
+}
+LOG_BACKEND = re.compile(r"^\[present\] (OpenGL|deko3d) on ", re.M)
+CAMERA = re.compile(r'^command t=[\d.]+ at=(\d+(?:\.\d+)?) command="gameinfo" status=ok reply="(.*)"$', re.M)
+CRUISE = re.compile(r'^command t=[\d.]+ at=(\d+(?:\.\d+)?) command="cruise status" status=ok reply="ok 1 (\d+) ([\d.]+) ([\d.]+) (\d+)"$', re.M)
+SAFE_PROFILE = re.compile(r"[a-zA-Z0-9_-]{1,48}")
+CARD_COMPONENT = re.compile(r"[a-zA-Z0-9_. -]{1,128}")
+
+
+def digest(path):
+    with Path(path).open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def config(profile, backend, variant):
+    overrides = {"VCS_RHI": backend, "VCS_NX_PRESENT_STATS": "1", **VARIANTS[variant]}
+    base = BASE.read_text().replace("m10-seeded-route", profile).replace(
+        "userdata/m06-city.txt", f"userdata/tests/{profile}/city.txt")
+    lines = [line for line in base.splitlines()
+             if not line.startswith("env PS2X_GL_SPIKE_MS=")
+             and not (line.startswith("env ") and line.split(" ", 1)[1].split("=", 1)[0] in overrides)]
+    return "\n".join([lines[0], *[f"env {key}={value}" for key, value in overrides.items()], *lines[1:]]) + "\n"
+
+
+def prepare(bundle, game, control, rhi, reference):
+    if bundle.exists() and any(bundle.iterdir()):
+        raise ValueError(f"bundle is not empty: {bundle}")
+    files = {"matrix-game.nro": game, "control-gl.nro": control, "deko3d-rhi.nro": rhi}
+    for source in files.values():
+        if not source.is_file():
+            raise ValueError(f"NRO is missing: {source}")
+    if not (reference / "index.tsv").is_file():
+        raise ValueError(f"Vulkan conformance reference is missing: {reference}")
+    bundle.mkdir(parents=True, exist_ok=True)
+    for name, source in files.items():
+        shutil.copyfile(source, bundle / name)
+        if (source.parent / "manifest.json").is_file():
+            shutil.copyfile(source.parent / "manifest.json", bundle / f"{name}.json")
+    shutil.copytree(reference, bundle / "vulkan-reference")
+    shutil.copyfile(ROUTE, bundle / "city.txt")
+    (bundle / "plan.json").write_text(json.dumps({
+        "nro_sha256": {name: digest(bundle / name) for name in files},
+        "route_sha256": digest(bundle / "city.txt"),
+        "variants": VARIANTS, "window_seconds": [START, END],
+        "control": "Original GL build, 16:9 at 1x; candidate GL and deko3d share the same game NRO.",
+    }, indent=2) + "\n")
+    print(f"Prepared {bundle}")
+
+
+def tasks_for(rounds):
+    tasks = [("original-gl", "opengl", "wide", 0)]
+    for repeat in range(1, rounds + 1):
+        variants = list(enumerate(VARIANTS))
+        if repeat % 2 == 0:
+            variants.reverse()
+        for i, variant in variants:
+            pair = ("opengl", "deko3d") if (i + repeat) % 2 else ("deko3d", "opengl")
+            tasks += [(f"{backend}-{variant}-r{repeat}", backend, variant, repeat) for backend in pair]
+    tasks.append(("original-gl-end", "opengl", "wide", 0))
+    return tasks
+
+
+def get_seed(profile):
+    if not SAFE_PROFILE.fullmatch(profile):
+        raise ValueError("seed must name an existing isolated test profile")
+    source = f"{m10.m04.GAME}/userdata/tests/{profile}/mc0"
+    with m10.m04.connect() as ftp:
+        tree = m10.m04.walk(ftp, source, depth=2)
+        files = {}
+        for remote, size in tree.items():
+            if size == "d":
+                continue
+            relative = PurePosixPath(remote.removeprefix(source + "/"))
+            if relative.is_absolute() or any(part in (".", "..") or not CARD_COMPONENT.fullmatch(part) for part in relative.parts):
+                raise ValueError(f"unexpected test-card path: {relative}")
+            if size > 1024 * 1024 or sum(map(len, files.values())) + size > 16 * 1024 * 1024:
+                raise ValueError("test card exceeds the matrix's readback budget")
+            content = io.BytesIO()
+            ftp.retrbinary(f"RETR {remote}", content.write)
+            if len(content.getvalue()) != size:
+                raise ValueError(f"incomplete test-card file: {relative}")
+            files[str(relative)] = content.getvalue()
+    if not any(name.startswith("BASLUS-21590GTA4") and len(data) == 98304 for name, data in files.items()):
+        raise ValueError(f"{profile} has no complete SLUS-21590 save. Use a post-Soldier test-card copy.")
+    return files
+
+
+def stage_seed(profile, files):
+    root = f"{m10.m04.GAME}/userdata/tests"
+    dest = f"{root}/{profile}"
+    with m10.m04.connect() as ftp:
+        # A new session ID gives each run its own settings, cache and copy of the test card.
+        if m10.m04.listing(ftp, root) is None:
+            ftp.mkd(root)
+        ftp.mkd(dest)
+        ftp.mkd(f"{dest}/mc0")
+        created = {PurePosixPath(".")}
+        for relative, data in sorted(files.items()):
+            path = PurePosixPath(relative)
+            for parent in reversed(path.parents):
+                if parent not in created:
+                    ftp.mkd(f"{dest}/mc0/{parent}")
+                    created.add(parent)
+            ftp.storbinary(f"STOR {dest}/mc0/{path}", io.BytesIO(data))
+
+
+def run_conformance(session, bundle):
+    # Reuse the public RHI session collector with the deko3d probe's own NRO and output directory.
+    m05.RHI_LOCAL = bundle / "deko3d-rhi.nro"
+    m05.RHI_SD = m10.m04.SD + "/gtavcs_deko3d_tests.nro"
+    m05.RHI_OUT = m10.m04.SD + "/rhi-deko3d"
+    m05.REFERENCE = bundle / "vulkan-reference"
+    ok = m05.rhi(session, "deko3d-conformance", None)
+    return ok and (session.evidence / "deko3d-conformance" / "summary.txt").read_text().startswith("DONE ")
+
+
+def clock_capture(session, label):
+    # Read only. Save both snapshots so sys-clk's profile, CPU, GPU and EMC can be checked over the run.
+    try:
+        return m10.m04.fetch(session, "/config/sys-clk/context.csv", session.evidence / f"{label}-clocks.csv")
+    except (OSError, *ftplib.all_errors):
+        session.say(f"{label}: sys-clk snapshot unavailable")
+        return None
+
+
+def stock_samples(before, after, capture):
+    if not before or not after or not after.startswith(before):
+        return "unverified"
+    lines = before.decode("utf-8-sig", errors="replace").splitlines()
+    appended = after[len(before):].decode("utf-8", errors="replace").splitlines()
+    if not lines or not appended or not before.endswith(b"\n"):
+        return "unverified"
+    origin = re.search(r"^wall t=[\d.]+ epoch_ms=(\d+)$", capture, re.M)
+    if not origin:
+        return "unverified"
+    try:
+        epoch = int(origin[1])
+        samples = [row for row in csv.DictReader([lines[0], *appended])
+                   if START * 1000 <= int(row["timestamp"]) - epoch <= END * 1000]
+        if len(samples) < 5:
+            return "unverified"
+        stock = (1020000000, 307200000, 1600000000)
+        for row in samples:
+            if not row["profile"].startswith("handheld"):
+                return "mixed/nonstock"
+            for key, expected in zip(("cpu", "gpu", "mem"), stock):
+                if int(row[f"{key}_hz"]) != expected or abs(int(row[f"{key}_real_hz"]) - expected) > expected * .02:
+                    return "mixed/nonstock"
+    except (KeyError, TypeError, ValueError):
+        return "unverified"
+    return "stock"
+
+
+def run(bundle, evidence, seed_profile, rounds):
+    plan = json.loads((bundle / "plan.json").read_text())
+    if plan["variants"] != VARIANTS or plan["window_seconds"] != [START, END]:
+        raise ValueError("bundle does not match this runner")
+    for name, expected in plan["nro_sha256"].items():
+        if digest(bundle / name) != expected:
+            raise ValueError(f"checksum changed: {name}")
+    if (evidence / "runs.json").exists():
+        raise ValueError("use a fresh evidence directory to preserve earlier captures")
+    session = m10.m04.Session(evidence)
+    if not m10.m04.preflight(session):
+        return False
+    files = get_seed(seed_profile)
+    seed = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())}
+    evidence.joinpath("seed-hashes.json").write_text(json.dumps(seed, indent=2) + "\n")
+    route = (bundle / "city.txt").read_bytes()
+    if hashlib.sha256(route).hexdigest() != plan["route_sha256"]:
+        raise ValueError("the city route changed since the bundle was prepared")
+    session_id = datetime.now(timezone.utc).strftime("%y%m%d%H%M%S")
+    repo_config = f"{m10.m04.GAME}/userdata/nxrun.cfg"
+    with m10.m04.connect() as ftp:
+        current = m10.m04.names(m10.m04.listing(ftp, f"{m10.m04.GAME}/userdata"))
+        if "nxrun.cfg" not in current:
+            original = None
+        else:
+            saved = io.BytesIO()
+            ftp.retrbinary(f"RETR {repo_config}", saved.write)
+            original = saved.getvalue()
+    old_nro = os.environ.get("NX_NRO")
+    old_local = m10.m04.NRO_LOCAL
+    old_sd = m10.m04.NRO_SD
+    old_shots = m10.m06.SHOTS
+    results = []
+    tasks = tasks_for(rounds)
+    (evidence / "session-plan.json").write_text(json.dumps({"rounds": rounds, "nro_sha256": plan["nro_sha256"],
+                                                             "launches": len(tasks)}, indent=2) + "\n")
+    if original is not None:
+        (evidence / "original-nxrun.cfg").write_bytes(original)
+    try:
+        try:
+            conformance = run_conformance(session, bundle)
+        except (OSError, *ftplib.all_errors) as error:
+            session.say(f"deko3d conformance readback failed: {error}")
+            conformance = False
+        m10.m04.NRO_SD = m10.m04.SD + "/gtavcs-m10-matrix.nro"
+        m10.m06.SHOTS = evidence / "screenshots"
+        for label, backend, variant, repeat in tasks:
+            if not m10.wait_ftp(session, 20):
+                session.say("Console FTP did not return. The remaining captures stay pending.")
+                break
+            profile = f"m10-{session_id}-{label.replace('opengl', 'gl', 1)}"
+            if not SAFE_PROFILE.fullmatch(profile):
+                raise ValueError(f"invalid generated profile {profile}")
+            launch = evidence / f"{label}.cfg"
+            launch.write_text(config(profile, backend, variant))
+            stage_seed(profile, files)
+            m10.m04.put(session, route, f"{m10.m04.GAME}/userdata/tests/{profile}/city.txt")
+            os.environ["NX_NRO"] = str(bundle / ("matrix-game.nro" if repeat else "control-gl.nro"))
+            before = clock_capture(session, f"{label}-before")
+            try:
+                ok = m10.m06.game(session, launch, label, None, True)
+            except (OSError, *ftplib.all_errors) as error:
+                session.say(f"{label}: {error}")
+                ok = False
+            after = clock_capture(session, f"{label}-after")
+            rig = evidence / f"{label}-results.txt"
+            capture = rig.read_text(errors="replace") if rig.is_file() else ""
+            results.append({"label": label, "backend": backend, "variant": variant, "round": repeat,
+                            "launch_ok": ok, "clock": stock_samples(before, after, capture),
+                            "rhi_ok": conformance if backend == "deko3d" else True})
+            pending = evidence / "runs.tmp"
+            pending.write_text(json.dumps(results, indent=2) + "\n")
+            pending.replace(evidence / "runs.json")
+            try:
+                m10.route(session, label, START, END)
+            except (OSError, KeyError, ValueError) as error:
+                session.say(f"{label}: could not summarize telemetry ({error})")
+    finally:
+        m10.m04.NRO_LOCAL = old_local
+        m10.m04.NRO_SD = old_sd
+        m10.m06.SHOTS = old_shots
+        if old_nro is None:
+            os.environ.pop("NX_NRO", None)
+        else:
+            os.environ["NX_NRO"] = old_nro
+        if original is not None:
+            try:
+                m10.m04.put(session, original, repo_config)
+            except (OSError, *ftplib.all_errors):
+                session.say("FTP was unavailable. The original nxrun.cfg is backed up in the evidence directory.")
+    reports = compare(evidence) if results else []
+    return len(reports) == len(tasks) and all(not row["reasons"] for row in reports if row["round"])
+
+
+def assess(evidence, task):
+    label = task["label"]
+    result = dict(task)
+    reasons = []
+    bare = evidence / label
+    game_log = evidence / f"{label}-gtavcs.log"
+    if not game_log.exists():
+        game_log = evidence / f"{label}-gtavcs.txt"
+    log = game_log.read_text(errors="replace") if game_log.exists() else ""
+    rig = evidence / f"{label}-results.txt"
+    results = rig.read_text(errors="replace") if rig.exists() else ""
+    if not task["launch_ok"]:
+        reasons.append("launch/readback failed")
+    if not task["rhi_ok"]:
+        reasons.append("deko3d conformance failed")
+    backend = LOG_BACKEND.findall(log)
+    if not backend or set(x.lower() for x in backend) != {task["backend"]}:
+        reasons.append("unexpected backend")
+    modes = re.findall(r"^\[video\] output (\d+x\d+) on ", log, re.M)
+    if not modes or set(modes) != {"1280x720"}:
+        reasons.append("handheld output unverified")
+    if re.search(r"\[lifecycle\] (?:confirmed suspension_ns=|resume=\d+ .* focus=0)", log):
+        reasons.append("run left the foreground")
+    if task["round"] and task["clock"] != "stock":
+        reasons.append("stock clocks unverified")
+    checkpoints = [line for t, line in CAMERA.findall(results) if START <= float(t) <= END]
+    if len(checkpoints) < 5 or not all("state driving" in line and "mode 18 behind vehicle" in line
+                                     and "area 0 (outdoors)" in line for line in checkpoints):
+        reasons.append("outdoor route unverified")
+    distances = [int(laps) * float(length) + float(distance) for t, laps, distance, length, _ in CRUISE.findall(results)
+                 if 60 <= float(t) <= 179]
+    if len(distances) < 2 or distances[-1] - distances[0] < 1000:
+        reasons.append("cruise did not advance")
+    if len(distances) >= 2:
+        result["cruise_distance_m"] = round(distances[-1] - distances[0], 1)
+    if re.search(r"gl errors [1-9]\d*|deko3d: .*failed|\[fault\]", log):
+        reasons.append("renderer error or fault")
+    screenshots = evidence / "screenshots" / label
+    pictures = []
+    for name in ("route-120.png", "route-160.png"):
+        path = screenshots / name
+        if path.is_file():
+            width, height, pixels = m10.m09.read_png(str(path))
+            colors = {row[i:i + 3] for row in pixels[::16] for i in range(0, len(row), 48)}
+            if (width, height) == (1280, 720) and len(colors) >= 32:
+                pictures.append(digest(path))
+    if len(set(pictures)) != 2:
+        reasons.append("outdoor captures missing, blank or identical")
+    rows = m10.rows(bare / "perf.csv")
+    times = [float(row["t_s"]) for row in rows]
+    window = [row for row, t in zip(rows, times) if START <= t <= END]
+    if not times or times[0] > START or times[-1] < END or not window or any(a >= b for a, b in zip(times, times[1:])):
+        reasons.append("incomplete frame window")
+    else:
+        frames = [float(row["frame_ms"]) for row in window]
+        if any(not 0 < frame < float("inf") for frame in frames):
+            reasons.append("invalid frame times")
+        else:
+            result.update(fps=len(frames) / (END - START), median_ms=statistics.median(frames), p95_ms=m10.pct(frames, .95),
+                          underruns=sum(int(row.get("underruns") or 0) for row in window))
+            result["over_30"] = sum(ms > BUDGET for ms in frames)
+            if result["underruns"]:
+                reasons.append("audio underruns")
+    presents = m10.rows(bare / "presents.csv")
+    present_times = [float(row["t_s"]) for row in presents]
+    if present_times and present_times[0] <= START <= END <= present_times[-1] and all(
+        a < b for a, b in zip(present_times, present_times[1:])
+    ):
+        updated = [t for row, t in zip(presents, present_times) if int(row["gs_frames_taken"]) and START <= t <= END]
+        if len(updated) >= 2:
+            result["gs_update_fps"] = len(updated) / (END - START)
+            result["gs_update_p95_ms"] = m10.pct([(b - a) * 1000 for a, b in zip(updated, updated[1:])], .95)
+    if task["round"] and "gs_update_fps" not in result:
+        reasons.append("GS-updated present telemetry missing")
+    gpu = [float(row["gpu_ms"]) for row in m10.rows(bare / "gpu.csv")]
+    if gpu:
+        result["gpu_p95_whole_run_ms"] = m10.pct(gpu, .95)
+    result["reasons"] = "; ".join(reasons)
+    return result
+
+
+def compare(evidence):
+    tasks = json.loads((evidence / "runs.json").read_text())
+    plan = json.loads((evidence / "session-plan.json").read_text())
+    reports = []
+    for task in tasks:
+        try:
+            reports.append(assess(evidence, task))
+        except (OSError, KeyError, ValueError, zlib.error) as error:
+            reports.append(dict(task, reasons=f"capture invalid ({error})"))
+    (evidence / "matrix-results.json").write_text(json.dumps(reports, indent=2) + "\n")
+    columns = ["label", "backend", "variant", "round", "fps", "median_ms", "p95_ms", "over_30", "gs_update_fps", "gs_update_p95_ms",
+               "gpu_p95_whole_run_ms", "underruns", "cruise_distance_m", "clock", "reasons"]
+    with (evidence / "matrix-results.csv").open("w", newline="") as file:
+        writer = csv.DictWriter(file, columns, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(reports)
+    groups = {}
+    for row in reports:
+        if row["round"]:
+            groups.setdefault((row["backend"], row["variant"]), []).append(row)
+    expected_rounds = set(range(1, plan["rounds"] + 1))
+    ranked = []
+    for (backend, variant), rows in groups.items():
+        if len(rows) < 2 or {row["round"] for row in rows} != expected_rounds or any(row["reasons"] for row in rows):
+            continue
+        fps = min(row["fps"] for row in rows)
+        p95 = max(row["p95_ms"] for row in rows)
+        update = min(row["gs_update_fps"] for row in rows)
+        update_p95 = max(row["gs_update_p95_ms"] for row in rows)
+        ranked.append((min(fps, update) >= 30 and max(p95, update_p95) <= BUDGET, min(fps, update), max(p95, update_p95), backend, variant))
+    ranked.sort(key=lambda row: (not row[0], -row[1], row[2]))
+    lines = [f"Handheld matrix, {len(reports)}/{plan['launches']} launches captured. "
+             "Ranking uses the lower of game-frame and GS-updated present rate."]
+    for hit, fps, p95, backend, variant in ranked:
+        lines.append(f"{backend} {variant}: worst repeat {fps:.2f} fps / {p95:.2f} ms p95"
+                     + (" (30 fps timing target met)" if hit else ""))
+    if not ranked:
+        lines.append("No route has two comparable stock-clock, in-game captures yet.")
+    text = "\n".join(lines) + "\n"
+    (evidence / "matrix-ranking.txt").write_text(text)
+    print(text, end="")
+    return reports
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    prep = sub.add_parser("prepare")
+    prep.add_argument("bundle", type=Path)
+    prep.add_argument("--game", type=Path, default=ROOT / "build/m04/private/gtavcs.nro")
+    prep.add_argument("--control", type=Path, default=MEST / "deko3d-matrix/control/gtavcs.nro")
+    prep.add_argument("--rhi", type=Path, default=ROOT / "build/m05/rhi-tests/gtavcs_deko3d_tests.nro")
+    prep.add_argument("--reference", type=Path, default=MEST / "fps30-baseline/vulkan_hw")
+    execute = sub.add_parser("run")
+    execute.add_argument("bundle", type=Path)
+    execute.add_argument("evidence", type=Path)
+    execute.add_argument("--seed-profile", default="m10-soldier-native-720p")
+    execute.add_argument("--rounds", type=int, choices=(1, 2), default=2)
+    report = sub.add_parser("compare")
+    report.add_argument("evidence", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.command == "prepare":
+            prepare(args.bundle.resolve(), args.game, args.control, args.rhi, args.reference)
+        elif args.command == "run":
+            return 0 if run(args.bundle.resolve(), args.evidence.resolve(), args.seed_profile, args.rounds) else 1
+        else:
+            compare(args.evidence)
+    except (OSError, ValueError, *ftplib.all_errors) as error:
+        print(f"matrix: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,135 @@
+diff --git a/src/rhi/rhi.h b/src/rhi/rhi.h
+--- a/src/rhi/rhi.h
++++ b/src/rhi/rhi.h
+@@ -232,6 +232,7 @@
+         Null, // no GPU work: textures read back as zeros (bring-up and tests of the CPU side)
+         Metal, // macOS (after Null: the values are kept in vcs.ini)
+         OpenGL, // [gta-recomp] Switch (VCS_HAVE_OPENGL)
++        Deko3D, // [gta-recomp] experimental Switch backend, appended for persisted backend IDs
+     };
+     const char *backendName(Backend backend);         // "D3D11", "Vulkan", "null", "Metal", "OpenGL"
+     bool backendFromName(const char *name, Backend &out); // d3d11 | vulkan | null | metal | opengl, any case
+@@ -381,5 +382,6 @@
+     std::vector<Gpu> listMetalGpus();
+     // Fills in the ids (and " #2" names) of a list in its final order: shared by the backends so they agree.
+     void numberGpus(std::vector<Gpu> &gpus);
++    std::unique_ptr<Device> createDeko3DDevice(const DeviceDesc &desc, std::string &error); // [gta-recomp] Switch
+     std::unique_ptr<Device> createOpenGLDevice(const DeviceDesc &desc, std::string &error); // [gta-recomp] Switch port
+ }
+diff --git a/src/rhi/rhi.cpp b/src/rhi/rhi.cpp
+--- a/src/rhi/rhi.cpp
++++ b/src/rhi/rhi.cpp
+@@ -15,6 +15,7 @@
+         case Backend::Vulkan: return "Vulkan";
+         case Backend::Null: return "null";
+         case Backend::Metal: return "Metal";
++        case Backend::Deko3D: return "deko3d"; // [gta-recomp]
+         case Backend::OpenGL: return "OpenGL"; // [gta-recomp]
+         }
+         return "?";
+@@ -37,6 +38,8 @@
+             out = Backend::Metal;
+         else if (std::strcmp(lower, "opengl") == 0) // [gta-recomp]
+             out = Backend::OpenGL;
++        else if (std::strcmp(lower, "deko3d") == 0) // [gta-recomp]
++            out = Backend::Deko3D;
+         else
+             return false;
+         return true;
+@@ -57,6 +60,9 @@
+ #endif
+ #if defined(VCS_HAVE_OPENGL) // [gta-recomp]
+         case Backend::OpenGL: return true;
++#endif
++#if defined(VCS_HAVE_DEKO3D) // [gta-recomp]
++        case Backend::Deko3D: return true;
+ #endif
+         case Backend::Null: return true;
+         default: return false;
+@@ -132,6 +138,9 @@
+ #if defined(VCS_HAVE_OPENGL) // [gta-recomp]
+         case Backend::OpenGL: return createOpenGLDevice(desc, error);
+ #endif
++#if defined(VCS_HAVE_DEKO3D) // [gta-recomp]
++        case Backend::Deko3D: return createDeko3DDevice(desc, error);
++#endif
+         case Backend::Null: return createNullDevice(desc, error);
+         default: break;
+         }
+diff --git a/src/render/gs_shaders.cpp b/src/render/gs_shaders.cpp
+--- a/src/render/gs_shaders.cpp
++++ b/src/render/gs_shaders.cpp
+@@ -134,3 +134,7 @@
++#if defined(VCS_HAVE_DEKO3D) // [gta-recomp]
++#include "dksh/gs_shaders_dksh.h"
++#endif
++
+ namespace render
+ {
+     const GsShaders &gsShaders(rhi::Backend backend)
+@@ -240,6 +244,42 @@
+         if (backend == rhi::Backend::Metal)
+             return msl;
+ #endif
++#if defined(VCS_HAVE_DEKO3D)
++        // [gta-recomp] DKSH binaries compiled by the Switch port's UAM build rule
++        static const GsShaders dksh{
++            {kGsDrawVS_dksh, sizeof(kGsDrawVS_dksh)},
++            {kGsWorldVS_dksh, sizeof(kGsWorldVS_dksh)},
++            {kGsLitVS_dksh, sizeof(kGsLitVS_dksh)},
++            {
++                {{kGsDrawPS0_dksh, sizeof(kGsDrawPS0_dksh)}, {kGsDrawPS0Dual_dksh, sizeof(kGsDrawPS0Dual_dksh)}},
++                {{kGsDrawPS1_dksh, sizeof(kGsDrawPS1_dksh)}, {kGsDrawPS1Dual_dksh, sizeof(kGsDrawPS1Dual_dksh)}},
++                {{kGsDrawPS2_dksh, sizeof(kGsDrawPS2_dksh)}, {kGsDrawPS2Dual_dksh, sizeof(kGsDrawPS2Dual_dksh)}},
++                {{kGsDrawPS3_dksh, sizeof(kGsDrawPS3_dksh)}, {kGsDrawPS3Dual_dksh, sizeof(kGsDrawPS3Dual_dksh)}},
++                {{kGsDrawPS4_dksh, sizeof(kGsDrawPS4_dksh)}, {kGsDrawPS4Dual_dksh, sizeof(kGsDrawPS4Dual_dksh)}},
++                {{kGsDrawPS5_dksh, sizeof(kGsDrawPS5_dksh)}, {kGsDrawPS5Dual_dksh, sizeof(kGsDrawPS5Dual_dksh)}},
++                {{kGsDrawPS6_dksh, sizeof(kGsDrawPS6_dksh)}, {kGsDrawPS6Dual_dksh, sizeof(kGsDrawPS6Dual_dksh)}},
++            },
++            {kGsQuadVS_dksh, sizeof(kGsQuadVS_dksh)},
++            {kGsBlitPS_dksh, sizeof(kGsBlitPS_dksh)},
++            {kGsFillColorPS_dksh, sizeof(kGsFillColorPS_dksh)},
++            {kGsFillDepthPS_dksh, sizeof(kGsFillDepthPS_dksh)},
++            {kPresentVS_dksh, sizeof(kPresentVS_dksh)},
++            {kPresentPS_dksh, sizeof(kPresentPS_dksh)},
++            {kUiVS_dksh, sizeof(kUiVS_dksh)},
++            {kUiPS_dksh, sizeof(kUiPS_dksh)},
++            {
++                {{kGsDrawPS0NoZ_dksh, sizeof(kGsDrawPS0NoZ_dksh)}, {kGsDrawPS0DualNoZ_dksh, sizeof(kGsDrawPS0DualNoZ_dksh)}},
++                {{kGsDrawPS1NoZ_dksh, sizeof(kGsDrawPS1NoZ_dksh)}, {kGsDrawPS1DualNoZ_dksh, sizeof(kGsDrawPS1DualNoZ_dksh)}},
++                {{kGsDrawPS2NoZ_dksh, sizeof(kGsDrawPS2NoZ_dksh)}, {kGsDrawPS2DualNoZ_dksh, sizeof(kGsDrawPS2DualNoZ_dksh)}},
++                {{kGsDrawPS3NoZ_dksh, sizeof(kGsDrawPS3NoZ_dksh)}, {kGsDrawPS3DualNoZ_dksh, sizeof(kGsDrawPS3DualNoZ_dksh)}},
++                {{kGsDrawPS4NoZ_dksh, sizeof(kGsDrawPS4NoZ_dksh)}, {kGsDrawPS4DualNoZ_dksh, sizeof(kGsDrawPS4DualNoZ_dksh)}},
++                {{kGsDrawPS5NoZ_dksh, sizeof(kGsDrawPS5NoZ_dksh)}, {kGsDrawPS5DualNoZ_dksh, sizeof(kGsDrawPS5DualNoZ_dksh)}},
++                {{kGsDrawPS6NoZ_dksh, sizeof(kGsDrawPS6NoZ_dksh)}, {kGsDrawPS6DualNoZ_dksh, sizeof(kGsDrawPS6DualNoZ_dksh)}},
++            },
++        };
++        if (backend == rhi::Backend::Deko3D)
++            return dksh;
++#endif
+ #if defined(VCS_HAVE_OPENGL)
+         // [gta-recomp] GLSL source text (the device compiles it; the size includes the terminating zero)
+         static const GsShaders glsl{
+diff --git a/src/render/presenter.cpp b/src/render/presenter.cpp
+--- a/src/render/presenter.cpp
++++ b/src/render/presenter.cpp
+@@ -54,7 +54,7 @@
+             if (env && *env)
+             {
+                 if (!rhi::backendFromName(env, b))
+-                    std::fprintf(stderr, "[present] VCS_RHI=%s not understood (d3d11, vulkan, metal, opengl or null)\n", env);
++                    std::fprintf(stderr, "[present] VCS_RHI=%s not understood (d3d11, vulkan, metal, opengl, deko3d or null)\n", env);
+             }
+             else if (g_backendSetting >= 0)
+                 b = static_cast<rhi::Backend>(g_backendSetting);
+diff --git a/docs/PS2RECOMP_PATCHES.md b/docs/PS2RECOMP_PATCHES.md
+--- a/docs/PS2RECOMP_PATCHES.md
++++ b/docs/PS2RECOMP_PATCHES.md
+@@ -412,3 +412,7 @@
+ | `ps2xRuntime/src/lib/gs/gs_hw.cpp` | `PS2X_HW_WIDE_ALIGN=N`: the integer scale's wide width rounded up to a multiple of N pixels (diagnosis; unset = as before) | Docked at 16:9 the picture's passes into its 853-wide targets cost 2-3 times the 4:3 passes for 1.33 times the pixels; an A/B against an aligned width |
+ | `ps2xRuntime/include/runtime/ps2_vu1_neon.h` (new); `src/game/vcs_vu0_native.cpp` | `vu1neon`: vu1v's helpers in NEON with the AVX path's rules (the float range test before the double fallback, compare-and-select min / max, no fused multiply-add); the VU0 natives use it on AArch64 through the alias `vu0v`, vu1v elsewhere. A namespace of its own: the generated VU1 code keeps vu1v | On a host without AVX vu1v's scalar branch computes every fused lane in double; on the Switch the VU0 natives (boxClip, matrixTimes3From) were ~12% of the game thread's samples while driving |
+ | `ps2xRuntime/src/lib/gs/gs_hw.cpp` | `PS2X_HW_TEX_BUDGET_MS=<ms>` (unset or 0: off, as before): the GS textures a frame creates beyond that much time wait (`m_pendingTex`) and are made first in the next frames; a draw whose texture still waits is left out; a delete or a newer version of a waiting texture updates the queue; `[gs-hw] textures waiting` lines | On the Switch a texture costs Mesa nouveau ~3 ms to create and the streaming made 200-400 in one frame: up to 1.3 s frozen (Switch port M10-03) |
++
++### Switch deko3d RHI seam
++
++The Switch selects the experimental deko3d backend through `VCS_RHI=deko3d`. The device and DKSH build are owned by the port. The GS paths, shader variant table and UI renderer stay shared. Backend IDs already saved in settings keep their values.
