@@ -1250,6 +1250,9 @@ namespace rhi
                     reject("setConstants: slot %u or '%s' is not a constant buffer", slot, b.desc().name ? b.desc().name : "");
                     return;
                 }
+                // ringWrite already rebinds any slot whose buffer moves to a new ring range.
+                if (m_blocks[slot].name == b.name)
+                    return;
                 if (b.ring && b.ringValid)
                     glBindBufferRange(GL_UNIFORM_BUFFER, slot, m_ubo.name, static_cast<GLintptr>(b.ringOffset),
                                       static_cast<GLsizeiptr>(b.allocated));

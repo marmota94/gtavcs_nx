@@ -34,7 +34,7 @@ class RouteReportTests(unittest.TestCase):
             run = evidence / "busy"
             run.mkdir()
             (run / "perf.csv").write_text(
-                "t_s,frame_ms,underruns\n89.99,30,9\n90.02,30,1\n90.07,50,2\n90.10,30,0\n"
+                "t_s,frame_ms,underruns\n89.99,30,9\n90.02,30,1\n90.07,50,2\n90.105,35,0\n90.135,30,0\n"
             )
             (evidence / "crash-before-busy.txt").write_text("older\n")
             (evidence / "crash-after-busy.txt").write_text("older\nnew\n")
@@ -47,8 +47,9 @@ class RouteReportTests(unittest.TestCase):
             )
             session = SimpleNamespace(evidence=evidence, say=lambda line: None)
             report = evidence / "busy-route.txt"
-            self.assertTrue(route(session, "busy", 90, 90.08))
+            self.assertTrue(route(session, "busy", 90, 90.11))
             text = report.read_text()
+            self.assertIn("30 fps budget (33.33 ms): 2/3 frames over budget, longest consecutive interval 85 ms", text)
             self.assertIn("audio underruns in the window: 3", text)
             self.assertIn("new crash reports: 1", text)
             self.assertIn("5 reads, 1.5 MiB, 4.0 ms reader time", text)

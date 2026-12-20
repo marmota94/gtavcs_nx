@@ -73,6 +73,57 @@ exterior, spawns the car at 48–50 s, and starts the cruise at 58 s. Verify out
 the 90–160 s sample. For the instrumentation control, remove only the `VCS_STREAM_LOG` and
 `VCS_RSL_WORLD_LOG` lines from the copy.
 
+## Investigating 30 fps
+
+Thirty new gameplay frames per second requires an average interval of 33.33 ms or less. Also report
+p95 and the longest spell of consecutive intervals over 33.33 ms. The seeded stock-clock handheld
+control with the creation budget reached 10.7 game frames/s, with 32.0 ms median / 42.2 ms p95 in
+`game_ms` and 54.8 ms median / 88.4 ms p95 in `host_ms`. About 40% of game-thread samples and 66%
+of host samples were above 33.33 ms. The stages overlap. Their timings cannot be added or subtracted
+to predict the new frame rate. See [the handheld comparison](hardware/performance-v030.md#texture-creation-budget-comparison-2026-12-15).
+
+The archived `route-prof6-docked` averaged 20.0 game frames/s over 90–390 s, but the 90 s and 150 s
+checkpoints still showed the scripted camera in interior area 2. The car's movement alone did not
+establish that this was the same rendered workload as the outdoor route.
+
+On the Linux host, the OpenGL change to reuse an already bound uniform-buffer slot reduced indexed
+range bindings from 340,080 to 100,080 in 120 synthetic batches of 1,000 submissions. The median of
+nine paired runs went from 110 to 65 µs per batch on Intel Mesa iris. All 127 conformance images were
+byte-identical to the previous OpenGL output, with and without the uniform ring. This measures CPU API
+submission on the host. The Switch gain is unmeasured.
+
+A separate tight texture-upload experiment combined allocation and initial upload. Host conformance
+was clean, but Intel iris medians were 17.03 and 16.97 µs per texture in nine paired runs. That experiment
+is excluded from the candidate. The Khronos spec defines the combined upload operation, while any gain
+depends on the driver. [OpenGL 3.3 Core Specification](https://registry.khronos.org/OpenGL/specs/gl/glspec33.core.pdf#page=166)
+
+Use identical seed cards and stock clocks with the same aspect ratio, output size and diagnostics
+within each pair. Alternate the order and confirm the outdoor scene and route distance before using
+the numbers. Use a separate profile and adjust its GPU, frame and capture paths when copying a config.
+
+1. Start with the seeded 16:9 control at 1x and compare the previous NRO with the uniform-buffer
+   binding change. Compare `gl_ms`, host-frame time, texture stalls and draw counts at matching locations.
+   Keep the texture pool off. It crashed during three historical soaks.
+2. On the faster build, compare 1x with `PS2X_HW_WIDE_SCALE=0`. This keeps the 16:9 camera and reduces
+   the picture's target width to the original 640 pixels at 1x. If GPU time still exceeds the budget,
+   test `PS2X_HW_SCALE=0` and `PS2X_HW_FRAME=640x360` in a separate copy. Check GPU pass sizes and the
+   actual output to confirm the internal size and that the HUD remains usable. A separate 4:3 run can
+   estimate how much the wider view adds to scene work.
+3. Keep independent timing and compare `VCS_FPS=60` against `VCS_FPS=30` on the same settings. The
+   60 cap uses host ticks and the 30 cap uses the game's deadline, so compare frame pacing and the
+   guest clock on both. Use the 60 cap to measure headroom above 30. Leave `VCS_TIMESTEP` unset.
+4. If GPU time still dominates, capture `PS2X_GL_PASS_TIME=1` in a separate profiling run. The prior
+   docked standing comparison reduced GPU time from about 24 to 16 ms per present with
+   `PS2X_HW_POSTFX=0` versus `bc`. Verify the effects on moving gameplay before using that setting.
+   If game-thread time dominates, sample the game and GS workers in a separate pass and check for
+   allocator contention. A matched `VCS_RHI=null` run can isolate the cost of the GL backend if the
+   guest still drives the route.
+
+Repeat the best 16:9 setting on the full 90–390 s route in both modes and then through the soak. Use
+output capture or distinct presented-frame telemetry to confirm new gameplay frames reach the screen.
+The game-frame CSV and the GL present count measure different parts of the pipeline. Keep the 1x run
+for the milestone baseline and label any lower internal resolution in the results.
+
 ## Docked soak and memory
 
 Launch `tests/switch/m10-soak30.cfg` at stock clocks with auto-sleep disabled. Verify at least

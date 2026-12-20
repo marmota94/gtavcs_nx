@@ -21,8 +21,8 @@ game frame times):
 
 - the mode the run started in (the log's `[video] output WxH` lines: 1280x720 handheld, 1920x1080 docked) and each
   change;
-- game frames: count, frames/s (count / window), median / p95 / p99 / max frame time, frames over 40 / 100 / 250 ms
-  and the longest slow interval (consecutive frames over 40 ms, summed);
+- game frames: count, frames/s (count / window), median / p95 / p99 / max frame time, the 30 fps frame budget,
+  frames over 40 / 100 / 250 ms and the longest consecutive interval over 40 ms;
 - whole-run completed GPU queries and their GL_TIME_ELAPSED median / p95;
 - whole-run heap, streaming and cache counters, GL errors and new crash reports.
 
@@ -97,14 +97,25 @@ def route(session, label, start, end):
         out.append("incomplete measurement window")
     if frames:
         span = end - start
+        budget_30 = 1000.0 / 30.0
+        over_30 = 0
+        slow_30, longest_30 = 0.0, 0.0
         slow, longest = 0.0, 0.0
         for ms in frames:
+            if ms > budget_30:
+                over_30 += 1
+                slow_30 += ms
+                longest_30 = max(longest_30, slow_30)
+            else:
+                slow_30 = 0.0
             slow = slow + ms if ms > 40 else 0.0
             longest = max(longest, slow)
         fps = len(frames) / span
         p95 = pct(frames, 0.95)
         out.append(f"game frames: n={len(frames)} fps={fps:.1f} median={statistics.median(frames):.1f} ms "
                    f"p95={p95:.1f} ms p99={pct(frames, 0.99):.1f} ms max={max(frames):.1f} ms")
+        out.append(f"  30 fps budget ({budget_30:.2f} ms): {over_30}/{len(frames)} frames over budget, "
+                   f"longest consecutive interval {longest_30:.0f} ms")
         out.append(f"  over 40 ms: {sum(f > 40 for f in frames)}, over 100 ms: {sum(f > 100 for f in frames)}, "
                    f"over 250 ms: {sum(f > 250 for f in frames)}; longest slow interval {longest:.0f} ms")
         for key in ("game_ms", "render_ms", "wait_ms", "iop_ms", "host_ms", "host_max_ms", "gl_ms", "host_fps",
