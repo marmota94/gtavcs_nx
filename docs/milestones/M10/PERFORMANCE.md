@@ -73,6 +73,20 @@ exterior, spawns the car at 48–50 s, and starts the cruise at 58 s. Verify out
 the 90–160 s sample. For the instrumentation control, remove only the `VCS_STREAM_LOG` and
 `VCS_RSL_WORLD_LOG` lines from the copy.
 
+## Docked soak and memory
+
+Launch `tests/switch/m10-soak30.cfg` at stock clocks with auto-sleep disabled. Verify at least
+30 minutes of continuous gameplay from the first confirmed controllable frame, including combat,
+mission activity and driving distances that advance again after each interior visit. Record the
+ending time and clean exit. Retain the 10 s heap samples, frame and GPU CSVs and the sys-clk clock
+and temperature capture. Compare `heap_in_use` with `heap_obtained` over time and report memory
+headroom against the app heap capacity.
+
+The soak logs native streaming reads and the v0.3.0 recordings cache. Track held memory, evictions,
+re-recordings and sweep time alongside heap growth. Upstream v0.3.0 replaces patch 0009's time-based
+pruning with a memory budget and a 120-chain recent-use guard, so the historical prune age is a
+measurement of the old cache policy.
+
 ## Native internal resolution and cadence
 
 For native-resolution gameplay attempts, derive two configs from the seeded route. Set `PS2X_HW_SCALE=0`,
