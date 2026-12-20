@@ -11,7 +11,7 @@ extern "C" {
  *
  * Order on the main thread:
  *   gtavcs_core_prepare reads the run config before main chooses the window and graphics backend.
- *   gtavcs_core_boot  once, after SDL_Init(VIDEO|AUDIO|GAMECONTROLLER) and window creation.
+ *   gtavcs_core_boot  once, after SDL initialization and presentation setup.
  *   gtavcs_core_frame once per host frame while in focus; it pumps the SDL event queue
  *                     (the core owns events from boot to shutdown) and paces itself.
  *   gtavcs_core_set_focus on every focus change (HOME, sleep, resume).
@@ -21,7 +21,7 @@ extern "C" {
 /* 0 on success; nonzero is a GTAVCS_EXIT_* code, with the reason in the log.
  * A failed boot has already unwound what it started. */
 int gtavcs_core_prepare(const char *asset_root);
-void gtavcs_platform_set_window(void *window);
+void gtavcs_platform_set_window(void *window, int native_presentation);
 int gtavcs_core_boot(const char *asset_root);
 /* >0: continue, 0: orderly stop (game ended, quit, timed run finished), <0: error. */
 int gtavcs_core_frame(void);

@@ -1,8 +1,8 @@
 // SDL2 implementation of upstream's platform.h for the Nintendo Switch (libnx + switch-sdl2 2.28).
 //
 // Translated from upstream's SDL3 platform_sdl3.cpp at the pinned revision. Differences, all deliberate:
-//   - src/main.c owns SDL_Init, the SDL window and the context on GL runs. init() adopts the window and shutdown()
-//     releases Dear ImGui, the gamepad and audio. The deko3d device owns its swapchain on the default NWindow.
+//   - src/main.c owns SDL_Init, the SDL window and the context on GL runs. The deko3d device owns its swapchain on
+//     the default NWindow. It uses the controller snapshot and HID touch directly for Dear ImGui.
 //   - The desktop window placement, full screen, mouse capture and cursor hiding have no Switch counterpart: they
 //     are accepted and remembered so the settings registry keeps working, and logged once.
 //   - Vulkan entry points report unavailable (the Switch baseline is OpenGL through SDL2/EGL; no Vulkan driver).
@@ -51,9 +51,11 @@ namespace platform
     namespace
     {
         SDL_Window *g_window = nullptr; // main.c's; never destroyed here
-        SDL_Window *g_createdWindow = nullptr;
+        bool g_nativePresentation = false;
+        bool g_ready = false;
         bool g_quit = false;
         bool g_imgui = false;
+        uint64_t g_uiFrameNs = 0;
         uint64_t g_nextFrameNs = 0;
         std::atomic<uint64_t> g_framePeriodNs{1000000000ull / 60u}; // setFrameRate
 
@@ -121,11 +123,8 @@ namespace platform
         // (src/switch/output.c, M06-20), or the whole drawable before main.c set one.
         void outputSize(int &width, int &height)
         {
-            width = height = 0;
-            if (!g_window)
-                return;
             gtavcs_output_size(&width, &height);
-            if (width <= 0 || height <= 0)
+            if (g_window && (width <= 0 || height <= 0))
                 SDL_GL_GetDrawableSize(g_window, &width, &height);
         }
 
@@ -345,6 +344,37 @@ namespace platform
             }
         }
 
+        void updateNativeUi(ImGuiIO &io)
+        {
+            const uint64_t now = nowNs();
+            io.DeltaTime = g_uiFrameNs ? std::max(1.0e-6f, static_cast<float>((now - g_uiFrameNs) / 1e9)) : 1.0f / 60.0f;
+            g_uiFrameNs = now;
+            if (g_padConnected.load(std::memory_order_relaxed)) io.BackendFlags |= ImGuiBackendFlags_HasGamepad;
+            else io.BackendFlags &= ~ImGuiBackendFlags_HasGamepad;
+
+            static constexpr ImGuiKey buttons[GAMEPAD_BUTTON_COUNT] = {
+                ImGuiKey_GamepadFaceDown, ImGuiKey_GamepadFaceRight, ImGuiKey_GamepadFaceLeft, ImGuiKey_GamepadFaceUp,
+                ImGuiKey_GamepadBack, ImGuiKey_GamepadStart, ImGuiKey_GamepadL3, ImGuiKey_GamepadR3,
+                ImGuiKey_GamepadL1, ImGuiKey_GamepadR1, ImGuiKey_GamepadDpadUp, ImGuiKey_GamepadDpadDown,
+                ImGuiKey_GamepadDpadLeft, ImGuiKey_GamepadDpadRight,
+            };
+            for (size_t i = 0; i < g_padButtons.size(); ++i)
+                io.AddKeyEvent(buttons[i], g_padButtons[i].load(std::memory_order_relaxed));
+            static constexpr struct { ImGuiKey key; GamepadAxis axis; float sign; } directions[] = {
+                {ImGuiKey_GamepadLStickLeft, AXIS_LEFT_X, -1}, {ImGuiKey_GamepadLStickRight, AXIS_LEFT_X, 1},
+                {ImGuiKey_GamepadLStickUp, AXIS_LEFT_Y, -1}, {ImGuiKey_GamepadLStickDown, AXIS_LEFT_Y, 1},
+                {ImGuiKey_GamepadRStickLeft, AXIS_RIGHT_X, -1}, {ImGuiKey_GamepadRStickRight, AXIS_RIGHT_X, 1},
+                {ImGuiKey_GamepadRStickUp, AXIS_RIGHT_Y, -1}, {ImGuiKey_GamepadRStickDown, AXIS_RIGHT_Y, 1},
+                {ImGuiKey_GamepadL2, AXIS_LEFT_TRIGGER, 1}, {ImGuiKey_GamepadR2, AXIS_RIGHT_TRIGGER, 1},
+            };
+            for (const auto &input : directions)
+            {
+                const float dead = input.axis < AXIS_LEFT_TRIGGER ? 8000.0f / 32767.0f : 0.0f;
+                const float value = std::max(0.0f, (g_padAxes[input.axis].load(std::memory_order_relaxed) * input.sign - dead) / (1.0f - dead));
+                io.AddKeyAnalogEvent(input.key, value > 0.1f, value);
+            }
+        }
+
         void SDLCALL audioCallback(void *, Uint8 *stream, int bytes)
         {
             const uint32_t frames = static_cast<uint32_t>(bytes) / 4u;
@@ -411,18 +441,17 @@ namespace platform
 
     bool fullscreen() { return g_fullscreen; }
 
-    extern "C" void gtavcs_platform_set_window(void *window)
+    extern "C" void gtavcs_platform_set_window(void *window, int native_presentation)
     {
-        g_createdWindow = static_cast<SDL_Window *>(window);
+        g_window = static_cast<SDL_Window *>(window);
+        g_nativePresentation = native_presentation != 0;
     }
 
     bool init(const WindowDesc &desc)
     {
-        if (g_window)
+        if (g_ready)
             return true;
-        g_window = g_createdWindow;
-        const bool gl = g_window && (SDL_GetWindowFlags(g_window) & SDL_WINDOW_OPENGL);
-        if (!g_window || (gl && SDL_GL_GetCurrentWindow() != g_window))
+        if (!g_nativePresentation && (!g_window || SDL_GL_GetCurrentWindow() != g_window))
         {
             // main.c makes the window and context first: a second window would be a second EGL surface
             std::fprintf(stderr, "[platform] main.c must provide a window before the runtime\n");
@@ -438,6 +467,7 @@ namespace platform
         g_hiddenWindow = desc.hidden;
         g_quit = false;
         g_nextFrameNs = 0;
+        g_uiFrameNs = 0;
         SDL_SetHint(SDL_HINT_GAMECONTROLLER_USE_BUTTON_LABELS, "0"); // positions: south = Cross (platform.h)
         if (const char *e = std::getenv("VCS_NX_INPUT_LOG"); e && *e && *e != '0')
             g_inputLog = true;
@@ -466,30 +496,38 @@ namespace platform
         // user's report: the PS2 positions felt swapped in the menus); the game keeps the physical positions
         io.ConfigNavSwapGamepadButtons = true;
         ImGui::StyleColorsDark();
-        g_imgui = gl ? ImGui_ImplSDL2_InitForOpenGL(g_window, SDL_GL_GetCurrentContext()) : ImGui_ImplSDL2_InitForOther(g_window);
+        if (g_nativePresentation)
+        {
+            io.BackendPlatformName = "Switch native";
+            g_imgui = true;
+        }
+        else
+            g_imgui = ImGui_ImplSDL2_InitForOpenGL(g_window, SDL_GL_GetCurrentContext());
         // M05-09's second threading prototype: a loader context for the OpenGL RHI's free-threaded textures
-        if (const char *e = std::getenv("PS2X_GL_WORKER_CONTEXT"); gl && e && *e && *e != '0')
+        if (const char *e = std::getenv("PS2X_GL_WORKER_CONTEXT"); !g_nativePresentation && e && *e && *e != '0')
             gl_loader::create();
         if (!g_imgui)
             std::fprintf(stderr, "[platform] Dear ImGui SDL2 input backend failed\n");
         int w = 0, h = 0;
         outputSize(w, h);
-        std::fprintf(stderr, "[platform] SDL2 %d.%d.%d adopted main.c's window %dx%d (asked %dx%d%s); ImGui %s\n",
-                     SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_PATCHLEVEL, w, h, desc.width, desc.height,
+        std::fprintf(stderr, "[platform] SDL2 %d.%d.%d %s %dx%d (asked %dx%d%s); ImGui %s\n",
+                     SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_PATCHLEVEL,
+                     g_nativePresentation ? "native display" : "adopted main.c's window", w, h, desc.width, desc.height,
                      desc.hidden ? ", hidden" : "", g_imgui ? "on" : "off");
         if (desc.vulkan)
             std::fprintf(stderr, "[platform] Vulkan window asked for: no Vulkan on the Switch baseline\n");
+        g_ready = true;
         return true;
     }
 
     void shutdown()
     {
-        if (!g_window)
+        if (!g_ready)
             return;
         audioClose();
         if (g_imgui)
         {
-            ImGui_ImplSDL2_Shutdown();
+            if (!g_nativePresentation) ImGui_ImplSDL2_Shutdown();
             g_imgui = false;
         }
         if (ImGui::GetCurrentContext())
@@ -503,10 +541,11 @@ namespace platform
         g_padConnected.store(false, std::memory_order_relaxed);
         gl_loader::destroy(); // the presenter's device (its only user) is gone by now
         g_window = nullptr; // main.c destroys it, after the core has shut down
+        g_ready = false;
         std::fprintf(stderr, "[platform] shut down (window, context and SDL left to main.c)\n");
     }
 
-    bool ready() { return g_window != nullptr; }
+    bool ready() { return g_ready; }
     void *nativeWindow() { return nwindowGetDefault(); }
     bool windowHidden() { return g_hiddenWindow; }
 
@@ -564,7 +603,7 @@ namespace platform
         SDL_Event e;
         while (SDL_PollEvent(&e))
         {
-            if (g_imgui)
+            if (g_imgui && !g_nativePresentation)
             {
                 SDL_Event ui = e;
                 toUiCoordinates(ui);
@@ -649,11 +688,12 @@ namespace platform
     {
         if (!g_imgui)
             return;
-        ImGui_ImplSDL2_NewFrame();
+        ImGuiIO &io = ImGui::GetIO();
+        if (g_nativePresentation) updateNativeUi(io);
+        else ImGui_ImplSDL2_NewFrame();
         // the backend measures the whole window; Dear ImGui draws on its output region (switch/output.h)
         int w = 0, h = 0;
         outputSize(w, h);
-        ImGuiIO &io = ImGui::GetIO();
         io.DisplaySize = ImVec2(static_cast<float>(w), static_cast<float>(h));
         io.DisplayFramebufferScale = ImVec2(1.0f, 1.0f);
         ImGui::NewFrame();
@@ -672,6 +712,7 @@ namespace platform
 
     double displayRefreshHz()
     {
+        if (g_nativePresentation) return 60.0;
         SDL_DisplayMode mode{};
         const int display = g_window ? SDL_GetWindowDisplayIndex(g_window) : 0;
         return SDL_GetCurrentDisplayMode(display < 0 ? 0 : display, &mode) == 0 && mode.refresh_rate > 1 ? mode.refresh_rate : 60.0;
@@ -717,7 +758,7 @@ namespace platform
 
     void windowSize(int &width, int &height) { outputSize(width, height); }
 
-    bool windowFocused() { return g_window && !g_hiddenWindow && g_focused; }
+    bool windowFocused() { return g_ready && !g_hiddenWindow && g_focused; }
 
     bool keyDown(int key) { return key >= 0 && key < KEY_COUNT && g_keys[key].load(std::memory_order_relaxed); }
     bool keyPressed(int key) { return key >= 0 && key < KEY_COUNT && g_keysPressed[key]; }
@@ -900,6 +941,11 @@ namespace platform_switch
         if (focused == g_focused)
             return;
         g_focused = focused;
+        if (g_imgui && g_nativePresentation)
+        {
+            ImGui::GetIO().AddFocusEvent(focused);
+            g_uiFrameNs = 0;
+        }
         if (g_audio)
         {
             // HOME / sleep: the callback device stops pulling; the producer ring drops what it cannot hold (upstream

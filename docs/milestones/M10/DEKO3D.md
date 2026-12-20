@@ -1,6 +1,6 @@
 # Handheld deko3d comparison
 
-`VCS_RHI=deko3d` selects the Switch-native experimental renderer. It uses the existing GS and UI shader variants, compiled to DKSH with the pinned UAM. The RHI owns a single swapchain on the default libnx window. SDL still handles input and audio. Image and buffer storage is suballocated, dynamic uploads use reusable memory, and GPU fences protect memory reused across frames. OpenGL is the default.
+`VCS_RHI=deko3d` selects the Switch-native experimental renderer. It uses the existing GS and UI shader variants, compiled to DKSH with the pinned UAM. The RHI owns a single swapchain on the default libnx window. SDL handles controllers, events and audio. Dear ImGui uses the controller snapshot and HID touch. The deko3d path leaves SDL video uninitialized because the pinned Switch SDL driver requires EGL to create any window. Image and buffer storage is suballocated, dynamic uploads use reusable memory, and GPU fences protect memory reused across frames. OpenGL is the default.
 
 The local `build/evidence/M10/handheld-bundle/` contains three NROs and a checksum manifest.
 

@@ -143,8 +143,9 @@ int main(int argc, char **argv)
     const char *renderer = getenv("VCS_RHI");
     const int deko3d = renderer && strcasecmp(renderer, "deko3d") == 0;
     SDL_SetMainReady();
-    /* SDL owns audren (opened by the core's platform layer) and the controllers. */
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER | SDL_INIT_TIMER) < 0)
+    /* The Switch SDL video driver requires EGL to create any window. Deko3d uses the native window directly. */
+    const Uint32 subsystems = SDL_INIT_EVENTS | SDL_INIT_AUDIO | SDL_INIT_GAMECONTROLLER | SDL_INIT_TIMER;
+    if (SDL_Init(subsystems | (deko3d ? 0 : SDL_INIT_VIDEO)) < 0)
         goto sdl_error;
     sdl_started = 1;
     if (appletGetAppletType() == AppletType_Application) {
@@ -154,28 +155,22 @@ int main(int argc, char **argv)
             goto cleanup;
         }
     }
-    diagnostic("[boot] SDL %s; audio %s\n", SDL_GetCurrentVideoDriver(), SDL_GetCurrentAudioDriver());
-
-    if (!deko3d && (SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3) < 0 ||
-        SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3) < 0 ||
-        SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE) < 0 ||
-        SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1) < 0 ||
-        SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24) < 0 ||
-        SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8) < 0)) goto sdl_error;
-
-    /* Fixed size, not SDL_WINDOW_RESIZABLE: switch-sdl2 2.28 resizes a resizable window at every dock change and
-     * each resize leaks the EGL surface's buffers (+44 MB to 1080p; M05 third review). Never call SDL_SetWindowSize:
-     * it leaks the same way. The window is the largest output, 1920x1080, in both modes; the picture is drawn at the
-     * mode's output size and the layer cropped to it (src/switch/output.c, M06-20). */
-    window = SDL_CreateWindow("GTA VCS NX", SDL_WINDOWPOS_UNDEFINED,
-        SDL_WINDOWPOS_UNDEFINED, GTAVCS_SURFACE_WIDTH, GTAVCS_SURFACE_HEIGHT,
-        (deko3d ? 0 : SDL_WINDOW_OPENGL) | SDL_WINDOW_SHOWN);
-    if (!window) goto sdl_error;
-    gtavcs_platform_set_window(window);
+    diagnostic("[boot] video %s; SDL audio %s\n", deko3d ? "libnx NWindow" : SDL_GetCurrentVideoDriver(),
+        SDL_GetCurrentAudioDriver());
     if (deko3d) {
         diagnostic("[boot] deko3d owns presentation\n");
         gtavcs_output_update(GTAVCS_SURFACE_WIDTH, GTAVCS_SURFACE_HEIGHT, 1);
     } else {
+        if (SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3) < 0 ||
+            SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3) < 0 ||
+            SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE) < 0 ||
+            SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1) < 0 ||
+            SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24) < 0 ||
+            SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8) < 0) goto sdl_error;
+        /* Keep the largest drawable in both modes. Resizing leaks EGL buffers in switch-sdl2 2.28 (M06-20). */
+        window = SDL_CreateWindow("GTA VCS NX", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
+            GTAVCS_SURFACE_WIDTH, GTAVCS_SURFACE_HEIGHT, SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
+        if (!window) goto sdl_error;
         context = SDL_GL_CreateContext(window);
         if (!context || SDL_GL_MakeCurrent(window, context) < 0) goto sdl_error;
         if (!gladLoadGL((GLADloadfunc)SDL_GL_GetProcAddress) || !GLAD_GL_VERSION_3_3) {
@@ -189,6 +184,7 @@ int main(int argc, char **argv)
         if (SDL_GL_SetSwapInterval(0) < 0)
             diagnostic("[boot] swap interval 0 unavailable: %s\n", SDL_GetError());
     }
+    gtavcs_platform_set_window(window, deko3d);
 
     /* From here the core owns the SDL event queue, the controllers and audio. */
     const int boot = gtavcs_core_boot(ASSET_ROOT);
@@ -235,9 +231,12 @@ int main(int argc, char **argv)
             gtavcs_core_set_focus(focused);
         }
         if (!focused) { SDL_Delay(20); continue; }
-        int width = GTAVCS_SURFACE_WIDTH, height = GTAVCS_SURFACE_HEIGHT, window_w, window_h;
-        if (!deko3d) SDL_GL_GetDrawableSize(window, &width, &height);
-        SDL_GetWindowSize(window, &window_w, &window_h);
+        int width = GTAVCS_SURFACE_WIDTH, height = GTAVCS_SURFACE_HEIGHT;
+        int window_w = width, window_h = height;
+        if (window) {
+            SDL_GL_GetDrawableSize(window, &width, &height);
+            SDL_GetWindowSize(window, &window_w, &window_h);
+        }
         /* Docking (M05-10): every operation-mode or drawable change, with the frames presented and their mean
          * interval since the last one (a dock change that stops presentation shows as a collapsed interval). */
         const int mode = appletGetOperationMode();
