@@ -35,8 +35,9 @@ VARIANTS = {
     "360p-cap30": {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "640x360", "VCS_FPS": "30"},
     "360p-recorded": {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "640x360", "PS2X_HW_POSTFX": "0"},
     "360p-fulltex": {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "640x360", "PS2X_HW_TEX_BUDGET_MS": "0"},
+    "270p": {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "480x270"},
 }
-LOG_BACKEND = re.compile(r"^\[present\] (OpenGL|deko3d) on ", re.M)
+LOG_BACKEND = re.compile(r"^\[present\] (OpenGL|deko3d|null) on ", re.M)
 CAMERA = re.compile(r'^command t=[\d.]+ at=(\d+(?:\.\d+)?) command="gameinfo" status=ok reply="(.*)"$', re.M)
 CRUISE = re.compile(r'^command t=[\d.]+ at=(\d+(?:\.\d+)?) command="cruise status" status=ok reply="ok 1 (\d+) ([\d.]+) ([\d.]+) (\d+)"$', re.M)
 SAFE_PROFILE = re.compile(r"[a-zA-Z0-9_-]{1,48}")
@@ -49,11 +50,14 @@ def digest(path):
 
 
 def config(profile, backend, variant):
-    overrides = {"VCS_RHI": backend, "VCS_NX_PRESENT_STATS": "1", **VARIANTS[variant]}
+    overrides = {"VCS_RHI": backend, **VARIANTS[variant]}
+    if backend != "null":
+        overrides["VCS_NX_PRESENT_STATS"] = "1"
     base = BASE.read_text().replace("m10-seeded-route", profile).replace(
         "userdata/m06-city.txt", f"userdata/tests/{profile}/city.txt")
     lines = [line for line in base.splitlines()
              if not line.startswith("env PS2X_GL_SPIKE_MS=")
+             and not (backend == "null" and " screenshot " in line)
              and not (line.startswith("env ") and line.split(" ", 1)[1].split("=", 1)[0] in overrides)]
     return "\n".join([lines[0], *[f"env {key}={value}" for key, value in overrides.items()], *lines[1:]]) + "\n"
 
@@ -79,6 +83,7 @@ def prepare(bundle, game, control, rhi, reference):
         "route_sha256": digest(bundle / "city.txt"),
         "variants": VARIANTS, "window_seconds": [START, END],
         "control": "Original GL build, 16:9 at 1x; candidate GL and deko3d share the same game NRO.",
+        "null_control": "Candidate at 360p, one run per round. The GPU draws only a blank display.",
     }, indent=2) + "\n")
     print(f"Prepared {bundle}")
 
@@ -91,6 +96,8 @@ def tasks_for(rounds):
             variants.reverse()
         for i, variant in variants:
             pair = ("opengl", "deko3d") if (i + repeat) % 2 else ("deko3d", "opengl")
+            if variant == "360p":
+                pair = (*pair, "null") if repeat % 2 else ("null", *pair)
             tasks += [(f"{backend}-{variant}-r{repeat}", backend, variant, repeat) for backend in pair]
     tasks.append(("original-gl-end", "opengl", "wide", 0))
     return tasks
@@ -318,17 +325,18 @@ def assess(evidence, task):
         result["cruise_distance_m"] = round(distances[-1] - distances[0], 1)
     if re.search(r"gl errors [1-9]\d*|deko3d: .*failed|\[fault\]", log):
         reasons.append("renderer error or fault")
-    screenshots = evidence / "screenshots" / label
-    pictures = []
-    for name in ("route-120.png", "route-160.png"):
-        path = screenshots / name
-        if path.is_file():
-            width, height, pixels = m10.m09.read_png(str(path))
-            colors = {row[i:i + 3] for row in pixels[::16] for i in range(0, len(row), 48)}
-            if (width, height) == (1280, 720) and len(colors) >= 32:
-                pictures.append(digest(path))
-    if len(set(pictures)) != 2:
-        reasons.append("outdoor captures missing, blank or identical")
+    if task["backend"] != "null":
+        screenshots = evidence / "screenshots" / label
+        pictures = []
+        for name in ("route-120.png", "route-160.png"):
+            path = screenshots / name
+            if path.is_file():
+                width, height, pixels = m10.m09.read_png(str(path))
+                colors = {row[i:i + 3] for row in pixels[::16] for i in range(0, len(row), 48)}
+                if (width, height) == (1280, 720) and len(colors) >= 32:
+                    pictures.append(digest(path))
+        if len(set(pictures)) != 2:
+            reasons.append("outdoor captures missing, blank or identical")
     rows = m10.rows(bare / "perf.csv")
     times = [float(row["t_s"]) for row in rows]
     window = [row for row, t in zip(rows, times) if START <= t <= END]
@@ -342,6 +350,10 @@ def assess(evidence, task):
             result.update(fps=len(frames) / (END - START), median_ms=statistics.median(frames), p95_ms=m10.pct(frames, .95),
                           underruns=sum(int(row.get("underruns") or 0) for row in window))
             result["over_30"] = sum(ms > BUDGET for ms in frames)
+            for phase in ("game", "render", "host"):
+                samples = [float(row[f"{phase}_ms"]) for row in window if row.get(f"{phase}_ms")]
+                if samples and all(0 <= ms < float("inf") for ms in samples):
+                    result[f"{phase}_p95_ms"] = m10.pct(samples, .95)
             if result["underruns"]:
                 reasons.append("audio underruns")
     presents = m10.rows(bare / "presents.csv")
@@ -353,7 +365,7 @@ def assess(evidence, task):
         if len(updated) >= 2:
             result["gs_update_fps"] = len(updated) / (END - START)
             result["gs_update_p95_ms"] = m10.pct([(b - a) * 1000 for a, b in zip(updated, updated[1:])], .95)
-    if task["round"] and "gs_update_fps" not in result:
+    if task["round"] and task["backend"] != "null" and "gs_update_fps" not in result:
         reasons.append("GS-updated present telemetry missing")
     gpu = [float(row["gpu_ms"]) for row in m10.rows(bare / "gpu.csv")]
     if gpu:
@@ -373,6 +385,7 @@ def compare(evidence):
             reports.append(dict(task, reasons=f"capture invalid ({error})"))
     (evidence / "matrix-results.json").write_text(json.dumps(reports, indent=2) + "\n")
     columns = ["label", "backend", "variant", "round", "fps", "median_ms", "p95_ms", "over_30", "gs_update_fps", "gs_update_p95_ms",
+               "game_p95_ms", "render_p95_ms", "host_p95_ms",
                "gpu_p95_whole_run_ms", "underruns", "cruise_distance_m", "clock", "reasons"]
     with (evidence / "matrix-results.csv").open("w", newline="") as file:
         writer = csv.DictWriter(file, columns, extrasaction="ignore")
@@ -380,7 +393,7 @@ def compare(evidence):
         writer.writerows(reports)
     groups = {}
     for row in reports:
-        if row["round"]:
+        if row["round"] and row["backend"] != "null":
             groups.setdefault((row["backend"], row["variant"]), []).append(row)
     expected_rounds = set(range(1, plan["rounds"] + 1))
     ranked = []
@@ -400,6 +413,18 @@ def compare(evidence):
                      + (" (30 fps timing target met)" if hit else ""))
     if not ranked:
         lines.append("No route has two comparable stock-clock, in-game captures yet.")
+    null_runs = [row for row in reports if row["backend"] == "null"]
+    if null_runs:
+        lines.append("Null renderer control (game timing with the blank-display path):")
+        for row in null_runs:
+            label = row["label"]
+            if row["reasons"]:
+                lines.append(f"{label}: {row['reasons']}")
+                continue
+            lines.append(f"{label}: {row['fps']:.2f} game fps / {row['p95_ms']:.2f} ms frame p95")
+        eligible = [row for row in null_runs if not row["reasons"]]
+        if len(eligible) >= 2 and all(row["fps"] < 30 or row["p95_ms"] > BUDGET for row in eligible):
+            lines.append("Both null runs missed the timing target. Check game-thread and GS CPU timing before further GPU tuning.")
     text = "\n".join(lines) + "\n"
     (evidence / "matrix-ranking.txt").write_text(text)
     print(text, end="")

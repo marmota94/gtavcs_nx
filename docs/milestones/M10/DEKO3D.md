@@ -2,12 +2,12 @@
 
 `VCS_RHI=deko3d` selects the Switch-native experimental renderer. It uses the existing GS and UI shader variants, compiled to DKSH with the pinned UAM. The RHI owns a single swapchain on the default libnx window. SDL handles controllers, events and audio. Dear ImGui uses the controller snapshot and HID touch. The deko3d path leaves SDL video uninitialized because the pinned Switch SDL driver requires EGL to create any window. Image and buffer storage is suballocated, dynamic uploads use reusable memory, and GPU fences protect memory reused across frames. OpenGL is the default.
 
-The local `build/evidence/M10/handheld-bundle/` contains three NROs and a checksum manifest.
+The local `build/evidence/M10/handheld-bundle-30fps/` contains three NROs and a checksum manifest.
 
 | File | Use |
 | --- | --- |
 | `deko3d-rhi.nro` | Public conformance suite and 120 native swapchain presents before gameplay tests |
-| `matrix-game.nro` | Private game candidate with OpenGL and deko3d built together |
+| `matrix-game.nro` | Private game candidate with OpenGL, deko3d and the null renderer |
 | `control-gl.nro` | Private OpenGL build from `8999e9c`, run at the beginning and end to check for drift |
 
 The private builds need the existing SLUS-21590 folder disc. The bundle contains no disc files or saves. Keep the NROs and gameplay captures local. The included reference contains synthetic Vulkan outputs for the 127 conformance images.
@@ -20,10 +20,10 @@ From the repo, set `NX_HOST` to the console's LAN address and run:
 
 ```bash
 NX_HOST=192.168.1.107 python3 tools/switch_m10_matrix.py run \
-  build/evidence/M10/handheld-bundle build/evidence/M10/handheld-run-01
+  build/evidence/M10/handheld-bundle-30fps build/evidence/M10/handheld-run-01
 ```
 
-The default batch runs the public test followed by 26 game launches. Allow at least 78 minutes of gameplay plus launch and transfer time. Keep the controls idle. Each launch uses a copy of the same seed and city route in a fresh test profile. The rig primes the exterior, spawns the car, starts cruise control, takes screenshots and exits. It uses separate NRO paths on the SD card and restores the previous `nxrun.cfg`. If FTP drops before restoration, the evidence directory contains `original-nxrun.cfg` when the SD card had one. The game continues to write its normal `gtavcs.log` file, which the launcher collects after each run.
+The default batch runs the public test followed by 32 game launches. Allow at least 96 minutes of gameplay plus launch and transfer time. Keep the controls idle. Each launch uses a copy of the same seed and city route in a fresh test profile. The rig primes the exterior, spawns the car, starts cruise control, takes screenshots in the rendered runs and exits. It uses separate NRO paths on the SD card and restores the previous `nxrun.cfg`. If FTP drops before restoration, the evidence directory contains `original-nxrun.cfg` when the SD card had one. The game continues to write its normal `gtavcs.log` file, which the launcher collects after each run.
 
 | Variant | Internal setting at 16:9 and 720p output |
 | --- | --- |
@@ -33,8 +33,11 @@ The default batch runs the public test followed by 26 game launches. Allow at le
 | `360p-cap30` | 640×360 with the game's 30 fps cap |
 | `360p-recorded` | 640×360 with recorded GS post-effects |
 | `360p-fulltex` | 640×360 with the texture creation time budget disabled |
+| `270p` | 480×270 internal frame to measure whether reducing pixel work below 360p helps |
 
 Two rounds run both backends for each setting and reverse the order. Each run measures seconds 90–160 of outdoor gameplay. The two archived controls provide context for drift. The paired candidate runs additionally record host presents that consumed new GS batches. The batch requires outdoor progress, nonblank screenshots, stock clocks and clean launch, render and audio evidence for a candidate to rank. Read `matrix-results.csv`, `matrix-ranking.txt`, the conformance report and the per-run summaries. Inspect the outdoor screenshots for missing world geometry, HUD or post-effects before selecting a setting. A 30 fps timing result requires at least 30 game frames and 30 GS-updated presents per second with both p95 intervals at or below 33.33 ms, in both repeats. Panel capture can confirm how many distinct gameplay frames were actually shown.
+
+Each round also runs the same 360p route with `VCS_RHI=null`. The screen is blank. Game, streaming and GS CPU work continue, while the RHI skips drawing the scene. The two null measurements appear below the playable ranking. If they also miss 30 fps, use `game_p95_ms`, `render_p95_ms` and `host_p95_ms` to decide where to profile next. These phases can overlap. The earlier handheld control recorded 42.2 ms p95 for the game thread alone. [Handheld performance procedure](PERFORMANCE.md#investigating-30-fps)
 
 The ranking can be regenerated offline.
 
