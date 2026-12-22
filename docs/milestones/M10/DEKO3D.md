@@ -62,3 +62,9 @@ The first 640×360 null-renderer control also exited cleanly. After another SD r
 The resumed batch captured two more deko3d driving cases at stock clocks. The 480×270 case reached **23.00 game frames/s** with **66.78 ms p95** and **40.12 ms game-thread p95**. It still showed large bright artifacts. The narrow 1× case reached 21.37 game frames/s with 68.44 ms p95. OpenGL at 640×360 with recorded effects reached 11.51 game frames/s with 283.99 ms p95. The matching deko3d run exited cleanly, but the player left the car and the cruise advanced only 84.8 m between checkpoints, so its timings do not enter the comparison. Sphaira then lost SD access after the first narrow OpenGL run. Nine launch records are saved, including the interrupted capture. The full matrix and the visual acceptance remain open.
 
 The narrow OpenGL capture was recovered after SD access returned. At stock handheld clocks it measured 10.99 game frames/s, 56.64 ms median and 309.72 ms p95, with no underruns and a clean exit. Both narrow runs used the same private NRO and independently passed the route checks. SD access failed again after launching the 360p deko3d run with a 30 fps cap. The cap test has no recovered timing yet.
+
+## Recovery and targeted profiling, 2026-12-22
+
+The 30 fps cap capture was recovered. Its frames, presents, GPU log, game log, rig output and both PNGs match the FTP readback hashes in `handheld-2026-12-21-cap-resume/transcript.txt`. The recovered clock log covers the window at stock handheld clocks. The log records restoration of the original run config and the clock session records byte-for-byte restoration of sys-clk. The cap's effect remains unknown until the matched 60-cap run. The matrix still has 10 of 32 launches.
+
+[Measurements and hardware resume procedure](hardware/handheld-2026-12-22.md) covers the null control, sampling, matched post-effects captures and SD recovery. Use those single launches before the full batch.
