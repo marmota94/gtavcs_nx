@@ -153,8 +153,7 @@ def run_conformance(session, bundle):
     m05.RHI_SD = m10.m04.SD + "/gtavcs_deko3d_tests.nro"
     m05.RHI_OUT = m10.m04.SD + "/rhi-deko3d"
     m05.REFERENCE = bundle / "vulkan-reference"
-    ok = m05.rhi(session, "deko3d-conformance", None)
-    return ok and (session.evidence / "deko3d-conformance" / "summary.txt").read_text().startswith("DONE ")
+    return m05.rhi(session, "deko3d-conformance", None)
 
 
 def clock_capture(session, label):

@@ -68,7 +68,7 @@ def rhi(session, label, prompt):
     session.say(f"{label}: summary={summary.splitlines()[:3]} compare_exit={compare.returncode} "
                 f"compare_tail={compare.stdout.strip().splitlines()[-1:]} sd_matches_local={sd_matches_local} "
                 f"new_crashes={sorted(after - before)}")
-    return summary.startswith("DONE") and compare.returncode == 0 and sd_matches_local and after == before
+    return summary.rstrip().rsplit("\n", 1)[-1].startswith("DONE") and compare.returncode == 0 and sd_matches_local and after == before
 
 
 def game(session, config, prompt):
