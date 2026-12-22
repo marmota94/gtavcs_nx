@@ -198,7 +198,7 @@ namespace
         DkRasterizerState raster{};
         DkColorState color{};
         DkColorWriteState mask{};
-        DkBlendState blend{};
+        std::array<uint32_t, 7> blend{};
         DkDepthStencilState depth{};
         DkVtxBufferState vertex{};
         std::vector<DkVtxAttribState> attributes;
@@ -273,6 +273,7 @@ namespace
             if (m_swap) dkSwapchainDestroy(m_swap);
             for (auto &frame : m_frames)
                 if (frame.commands) dkCmdBufDestroy(frame.commands);
+            if (m_blendCapture) dkCmdBufDestroy(m_blendCapture);
             if (m_queue) dkQueueDestroy(m_queue);
         }
 
@@ -289,6 +290,11 @@ namespace
             m_queue = dkQueueCreate(&queueMaker);
             if (!m_queue)
                 throw std::runtime_error("deko3d: could not create graphics queue");
+            DkCmdBufMaker captureMaker;
+            dkCmdBufMakerDefaults(&captureMaker, m_store->device);
+            m_blendCapture = dkCmdBufCreate(&captureMaker);
+            if (!m_blendCapture)
+                throw std::runtime_error("deko3d: could not create blend command buffer");
 
             for (uint32_t i = imageCount; i > 0; --i) m_store->imageSlots.push_back(i - 1);
             for (uint32_t i = samplerCount; i > 0; --i) m_store->samplerSlots.push_back(i - 1);
@@ -504,11 +510,30 @@ namespace
             p.blendEnabled = desc.blend.enable;
             dkColorWriteStateDefaults(&p.mask);
             dkColorWriteStateSetMask(&p.mask, 0, desc.blend.writeMask);
-            dkBlendStateDefaults(&p.blend);
             const auto &b = desc.blend;
-            dkBlendStateSetOps(&p.blend, blendOps[unsigned(b.colorOp)], blendOps[unsigned(b.alphaOp)]);
-            dkBlendStateSetFactors(&p.blend, blendFactors[unsigned(b.srcColor)], blendFactors[unsigned(b.dstColor)],
-                                   blendFactors[unsigned(b.srcAlpha)], blendFactors[unsigned(b.dstAlpha)]);
+            if (b.enable)
+            {
+                DkBlendState blend;
+                dkBlendStateDefaults(&blend);
+                dkBlendStateSetOps(&blend, blendOps[unsigned(b.colorOp)], blendOps[unsigned(b.alphaOp)]);
+                dkBlendStateSetFactors(&blend, blendFactors[unsigned(b.srcColor)], blendFactors[unsigned(b.dstColor)],
+                                       blendFactors[unsigned(b.srcAlpha)], blendFactors[unsigned(b.dstAlpha)]);
+                dkCmdBufBeginCaptureCmds(m_blendCapture, p.blend.data(), p.blend.size());
+                dkCmdBufBindBlendStates(m_blendCapture, 0, &blend, 1);
+                if (dkCmdBufEndCaptureCmds(m_blendCapture) != p.blend.size())
+                    throw std::runtime_error("deko3d: unexpected blend command size");
+                if (b.dstColor != b.dstAlpha)
+                {
+                    // deko3d 0.5.0 writes dstColorBlendFactor to FuncAlphaDst too. Capture the correct final word.
+                    std::array<uint32_t, 7> alpha{};
+                    blend.dstColorBlendFactor = blend.dstAlphaBlendFactor;
+                    dkCmdBufBeginCaptureCmds(m_blendCapture, alpha.data(), alpha.size());
+                    dkCmdBufBindBlendStates(m_blendCapture, 0, &blend, 1);
+                    if (dkCmdBufEndCaptureCmds(m_blendCapture) != alpha.size() || alpha[0] != p.blend[0] || alpha[3] != alpha[6])
+                        throw std::runtime_error("deko3d: unexpected alpha blend command");
+                    p.blend.back() = alpha.back();
+                }
+            }
             dkDepthStencilStateDefaults(&p.depth);
             p.depth.depthTestEnable = desc.depth.test || desc.depth.write;
             p.depth.depthWriteEnable = desc.depth.write;
@@ -557,6 +582,8 @@ namespace
             DkMultisampleState ms;
             dkMultisampleStateDefaults(&ms);
             ms.mode = ms.rasterizerMode = sampleMode(size->desc().samples);
+            if (size->desc().samples > 1)
+                dkMultisampleStateSetLocations(&ms, nullptr, 0);
             dkCmdBufBindMultisampleState(commands(), &ms);
             const uint32_t w = window ? m_width : size->desc().width;
             const uint32_t h = window ? m_height : size->desc().height;
@@ -620,8 +647,8 @@ namespace
                 dkCmdBufBindColorState(cmd, &p.color);
             if (!previous || p.mask.masks != previous->mask.masks)
                 dkCmdBufBindColorWriteState(cmd, &p.mask);
-            if (p.blendEnabled)
-                dkCmdBufBindBlendStates(cmd, 0, &p.blend, 1);
+            if (p.blendEnabled && (!previous || !previous->blendEnabled || p.blend != previous->blend))
+                dkCmdBufReplayCmds(cmd, p.blend.data(), p.blend.size());
             dkCmdBufBindDepthStencilState(cmd, &p.depth);
             dkCmdBufBindVtxAttribState(cmd, p.attributes.data(), p.attributes.size());
             dkCmdBufBindVtxBufferState(cmd, &p.vertex, p.attributes.empty() ? 0 : 1);
@@ -994,6 +1021,7 @@ namespace
 
         std::shared_ptr<Store> m_store = std::make_shared<Store>();
         DkQueue m_queue = nullptr;
+        DkCmdBuf m_blendCapture = nullptr;
         DkSwapchain m_swap = nullptr;
         std::array<Frame, 3> m_frames{};
         std::array<std::unique_ptr<Image>, 3> m_back;
