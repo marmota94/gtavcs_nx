@@ -340,7 +340,8 @@ def assess(evidence, task):
     rows = m10.rows(bare / "perf.csv")
     times = [float(row["t_s"]) for row in rows]
     window = [row for row, t in zip(rows, times) if START <= t <= END]
-    if not times or times[0] > START or times[-1] < END or not window or any(a >= b for a, b in zip(times, times[1:])):
+    # perf.csv rounds timestamps to 0.1 ms. Consecutive rows can have the same timestamp.
+    if not times or times[0] > START or times[-1] < END or not window or any(a > b for a, b in zip(times, times[1:])):
         reasons.append("incomplete frame window")
     else:
         frames = [float(row["frame_ms"]) for row in window]
@@ -359,7 +360,7 @@ def assess(evidence, task):
     presents = m10.rows(bare / "presents.csv")
     present_times = [float(row["t_s"]) for row in presents]
     if present_times and present_times[0] <= START <= END <= present_times[-1] and all(
-        a < b for a, b in zip(present_times, present_times[1:])
+        a <= b for a, b in zip(present_times, present_times[1:])
     ):
         updated = [t for row, t in zip(presents, present_times) if int(row["gs_frames_taken"]) and START <= t <= END]
         if len(updated) >= 2:

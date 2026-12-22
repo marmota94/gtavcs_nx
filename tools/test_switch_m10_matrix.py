@@ -80,7 +80,8 @@ class HandheldMatrixTests(unittest.TestCase):
                 capture = evidence / label
                 capture.mkdir()
                 (capture / "perf.csv").write_text("t_s,frame_ms,game_ms,render_ms,host_ms,underruns\n"
-                                                 "89.98,40,38,4,18,0\n90.02,40,38,4,18,0\n160.01,40,38,4,18,0\n")
+                                                 "89.98,40,38,4,18,0\n89.98,0.01,0,0,0,0\n"
+                                                 "90.02,40,38,4,18,0\n160.01,40,38,4,18,0\n")
             (evidence / "runs.json").write_text(json.dumps(tasks))
             with contextlib.redirect_stdout(io.StringIO()):
                 reports = matrix.compare(evidence)

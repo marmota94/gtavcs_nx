@@ -194,11 +194,13 @@ namespace
 
     struct GraphicsState
     {
+        static constexpr uint32_t blendWords = 7;
         const DkShader *shaders[2]{};
         DkRasterizerState raster{};
         DkColorState color{};
         DkColorWriteState mask{};
-        std::array<uint32_t, 7> blend{};
+        // The command writer requires a spare word even when capturing a fixed-size command.
+        std::array<uint32_t, blendWords + 1> blend{};
         DkDepthStencilState depth{};
         DkVtxBufferState vertex{};
         std::vector<DkVtxAttribState> attributes;
@@ -520,18 +522,18 @@ namespace
                                        blendFactors[unsigned(b.srcAlpha)], blendFactors[unsigned(b.dstAlpha)]);
                 dkCmdBufBeginCaptureCmds(m_blendCapture, p.blend.data(), p.blend.size());
                 dkCmdBufBindBlendStates(m_blendCapture, 0, &blend, 1);
-                if (dkCmdBufEndCaptureCmds(m_blendCapture) != p.blend.size())
+                if (dkCmdBufEndCaptureCmds(m_blendCapture) != GraphicsState::blendWords)
                     throw std::runtime_error("deko3d: unexpected blend command size");
                 if (b.dstColor != b.dstAlpha)
                 {
                     // deko3d 0.5.0 writes dstColorBlendFactor to FuncAlphaDst too. Capture the correct final word.
-                    std::array<uint32_t, 7> alpha{};
+                    std::array<uint32_t, GraphicsState::blendWords + 1> alpha{};
                     blend.dstColorBlendFactor = blend.dstAlphaBlendFactor;
                     dkCmdBufBeginCaptureCmds(m_blendCapture, alpha.data(), alpha.size());
                     dkCmdBufBindBlendStates(m_blendCapture, 0, &blend, 1);
-                    if (dkCmdBufEndCaptureCmds(m_blendCapture) != alpha.size() || alpha[0] != p.blend[0] || alpha[3] != alpha[6])
+                    if (dkCmdBufEndCaptureCmds(m_blendCapture) != GraphicsState::blendWords || alpha[0] != p.blend[0] || alpha[3] != alpha[6])
                         throw std::runtime_error("deko3d: unexpected alpha blend command");
-                    p.blend.back() = alpha.back();
+                    p.blend[6] = alpha[6];
                 }
             }
             dkDepthStencilStateDefaults(&p.depth);
@@ -648,7 +650,7 @@ namespace
             if (!previous || p.mask.masks != previous->mask.masks)
                 dkCmdBufBindColorWriteState(cmd, &p.mask);
             if (p.blendEnabled && (!previous || !previous->blendEnabled || p.blend != previous->blend))
-                dkCmdBufReplayCmds(cmd, p.blend.data(), p.blend.size());
+                dkCmdBufReplayCmds(cmd, p.blend.data(), GraphicsState::blendWords);
             dkCmdBufBindDepthStencilState(cmd, &p.depth);
             dkCmdBufBindVtxAttribState(cmd, p.attributes.data(), p.attributes.size());
             dkCmdBufBindVtxBufferState(cmd, &p.vertex, p.attributes.empty() ? 0 : 1);
