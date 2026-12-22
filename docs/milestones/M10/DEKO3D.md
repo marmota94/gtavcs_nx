@@ -2,7 +2,7 @@
 
 `VCS_RHI=deko3d` selects the Switch-native experimental renderer. It uses the existing GS and UI shader variants, compiled to DKSH with the pinned UAM. The RHI owns a single swapchain on the default libnx window. SDL handles controllers, events and audio. Dear ImGui uses the controller snapshot and HID touch. The deko3d path leaves SDL video uninitialized because the pinned Switch SDL driver requires EGL to create any window. Image and buffer storage is suballocated, dynamic uploads use reusable memory, and GPU fences protect memory reused across frames. OpenGL is the default.
 
-The local `build/evidence/M10/handheld-bundle-30fps/` contains three NROs and a checksum manifest.
+The local `build/evidence/M10/handheld-bundle-30fps-r3/` contains three NROs and a checksum manifest.
 
 | File | Use |
 | --- | --- |
@@ -20,7 +20,7 @@ From the repo, set `NX_HOST` to the console's LAN address and run:
 
 ```bash
 NX_HOST=192.168.1.107 python3 tools/switch_m10_matrix.py run \
-  build/evidence/M10/handheld-bundle-30fps build/evidence/M10/handheld-run-01
+  build/evidence/M10/handheld-bundle-30fps-r3 build/evidence/M10/handheld-run-01
 ```
 
 The default batch runs the public test followed by 32 game launches. Allow at least 96 minutes of gameplay plus launch and transfer time. Keep the controls idle. Each launch uses a copy of the same seed and city route in a fresh test profile. The rig primes the exterior, spawns the car, starts cruise control, takes screenshots in the rendered runs and exits. It uses separate NRO paths on the SD card and restores the previous `nxrun.cfg`. If FTP drops before restoration, the evidence directory contains `original-nxrun.cfg` when the SD card had one. The game continues to write its normal `gtavcs.log` file, which the launcher collects after each run.
@@ -47,4 +47,10 @@ python3 tools/switch_m10_matrix.py compare build/evidence/M10/handheld-run-01
 
 ## Build and verification
 
-The Switch cross-build uses the pinned deko3d 0.5.0 and UAM 1.1.0 packages. Use `python3 tools/build_game.py --jobs 1` for a fresh private candidate and `python3 tools/switch_m10_matrix.py prepare <new-directory>` to restage it against the archived OpenGL control and Vulkan reference. The runner has offline tests for launch ordering, stock clock filtering and ranking. Switch conformance, gameplay timing and panel output are pending hardware.
+The Switch cross-build uses the pinned deko3d 0.5.0 and UAM 1.1.0 packages. Use `python3 tools/build_game.py --jobs 1` for a fresh private candidate and `python3 tools/switch_m10_matrix.py prepare <new-directory>` to restage it against the archived OpenGL control and Vulkan reference. The runner has offline tests for launch ordering, stock clock filtering and ranking.
+
+## First handheld session, 2026-12-21
+
+The first conformance launch read back 127 images and exposed destination-alpha blend and MSAA differences. The pinned SDK wrote the RGB destination blend factor to the alpha register as well. The first fix also exposed the command writer's need for a spare word during blend command capture. With both fixes and explicit MSAA sample locations, `37e1002` passed **127/127 comparisons** against host Vulkan, with **101 byte-identical**, zero failed self-checks, and **120 swapchain presents**. The public NRO hash starts `e40af06d`.
+
+The matching private NRO (`c863bd08`) ran the first OpenGL wide 1× case at stock handheld clocks with 1280×720 output. It measured 10.43 game frames/s, 65.93 ms median, and 332.99 ms p95. The game thread reached 43.13 ms p95. There were no audio underruns in the measured window. The first deko3d gameplay launch returned to Sphaira, after which the FTP server reported SD I/O errors on the game directory and `/config/sys-clk`. The deko3d game log, captures and frame timings could not be read, so the results do not establish which renderer is faster. The runner's conformance parser was corrected to use the final summary line. Raw captures are under the ignored `build/evidence/M10/handheld-2026-12-21-r3/`.
