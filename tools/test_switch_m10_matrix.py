@@ -3,6 +3,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -10,6 +11,117 @@ import switch_m10_matrix as matrix
 
 
 class HandheldMatrixTests(unittest.TestCase):
+    def test_probe_pair_differs_only_by_sampler_and_preserves_both_effect_axes(self):
+        off = matrix.config("p", "null", "360p", "null-control").splitlines()
+        on = matrix.config("p", "null", "360p", "null-sample").splitlines()
+        self.assertEqual(off, [line for line in on if not line.startswith("env VCS_NX_SAMPLE_")])
+        self.assertIn("env VCS_NX_SAMPLE_THREAD=4,6", on)
+        self.assertIn("env VCS_NX_SAMPLE_OUT=userdata/tests/p/samples.txt", on)
+        self.assertIn("env PS2X_RENDER_THREAD_LOG=1", off)
+        for effect in ("bc", "b", "c", "0"):
+            cfg = matrix.config("p", "deko3d", "360p", effect)
+            self.assertIn(f"env PS2X_HW_POSTFX={effect}\n", cfg)
+            self.assertIn("at 163 cruise start userdata/tests/p/city.txt 0 loop from 2200", cfg)
+            self.assertIn("at 175 screenshot userdata/tests/p/scene.png", cfg)
+            self.assertNotIn("HW_DUMP", cfg)
+        trace = matrix.config("p", "deko3d", "360p", "bc", 4000)
+        self.assertIn("env PS2X_HW_DUMP=4000\n", trace)
+        self.assertIn("env PS2X_HW_DUMP_STEPS=1", trace)
+
+    def test_unreadable_sd_and_changed_config_never_overwrite_original(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(matrix.m10.m04, "connect"), \
+                patch.object(matrix.m10.m04, "listing", return_value=None), patch.object(matrix.m10.m04, "put") as put:
+            session = SimpleNamespace(evidence=Path(tmp))
+            backup = Path(tmp) / "original-nxrun.cfg"
+            backup.write_bytes(b"original")
+            launch = Path(tmp) / "probe.cfg"
+            launch.write_bytes(b"probe")
+            with self.assertRaises(OSError):
+                matrix.restore_config(session, launch)
+            with patch.object(matrix, "current_config", return_value=b"changed"), self.assertRaises(ValueError):
+                matrix.restore_config(session, launch)
+            put.assert_not_called()
+            self.assertEqual(backup.read_bytes(), b"original")
+
+    def test_sd_failure_stops_matrix_and_retains_failed_launch(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack() as stack:
+            root = Path(tmp)
+            evidence = root / "results"
+            (root / "city.txt").write_bytes(b"route")
+            hashes = {}
+            for name in ("matrix-game.nro", "control-gl.nro", "deko3d-rhi.nro"):
+                (root / name).write_bytes(b"test")
+                hashes[name] = matrix.digest(root / name)
+            (root / "plan.json").write_text(json.dumps(dict(variants=matrix.VARIANTS, window_seconds=[90, 160],
+                route_sha256=matrix.digest(root / "city.txt"), nro_sha256=hashes)))
+            stack.enter_context(patch.object(matrix.m10.m04, "Session", return_value=SimpleNamespace(
+                evidence=evidence, say=lambda _: None)))
+            evidence.mkdir()
+            for owner, method, result in [(matrix.m10.m04, "preflight", True), (matrix, "get_seed", {}),
+                    (matrix, "current_config", b"original"), (matrix, "stage_seed", None),
+                    (matrix, "run_conformance", True), (matrix.m10, "wait_ftp", True), (matrix.m10.m04, "put", None)]:
+                stack.enter_context(patch.object(owner, method, return_value=result))
+            stack.enter_context(patch.object(matrix, "clock_capture", side_effect=[b"before", None]))
+            game = stack.enter_context(patch.object(matrix.m10.m06, "game", side_effect=OSError("SD failed")))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertFalse(matrix.run(root, evidence, "seed", 2))
+            game.assert_called_once()
+            self.assertFalse(json.loads((evidence / "runs.json").read_text())[0]["launch_ok"])
+            self.assertEqual((evidence / "original-nxrun.cfg").read_bytes(), b"original")
+            with self.assertRaises(ValueError):
+                matrix.run(root, evidence, "seed", 2)
+
+    def test_recovery_checks_identity_and_collects_only_missing_files_without_launch(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack() as stack:
+            root = Path(tmp)
+            label = "null-360p-r1"
+            task = dict(backend="null", label=label, variant="360p", round=1, rhi_ok=True, launch_ok=False)
+            (root / "runs.json").write_text(json.dumps([task]))
+            (root / "session-plan.json").write_text(json.dumps(
+                {"original_config": None, "nro_sha256": {"matrix-game.nro": "expected"}}))
+            (root / f"{label}.cfg").write_text("profile p\n")
+            (root / f"{label}-gtavcs.log").write_text('profile="p"\n[shutdown] core, context, window and SDL closed\n')
+            (root / f"{label}-results.txt").write_text('profile="p"\n')
+            (root / f"{label}-before-clocks.csv").write_bytes(b"clock")
+            (root / f"crash-before-{label}.txt").write_text("old\n")
+            nx = matrix.m10.m04
+            for owner, method, result in [(nx, "Session", SimpleNamespace(evidence=root)), (matrix, "current_config", None),
+                    (matrix, "clock_capture", b"clock"), (matrix, "stock_samples", "stock"), (nx, "crash_list", {"old"}),
+                    (matrix, "assess", {"reasons": ""}), (matrix.m10, "route", True),
+                    (matrix.m10, "cadence", True), (matrix, "compare", [])]:
+                stack.enter_context(patch.object(owner, method, return_value=result))
+            launch = stack.enter_context(patch.object(nx, "nxlink"))
+            fetch = stack.enter_context(patch.object(nx, "fetch", return_value=b"perf"))
+            stack.enter_context(patch.object(nx, "remote_sha256", side_effect=["different", "expected"]))
+            with self.assertRaises(ValueError):
+                matrix.recover(root)
+            fetch.assert_not_called()
+            matrix.recover(root)
+            fetch.assert_called_once()
+            self.assertEqual(fetch.call_args.args[-1], root / label / "perf.csv")
+            launch.assert_not_called()
+            self.assertTrue(json.loads((root / "runs.json").read_text())[0]["launch_ok"])
+
+    def test_null_probe_checks_thread_order_and_sample_integrity(self):
+        markers = ["[render-worker] on:", "[render-worker] GS stage on:", "[threads] created t3:",
+                   "[core] desktop watchdog", "[threads] created t4:", "[resources] running",
+                   "[threads] created t5:", "[threads] created t6:", "[nxrun] wall", "[threads] created t7:"]
+        log = "\n".join(markers + ["[core] env PS2X_HW_FRAME=640x360", "[core] env PS2X_HW_SCALE=0",
+                                   "[core] env VCS_FPS=60", "post waits 0; GS stage drains 0"])
+        with self.assertRaises(ValueError):
+            matrix.check_workers(log.replace("t6:", "t8:"))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "null-sample"
+            folder.mkdir()
+            task = dict(backend="null", label=folder.name, probe=folder.name)
+            samples = folder / "samples.txt"
+            header = "# threads 2 hz 500 from 95 to 155 samples 40 failed 0 dropped 0 anchor abc\n"
+            samples.write_text(header + "20 a b t4\n20 c d t6\n")
+            matrix.check_probe(Path(tmp), task, log, "operation_mode=handheld")
+            samples.write_text(header + "20 a b t4\n")
+            with self.assertRaises(ValueError):
+                matrix.check_probe(Path(tmp), task, log, "operation_mode=handheld")
+
     def test_rounds_pair_the_same_workload_and_reverse_backend_order(self):
         tasks = matrix.tasks_for(2)
         self.assertEqual(len(tasks), 32)
@@ -38,6 +150,8 @@ class HandheldMatrixTests(unittest.TestCase):
         self.assertEqual(matrix.stock_samples(before, after, capture), "stock")
         self.assertEqual(matrix.stock_samples(before, after.replace(b"1025000000", b"1785000000"), capture), "mixed/nonstock")
         self.assertEqual(matrix.stock_samples(before, after, ""), "unverified")
+        gap = b"".join(line for line in after.splitlines(keepends=True) if not line.startswith(b"1120000,"))
+        self.assertEqual(matrix.stock_samples(before, gap, capture), "unverified")
 
     def test_ranking_requires_repeatability_and_reports_partial_runs(self):
         with tempfile.TemporaryDirectory() as tmp:

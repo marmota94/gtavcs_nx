@@ -4,10 +4,24 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from switch_m10_session import cadence, check, route
+from switch_m10_session import cadence, check, profile, route
 
 
 class RouteReportTests(unittest.TestCase):
+    def test_sampler_separates_waits_and_allocator_samples_from_game_code(self):
+        with TemporaryDirectory() as directory:
+            evidence = Path(directory)
+            (evidence / "busy").mkdir()
+            (evidence / "busy/samples.txt").write_text(
+                "# anchor 1000\n1 1010 1010 t4\n2 1020 1010 t4\n3 1030 1010 t4\n4 1040 1010 t4\n")
+            symbols = [(i * 16, 16, n) for i, n in enumerate(
+                ["gtavcs_sampler_start", "svcWaitProcessWideKeyAtomic", "_free_r", "svcArbitrateLock", "FUN_123"])]
+            with patch("switch_m10_session.elf_symbols", return_value=symbols), patch("builtins.print"):
+                profile(SimpleNamespace(evidence=evidence), "busy", None, 5)
+            report = (evidence / "busy-profile.txt").read_text()
+            for line in ("10.0%  wait / sleep", "20.0%  allocator", "30.0%  mutex / arbitration", "40.0%  generated game code"):
+                self.assertIn(line, report)
+
     def test_cadence_rejects_guest_stall_even_with_audio(self):
         with TemporaryDirectory() as directory:
             evidence = Path(directory)
@@ -39,6 +53,8 @@ class RouteReportTests(unittest.TestCase):
             (evidence / "crash-before-busy.txt").write_text("older\n")
             (evidence / "crash-after-busy.txt").write_text("older\nnew\n")
             (evidence / "busy-gtavcs.log").write_text(
+                "[render-worker] 256 items/s, 22.0 frames/s, post waits 2 (7.1 ms/s); fences (waited): "
+                "read 3 (2), fence wait 12.0 ms/s; GS stage drains 4 (3 waited, 10.0 ms/s)\n"
                 "[stream] 2 reads, 1.0 MB, 2.5 ms reading (last 5 s)\n"
                 "[stream] 3 reads, 0.5 MB, 1.5 ms reading (last 5 s)\n"
                 "[rsl-world] memory: recordings hold 12.0 MB (limit 128 MB); dropped 42\n"
@@ -53,6 +69,7 @@ class RouteReportTests(unittest.TestCase):
             self.assertIn("audio underruns in the window: 3", text)
             self.assertIn("new crash reports: 1", text)
             self.assertIn("5 reads, 1.5 MiB, 4.0 ms reader time", text)
+            self.assertIn("worker GS drain waits (1 whole-run intervals): median 10.0, peak 10.0 ms/s", text)
             self.assertIn("RSL cache (last of 1 reports): recordings hold 12.0 MB", text)
             self.assertIn("max sampled queue 4, last counters 9 deferred / 7 draws skipped", text)
             self.assertFalse(route(session, "busy", 90, 390))

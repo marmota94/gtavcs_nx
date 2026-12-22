@@ -15,6 +15,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import statistics
+import subprocess
 import sys
 import zlib
 from datetime import datetime, timezone
@@ -28,6 +29,7 @@ ROUTE = ROOT / "upstream/tools/routes/city.txt"
 MEST = ROOT / "build/evidence/M10"
 START, END = 90, 160
 BUDGET = 1000.0 / 30
+PROBES = ("null-control", "null-sample", "bc", "c", "b", "0", "gl")
 VARIANTS = {
     "wide": {},
     "narrow": {"PS2X_HW_WIDE_SCALE": "0"},
@@ -49,16 +51,32 @@ def digest(path):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
-def config(profile, backend, variant):
+def config(profile, backend, variant, probe=None, dump_frame=None):
     overrides = {"VCS_RHI": backend, **VARIANTS[variant]}
     if backend != "null":
         overrides["VCS_NX_PRESENT_STATS"] = "1"
+    if probe and backend == "null":
+        overrides.update(PS2X_RENDER_THREAD_LOG="1", PS2X_WAIT_LOG="33")
+        if probe == "null-sample":
+            overrides.update(VCS_NX_SAMPLE_THREAD="4,6", VCS_NX_SAMPLE_HZ="500",
+                             VCS_NX_SAMPLE_FROM="95", VCS_NX_SAMPLE_TO="155",
+                             VCS_NX_SAMPLE_OUT=f"userdata/tests/{profile}/samples.txt")
+    elif probe:
+        overrides["PS2X_HW_POSTFX"] = "bc" if probe == "gl" else probe
+        if dump_frame:
+            overrides.update(PS2X_HW_DUMP=str(dump_frame), PS2X_HW_DUMP_STEPS="1")
     base = BASE.read_text().replace("m10-seeded-route", profile).replace(
         "userdata/m06-city.txt", f"userdata/tests/{profile}/city.txt")
     lines = [line for line in base.splitlines()
              if not line.startswith("env PS2X_GL_SPIKE_MS=")
              and not (backend == "null" and " screenshot " in line)
              and not (line.startswith("env ") and line.split(" ", 1)[1].split("=", 1)[0] in overrides)]
+    if probe:
+        lines.extend(["at 90 cruise status", "at 160 cruise status"])
+        if backend != "null":
+            # After timing, hold the same westbound straight for the effect comparison.
+            lines.extend([f"at 163 cruise start userdata/tests/{profile}/city.txt 0 loop from 2200",
+                          "at 175 cruise status", f"at 175 screenshot userdata/tests/{profile}/scene.png"])
     return "\n".join([lines[0], *[f"env {key}={value}" for key, value in overrides.items()], *lines[1:]]) + "\n"
 
 
@@ -179,7 +197,8 @@ def stock_samples(before, after, capture):
         epoch = int(origin[1])
         samples = [row for row in csv.DictReader([lines[0], *appended])
                    if START * 1000 <= int(row["timestamp"]) - epoch <= END * 1000]
-        if len(samples) < 5:
+        offsets = [START * 1000, *(int(row["timestamp"]) - epoch for row in samples), END * 1000]
+        if len(samples) < 5 or any(not 0 <= b - a <= 15000 for a, b in zip(offsets, offsets[1:])):
             return "unverified"
         stock = (1020000000, 307200000, 1600000000)
         for row in samples:
@@ -193,50 +212,143 @@ def stock_samples(before, after, capture):
     return "stock"
 
 
-def run(bundle, evidence, seed_profile, rounds):
+def check_workers(log):
+    # The wrapped pthread creation order in the null build. The sampler uses libnx threadCreate directly.
+    order = ("[render-worker] on:", "[render-worker] GS stage on:", "[threads] created t3:",
+             "[core] desktop watchdog", "[threads] created t4:", "[resources] running",
+             "[threads] created t5:", "[threads] created t6:", "[nxrun] wall", "[threads] created t7:")
+    pos = 0
+    for marker in order:
+        pos = log.find(marker, pos)
+        if pos < 0:
+            raise ValueError(f"null thread order changed at {marker}, verify game and GS IDs before sampling")
+
+
+def check_reuse(bundle, plan, previous, probe):
+    prior = json.loads((previous / "session-plan.json").read_text())
+    if prior["nro_sha256"] != plan["nro_sha256"]:
+        raise ValueError("previous capture uses different NROs")
+    if prior.get("route_sha256", digest(ROUTE)) != plan["route_sha256"]:
+        raise ValueError("previous route differs")
+    if probe == "null-sample":
+        label = "null-control"
+        tasks = json.loads((previous / "runs.json").read_text())
+        if len(tasks) != 1 or tasks[0].get("probe") != label or tasks[0]["label"] != label or assess(previous, tasks[0])["reasons"]:
+            raise ValueError("sampling needs a clean matching null-control capture")
+        cfg = (previous / f"{label}.cfg").read_text()
+        if cfg != config(m10.m04.profile_of(cfg), "null", "360p", label):
+            raise ValueError("unexpected null control settings")
+    elif probe not in ("null-control", "gl"):
+        capture = previous / "deko3d-conformance"
+        transcript = (previous / "transcript.txt").read_text()
+        sha = plan["nro_sha256"]["deko3d-rhi.nro"]
+        if (f"deko3d-conformance: rhi tests nro sha256={sha}" not in transcript
+                or not re.search(r"deko3d-conformance: summary=.*sd_matches_local=True new_crashes=\[\]", transcript)
+                or "swapchain/present\tPASS\t120 presents" not in (capture / "checks.tsv").read_text().splitlines()):
+            raise ValueError("missing matching deko3d conformance proof")
+        result = subprocess.run([sys.executable, ROOT / "tools/rhi_compare.py", bundle / "vulkan-reference", capture],
+                                capture_output=True, text=True)
+        if result.returncode or not result.stdout.startswith("127 images,"):
+            raise ValueError("saved deko3d readbacks failed Vulkan comparison")
+
+
+def current_config():
+    remote = f"{m10.m04.GAME}/userdata/nxrun.cfg"
+    with m10.m04.connect() as ftp:
+        listing = m10.m04.listing(ftp, f"{m10.m04.GAME}/userdata")
+        if listing is None:
+            raise OSError("SD unreadable, keep the configuration backup and recover before relaunch")
+        current = None
+        if "nxrun.cfg" in m10.m04.names(listing):
+            saved = io.BytesIO()
+            ftp.retrbinary(f"RETR {remote}", saved.write)
+            current = saved.getvalue()
+    return current
+
+
+def restore_config(session, launch):
+    remote = f"{m10.m04.GAME}/userdata/nxrun.cfg"
+    current = current_config()
+    backup = session.evidence / "original-nxrun.cfg"
+    original = backup.read_bytes() if backup.exists() else None
+    if current == original:
+        return
+    if current is not None and current != launch.read_bytes():
+        raise ValueError("nxrun.cfg changed independently, preserving both copies")
+    if original is None:
+        with m10.m04.connect() as ftp:
+            ftp.delete(remote)
+    else:
+        m10.m04.put(session, original, remote)
+        if m10.m04.remote_sha256(remote) != digest(backup):
+            raise OSError("nxrun.cfg restoration mismatch")
+
+
+def read_dumps(session, label):
+    log = (session.evidence / f"{label}-gtavcs.log").read_text(errors="replace")
+    names = re.findall(r"^\[gs-hw\] dumped (hw_\w+\.ppm) ", log, re.M)
+    for name in names:
+        target = session.evidence / label / name
+        if not target.exists() and not m10.m04.fetch(session, f"{m10.m04.GAME}/{name}", target):
+            raise OSError(f"missing {name}, recover before relaunch")
+    if "hw_display.ppm" not in names:
+        raise ValueError("GS frame dump incomplete, check frame index and readback")
+
+
+def run(bundle, evidence, seed_profile, rounds, probe=None, previous=None, dump_frame=None):
     plan = json.loads((bundle / "plan.json").read_text())
     if plan["variants"] != VARIANTS or plan["window_seconds"] != [START, END]:
         raise ValueError("bundle does not match this runner")
+    if set(plan["nro_sha256"]) != {"matrix-game.nro", "control-gl.nro", "deko3d-rhi.nro"}:
+        raise ValueError("incomplete bundle checksums")
     for name, expected in plan["nro_sha256"].items():
         if digest(bundle / name) != expected:
             raise ValueError(f"checksum changed: {name}")
-    if (evidence / "runs.json").exists():
+    if any((evidence / name).exists() for name in ("runs.json", "session-plan.json", "original-nxrun.cfg")):
         raise ValueError("use a fresh evidence directory to preserve earlier captures")
+    if probe:
+        check_reuse(bundle, plan, previous, probe)
     session = m10.m04.Session(evidence)
     if not m10.m04.preflight(session):
         return False
     files = get_seed(seed_profile)
     seed = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())}
+    if probe and seed != json.loads((previous / "seed-hashes.json").read_text()):
+        raise ValueError("post-Soldier test card differs from previous capture")
     evidence.joinpath("seed-hashes.json").write_text(json.dumps(seed, indent=2) + "\n")
     route = (bundle / "city.txt").read_bytes()
     if hashlib.sha256(route).hexdigest() != plan["route_sha256"]:
         raise ValueError("the city route changed since the bundle was prepared")
     session_id = datetime.now(timezone.utc).strftime("%y%m%d%H%M%S")
-    repo_config = f"{m10.m04.GAME}/userdata/nxrun.cfg"
-    with m10.m04.connect() as ftp:
-        current = m10.m04.names(m10.m04.listing(ftp, f"{m10.m04.GAME}/userdata"))
-        if "nxrun.cfg" not in current:
-            original = None
-        else:
-            saved = io.BytesIO()
-            ftp.retrbinary(f"RETR {repo_config}", saved.write)
-            original = saved.getvalue()
+    if dump_frame and re.search(r"/hw_\w+\.ppm\t", (evidence / "sd-tree-preflight.txt").read_text(), re.I):
+        raise ValueError("preserve and move previous hw_*.ppm files out of gamefolder first")
+    original = current_config()
     old_nro = os.environ.get("NX_NRO")
     old_local = m10.m04.NRO_LOCAL
     old_sd = m10.m04.NRO_SD
     old_shots = m10.m06.SHOTS
     results = []
-    tasks = tasks_for(rounds)
-    (evidence / "session-plan.json").write_text(json.dumps({"rounds": rounds, "nro_sha256": plan["nro_sha256"],
-                                                             "launches": len(tasks)}, indent=2) + "\n")
+    active = None
+    if probe:
+        backend = "null" if probe.startswith("null-") else "opengl" if probe == "gl" else "deko3d"
+        tasks = [(probe, backend, "360p", 1)]
+    else:
+        tasks = tasks_for(rounds)
+    (evidence / "session-plan.json").write_text(json.dumps({
+        "rounds": 1 if probe else rounds, "nro_sha256": plan["nro_sha256"], "route_sha256": plan["route_sha256"],
+        "launches": len(tasks), "probe": probe, "reuse": str(previous) if previous else None,
+        "original_config": hashlib.sha256(original).hexdigest() if original is not None else None,
+    }, indent=2) + "\n")
     if original is not None:
         (evidence / "original-nxrun.cfg").write_bytes(original)
     try:
         try:
-            conformance = run_conformance(session, bundle)
+            conformance = True if probe else run_conformance(session, bundle)
         except (OSError, *ftplib.all_errors) as error:
             session.say(f"deko3d conformance readback failed: {error}")
             conformance = False
+        if not conformance:
+            return False
         m10.m04.NRO_SD = m10.m04.SD + "/gtavcs-m10-matrix.nro"
         m10.m06.SHOTS = evidence / "screenshots"
         for label, backend, variant, repeat in tasks:
@@ -247,11 +359,15 @@ def run(bundle, evidence, seed_profile, rounds):
             if not SAFE_PROFILE.fullmatch(profile):
                 raise ValueError(f"invalid generated profile {profile}")
             launch = evidence / f"{label}.cfg"
-            launch.write_text(config(profile, backend, variant))
+            launch.write_text(config(profile, backend, variant, probe, dump_frame))
+            before = clock_capture(session, f"{label}-before")
+            if not before:
+                session.say("No readable clock log. Pausing before launch.")
+                break
             stage_seed(profile, files)
             m10.m04.put(session, route, f"{m10.m04.GAME}/userdata/tests/{profile}/city.txt")
             os.environ["NX_NRO"] = str(bundle / ("matrix-game.nro" if repeat else "control-gl.nro"))
-            before = clock_capture(session, f"{label}-before")
+            active = launch
             try:
                 ok = m10.m06.game(session, launch, label, None, True)
             except (OSError, *ftplib.all_errors) as error:
@@ -263,13 +379,25 @@ def run(bundle, evidence, seed_profile, rounds):
             results.append({"label": label, "backend": backend, "variant": variant, "round": repeat,
                             "launch_ok": ok, "clock": stock_samples(before, after, capture),
                             "rhi_ok": conformance if backend == "deko3d" else True})
+            if probe:
+                results[-1]["probe"] = probe
             pending = evidence / "runs.tmp"
             pending.write_text(json.dumps(results, indent=2) + "\n")
             pending.replace(evidence / "runs.json")
+            if dump_frame and ok:
+                read_dumps(session, label)
             try:
-                m10.route(session, label, START, END)
-            except (OSError, KeyError, ValueError) as error:
+                if not ok or not after or not m10.route(session, label, START, END):
+                    session.say("Incomplete capture. Recover it before another launch.")
+                    break
+                if probe:
+                    m10.cadence(session, label, START, END)
+                if len(results) < len(tasks) and assess(evidence, results[-1])["reasons"]:
+                    session.say("Capture rejected. Inspect the report before another launch.")
+                    break
+            except (OSError, KeyError, ValueError, zlib.error) as error:
                 session.say(f"{label}: could not summarize telemetry ({error})")
+                break
     finally:
         m10.m04.NRO_LOCAL = old_local
         m10.m04.NRO_SD = old_sd
@@ -278,13 +406,126 @@ def run(bundle, evidence, seed_profile, rounds):
             os.environ.pop("NX_NRO", None)
         else:
             os.environ["NX_NRO"] = old_nro
-        if original is not None:
-            try:
-                m10.m04.put(session, original, repo_config)
-            except (OSError, *ftplib.all_errors):
-                session.say("FTP was unavailable. The original nxrun.cfg is backed up in the evidence directory.")
+        if active is not None:
+            restore_config(session, active)
     reports = compare(evidence) if results else []
-    return len(reports) == len(tasks) and all(not row["reasons"] for row in reports if row["round"])
+    return len(reports) == len(tasks) and all(not row["reasons"] for row in reports)
+
+
+def recover(evidence):
+    """Collect the interrupted launch without sending an NRO or overwriting a saved capture."""
+    plan = json.loads((evidence / "session-plan.json").read_text())
+    tasks = json.loads((evidence / "runs.json").read_text())
+    if "original_config" not in plan or not tasks:
+        raise ValueError("recovery requires a launch and configuration record from this runner")
+    task = tasks[-1]
+    label = task["label"]
+    if label not in PROBES and label not in {t[0] for t in tasks_for(2)}:
+        raise ValueError("unexpected launch label")
+    launch = evidence / f"{label}.cfg"
+    profile = m10.m04.profile_of(launch.read_text())
+    backup = evidence / "original-nxrun.cfg"
+    if not SAFE_PROFILE.fullmatch(profile) or plan["original_config"] != (digest(backup) if backup.exists() else None):
+        raise ValueError("invalid test profile or missing/changed configuration backup")
+    session = m10.m04.Session(evidence)
+    restore_config(session, launch)
+    binary = "matrix-game.nro" if task["round"] else "control-gl.nro"
+    if m10.m04.remote_sha256(m10.m04.SD + "/gtavcs-m10-matrix.nro") != plan["nro_sha256"][binary]:
+        raise ValueError("SD binary differs from interrupted run")
+    root = f"{m10.m04.GAME}/userdata/tests/{profile}"
+    folder = evidence / label
+    shots = evidence / "screenshots" / label
+    log = evidence / f"{label}-gtavcs.log"
+    rig = evidence / f"{label}-results.txt"
+    files = [(f"{m10.m04.GAME}/gtavcs.log", log), (f"{root}/nxrun-results.txt", rig), (f"{root}/perf.csv", folder / "perf.csv")]
+    if label == "null-sample":
+        files.append((f"{root}/samples.txt", folder / "samples.txt"))
+    if task["backend"] != "null":
+        files += [(f"{root}/{name}", shots / name) for name in ("route-120.png", "route-160.png")]
+        if task.get("probe"):
+            files.append((f"{root}/scene.png", shots / "scene.png"))
+        files.append((f"{root}/gpu.csv", folder / "gpu.csv"))
+        if task["round"]:
+            files.append((f"{root}/presents.csv", folder / "presents.csv"))
+    for remote, path in files:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists() and not m10.m04.fetch(session, remote, path):
+            raise OSError(f"unable to recover {path.name}")
+    data = log.read_text(errors="replace")
+    capture = rig.read_text(errors="replace")
+    if not all(f'profile="{profile}"' in text for text in (data, capture)):
+        raise ValueError("capture belongs to another profile")
+    if "env PS2X_HW_DUMP=" in launch.read_text():
+        read_dumps(session, label)
+    before = (evidence / f"{label}-before-clocks.csv").read_bytes()
+    after = clock_capture(session, f"{label}-recovered")
+    task["clock"] = stock_samples(before, after, capture)
+    crashes = m10.m04.crash_list(session, f"crash-after-{label}-recovered.txt")
+    task["launch_ok"] = ("[shutdown] core, context, window and SDL closed" in data and
+                         crashes == set(filter(None, (evidence / f"crash-before-{label}.txt").read_text().splitlines())))
+    report = assess(evidence, task)
+    if report["reasons"]:
+        raise ValueError(report["reasons"])
+    pending = evidence / "runs.tmp"
+    pending.write_text(json.dumps(tasks, indent=2) + "\n")
+    pending.replace(evidence / "runs.json")
+    m10.route(session, label, START, END)
+    m10.cadence(session, label, START, END)
+    compare(evidence)
+
+
+def check_probe(evidence, task, log, results):
+    probe = task["probe"]
+    folder = evidence / task["label"]
+    if set(re.findall(r"operation_mode=(\w+)", results)) != {"handheld"}:
+        raise ValueError("handheld operation unverified")
+    if not all(f"[core] env {s}\n" in log for s in ("PS2X_HW_FRAME=640x360", "PS2X_HW_SCALE=0", "VCS_FPS=60")):
+        raise ValueError("probe settings unverified")
+    if task["backend"] == "null":
+        check_workers(log)
+        if "post waits " not in log or "GS stage drains " not in log:
+            raise ValueError("missing worker queue statistics")
+        if probe == "null-control":
+            if "[sampler]" in log:
+                raise ValueError("sampler enabled in control")
+            return
+        lines = (folder / "samples.txt").read_text().splitlines()
+        header = re.fullmatch(r"# threads 2 hz 500 from 95 to 155 samples (\d+) failed 0 dropped 0 anchor [0-9a-f]+",
+                              lines[0]) if lines else None
+        counts = {"t4": 0, "t6": 0}
+        for line in lines[1:]:
+            if not re.fullmatch(r"[1-9]\d* [0-9a-f]+ [0-9a-f]+ t[46]", line):
+                raise ValueError("invalid sample record")
+            count, _, _, thread = line.split()
+            counts[thread] += int(count)
+        if not header or counts["t4"] != counts["t6"] or not counts["t4"] or sum(counts.values()) != int(header[1]):
+            raise ValueError("incomplete game/GS samples or sampler losses")
+    else:
+        effect = "bc" if probe == "gl" else probe
+        if f"[core] post effects native: {effect} " not in log:
+            raise ValueError("unexpected post-effects path")
+        if not any(float(t) == 175 and float(d) == 2200 and int(n) > 0
+                   for t, _, d, _, n in CRUISE.findall(results)):
+            raise ValueError("fixed scene not reached")
+        if not any(float(t) == 175 and outdoor(info) for t, info in CAMERA.findall(results)):
+            raise ValueError("fixed camera not behind vehicle outdoors")
+        scene = evidence / "screenshots" / task["label"] / "scene.png"
+        if not valid_picture(scene):
+            raise ValueError("fixed scene readback failed")
+        if "[core] env PS2X_HW_DUMP=" in log and not (folder / "hw_display.ppm").is_file():
+            raise ValueError("missing GS dump")
+
+
+def outdoor(line):
+    return "state driving" in line and "mode 18 behind vehicle" in line and "area 0 (outdoors)" in line
+
+
+def valid_picture(path):
+    if not path.is_file():
+        return False
+    width, height, pixels = m10.m09.read_png(str(path))
+    colors = {row[i:i + 3] for row in pixels[::16] for i in range(0, len(row), 48)}
+    return (width, height) == (1280, 720) and len(colors) >= 32
 
 
 def assess(evidence, task):
@@ -312,12 +553,22 @@ def assess(evidence, task):
         reasons.append("run left the foreground")
     if task["round"] and task["clock"] != "stock":
         reasons.append("stock clocks unverified")
-    checkpoints = [line for t, line in CAMERA.findall(results) if START <= float(t) <= END]
-    if len(checkpoints) < 5 or not all("state driving" in line and "mode 18 behind vehicle" in line
-                                     and "area 0 (outdoors)" in line for line in checkpoints):
+    checkpoints = [(float(t), line) for t, line in CAMERA.findall(results) if START <= float(t) <= END]
+    if len(checkpoints) < 5 or not all(outdoor(line) for _, line in checkpoints):
         reasons.append("outdoor route unverified")
-    distances = [int(laps) * float(length) + float(distance) for t, laps, distance, length, _ in CRUISE.findall(results)
-                 if 60 <= float(t) <= 179]
+    distances = [float(distance) for t, _, distance, _, _ in CRUISE.findall(results) if 60 <= float(t) <= END]
+    if task.get("probe"):
+        try:
+            check_probe(evidence, task, log, results)
+        except (OSError, ValueError, zlib.error) as error:
+            reasons.append(f"probe invalid ({error})")
+        if [t for t, _ in checkpoints] != list(range(95, 156, 10)):
+            reasons.append("missing camera checkpoint")
+        status = [(float(t), float(d), int(n)) for t, _, d, _, n in CRUISE.findall(results) if START <= float(t) <= END]
+        if [t for t, _, _ in status] != [START, 120, END] or any(
+                b <= a or j <= i for (_, a, i), (_, b, j) in zip(status, status[1:])):
+            reasons.append("cruise stalled in measurement window")
+        distances = [d for _, d, _ in status]
     if len(distances) < 2 or distances[-1] - distances[0] < 1000:
         reasons.append("cruise did not advance")
     if len(distances) >= 2:
@@ -329,19 +580,19 @@ def assess(evidence, task):
         pictures = []
         for name in ("route-120.png", "route-160.png"):
             path = screenshots / name
-            if path.is_file():
-                width, height, pixels = m10.m09.read_png(str(path))
-                colors = {row[i:i + 3] for row in pixels[::16] for i in range(0, len(row), 48)}
-                if (width, height) == (1280, 720) and len(colors) >= 32:
-                    pictures.append(digest(path))
+            if valid_picture(path):
+                pictures.append(digest(path))
         if len(set(pictures)) != 2:
             reasons.append("outdoor captures missing, blank or identical")
     rows = m10.rows(bare / "perf.csv")
     times = [float(row["t_s"]) for row in rows]
     window = [row for row, t in zip(rows, times) if START <= t <= END]
     # perf.csv rounds timestamps to 0.1 ms. Consecutive rows can have the same timestamp.
-    if not times or times[0] > START or times[-1] < END or not window or any(a > b for a, b in zip(times, times[1:])):
+    if not times or times[0] > START or times[-1] < END or not window or any(not a <= b for a, b in zip(times, times[1:])):
         reasons.append("incomplete frame window")
+    elif task.get("probe") and any(abs((b - a) * 1000 - float(row["frame_ms"])) > .11
+                                   for a, b, row in zip(times, times[1:], rows[1:]) if b >= START and a <= END):
+        reasons.append("gap in frame window")
     else:
         frames = [float(row["frame_ms"]) for row in window]
         if any(not 0 < frame < float("inf") for frame in frames):
@@ -350,7 +601,7 @@ def assess(evidence, task):
             result.update(fps=len(frames) / (END - START), median_ms=statistics.median(frames), p95_ms=m10.pct(frames, .95),
                           underruns=sum(int(row.get("underruns") or 0) for row in window))
             result["over_30"] = sum(ms > BUDGET for ms in frames)
-            for phase in ("game", "render", "host"):
+            for phase in ("game", "render", "host", "wait", "iop"):
                 samples = [float(row[f"{phase}_ms"]) for row in window if row.get(f"{phase}_ms")]
                 if samples and all(0 <= ms < float("inf") for ms in samples):
                     result[f"{phase}_p95_ms"] = m10.pct(samples, .95)
@@ -370,6 +621,8 @@ def assess(evidence, task):
     gpu = [float(row["gpu_ms"]) for row in m10.rows(bare / "gpu.csv")]
     if gpu:
         result["gpu_p95_whole_run_ms"] = m10.pct(gpu, .95)
+    elif task.get("probe") and task["backend"] != "null":
+        reasons.append("GPU timing missing")
     result["reasons"] = "; ".join(reasons)
     return result
 
@@ -385,7 +638,7 @@ def compare(evidence):
             reports.append(dict(task, reasons=f"capture invalid ({error})"))
     (evidence / "matrix-results.json").write_text(json.dumps(reports, indent=2) + "\n")
     columns = ["label", "backend", "variant", "round", "fps", "median_ms", "p95_ms", "over_30", "gs_update_fps", "gs_update_p95_ms",
-               "game_p95_ms", "render_p95_ms", "host_p95_ms",
+               "game_p95_ms", "render_p95_ms", "host_p95_ms", "wait_p95_ms", "iop_p95_ms",
                "gpu_p95_whole_run_ms", "underruns", "cruise_distance_m", "clock", "reasons"]
     with (evidence / "matrix-results.csv").open("w", newline="") as file:
         writer = csv.DictWriter(file, columns, extrasaction="ignore")
@@ -445,14 +698,26 @@ def main():
     execute.add_argument("evidence", type=Path)
     execute.add_argument("--seed-profile", default="m10-soldier-native-720p")
     execute.add_argument("--rounds", type=int, choices=(1, 2), default=2)
+    execute.add_argument("--probe", choices=PROBES, help="one seeded 360p launch, with --reuse")
+    execute.add_argument("--reuse", type=Path, help="matching matrix evidence, or null-control evidence for null-sample")
+    execute.add_argument("--dump-frame", type=int, help="GS frame number for a separate effects diagnostic")
     report = sub.add_parser("compare")
     report.add_argument("evidence", type=Path)
+    recovery = sub.add_parser("recover", help="read back the last interrupted launch before resuming")
+    recovery.add_argument("evidence", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "prepare":
             prepare(args.bundle.resolve(), args.game, args.control, args.rhi, args.reference)
         elif args.command == "run":
-            return 0 if run(args.bundle.resolve(), args.evidence.resolve(), args.seed_profile, args.rounds) else 1
+            if bool(args.probe) != bool(args.reuse):
+                parser.error("--probe and --reuse must be used together")
+            if args.dump_frame is not None and (args.probe not in ("bc", "b", "c", "0", "gl") or args.dump_frame <= 0):
+                parser.error("--dump-frame needs a rendered probe and a positive frame index")
+            return 0 if run(args.bundle.resolve(), args.evidence.resolve(), args.seed_profile, args.rounds,
+                            args.probe, args.reuse and args.reuse.resolve(), args.dump_frame) else 1
+        elif args.command == "recover":
+            recover(args.evidence.resolve())
         else:
             compare(args.evidence)
     except (OSError, ValueError, *ftplib.all_errors) as error:

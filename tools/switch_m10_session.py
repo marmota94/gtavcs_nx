@@ -158,6 +158,13 @@ def route(session, label, start, end):
         out.append(f"streaming ({len(reads)} reported intervals, whole run): {sum(int(n) for n, _, _ in reads)} reads, "
                    f"{sum(float(mb) for _, mb, _ in reads):.1f} MiB, "
                    f"{sum(float(ms) for _, _, ms in reads):.1f} ms reader time")
+    queues = re.findall(r"post waits \d+ \(([\d.]+) ms/s\).*?fence wait ([\d.]+) ms/s; "
+                        r"GS stage drains \d+ \(\d+ waited, ([\d.]+) ms/s\)", log)
+    if queues:
+        for name, reports in zip(("post", "fence", "GS drain"), zip(*queues)):
+            rates = list(map(float, reports))
+            out.append(f"worker {name} waits ({len(rates)} whole-run intervals): "
+                       f"median {statistics.median(rates):.1f}, peak {max(rates):.1f} ms/s")
     cache = re.findall(r"^\[rsl-world\] memory: (.*)$", log, re.M)
     if cache:
         out.append(f"RSL cache (last of {len(cache)} reports): {cache[-1]}")
@@ -266,6 +273,12 @@ def profile(session, label, elf, top):
         callers.setdefault(thread, {}).setdefault(f, Counter())[name(int(lr, 16))] += c
 
     def group(n):
+        if n in ("svcWaitProcessWideKeyAtomic", "svcWaitSynchronization", "svcSleepThread"):
+            return "wait / sleep"
+        if n in ("svcArbitrateLock", "svcArbitrateUnlock", "mutexLock", "mutexUnlock"):
+            return "mutex / arbitration"
+        if re.fullmatch(r"_?(?:malloc|free|calloc|realloc|memalign)(?:_r)?", n) or n.startswith(("operator new", "operator delete")):
+            return "allocator"
         if n.startswith(("FUN_", "fn_")):
             return "generated game code"
         if n.startswith(("ps2", "PS2", "GS", "VU", "vu1", "Vu", "gs_", "vcs", "ps2_")) or "::" in n:
