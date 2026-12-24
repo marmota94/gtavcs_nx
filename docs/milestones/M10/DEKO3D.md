@@ -81,3 +81,17 @@ NX_HOST=192.168.1.107 python3 tools/switch_m10_matrix.py run \
 ```
 
 The host checked the saved conformance results and the game config parser accepted the probe. FTP returned errno 113 before launch. No 540p timing was collected. On resume check the frame target scale (960/640 by 540/448), game and GS rates and p95 over 90–160 s in `matrix-results.csv`, and the three images under `screenshots/540p/`. A successful launch alone does not establish sustained 30 fps.
+
+### 540p diagnostic result, 2026-12-24
+
+On retry the Switch was reachable and the game folder and matching seed were readable. The SD had no sys-clk directory or clock log. A local diagnostic copy of the runner allowed one unranked launch without clock telemetry and checked the parent directory when Atmosphère's crash report folder was absent. The committed runner still requires the clock log. All 19 reports showed handheld mode, performance mode 0. Clock speeds remain unverified. No clock settings were changed.
+
+Using the above probe at host commit `c4c592e` with the checksum-matched `c863bd08` game NRO, the test ran for 180 s at 1280×720 output. The 960×540 setting scales the visible 640×448 picture. All 35 frame-target reports showed a 960×617 allocation for the full 640×512 buffer. All seven timed checkpoints were driving outdoors with camera mode 18. Cruise distance advanced 1,828.5 m between the 90 and 160 s checkpoints.
+
+| Window | Gameplay fps | Frame median / p95 | GS-updated presents/s / p95 | Game / wait / host p95 | Audio underruns |
+|---|---:|---:|---:|---:|---:|
+| 90–160 s | 12.16 | 72.78 / 138.26 ms | 15.97 / 86.16 ms | 38.39 / 100.01 / 83.93 ms | 0 |
+
+799 of 851 frames exceeded 33.33 ms. The whole-run deko3d GPU median / p95 was 75.01 / 121.92 ms. Guest time advanced only 38.2 s in 60.0 wall seconds. The driving stills show cyan bands at 120 s and severe bright rectangular patches at 160 s. The game exited cleanly and the original run config was restored and verified by SHA-256. This misses the goal and cannot serve as a matched stock-clock comparison.
+
+Private evidence is in `build/evidence/M10/handheld-540p-2026-12-24/run1/`, including `matrix-results.csv`, `540p-cadence.txt`, `540p-route.txt`, `screenshots/540p/` and the readback hashes in `transcript.txt`. The diagnostic launcher is beside the run directory. Use a new evidence directory for subsequent attempts.
