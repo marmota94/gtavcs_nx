@@ -219,17 +219,24 @@ def check_workers(log):
     # The wrapped pthread creation order in the null build. The sampler uses libnx threadCreate directly.
     order = ("[render-worker] on:", "[render-worker] GS stage on:", "[threads] created t3:",
              "[core] desktop watchdog", "[threads] created t4:", "[resources] running",
-             "[threads] created t5:", "[threads] created t6:", "[nxrun] wall", "[threads] created t7:")
+             "[threads] created t5:", "[threads] created t6:", "[threads] created t7:")
     pos = 0
     for marker in order:
         pos = log.find(marker, pos)
         if pos < 0:
             raise ValueError(f"null thread order changed at {marker}, verify game and GS IDs before sampling")
+    # The main thread logs the time origin independently of t5 starting t6.
+    if not log.index("[threads] created t5:") < log.find("[nxrun] wall") < pos:
+        raise ValueError("unexpected null run time origin")
 
 
 def check_reuse(bundle, plan, previous, probe, no_clock_log=False):
     prior = json.loads((previous / "session-plan.json").read_text())
-    if prior["nro_sha256"] != plan["nro_sha256"]:
+    # A fresh null control reuses only the route and seed, never another build's worker IDs.
+    expected = prior["nro_sha256"].copy()
+    if probe == "null-control" and prior.get("probe") == "null-control":
+        expected["matrix-game.nro"] = plan["nro_sha256"]["matrix-game.nro"]
+    if expected != plan["nro_sha256"]:
         raise ValueError("previous capture uses different NROs")
     if prior.get("route_sha256", digest(ROUTE)) != plan["route_sha256"]:
         raise ValueError("previous route differs")

@@ -29,13 +29,18 @@ class HandheldMatrixTests(unittest.TestCase):
             matrix.run(None, None, "seed", 2, no_clock_log=True)
         with tempfile.TemporaryDirectory() as tmp, patch.object(matrix, "assess") as assess:
             root = Path(tmp)
-            plan = dict(nro_sha256={}, route_sha256=matrix.digest(matrix.ROUTE))
+            plan = dict(nro_sha256={"matrix-game.nro": "old"}, route_sha256=matrix.digest(matrix.ROUTE),
+                        probe="null-control")
             (root / "session-plan.json").write_text(json.dumps(plan))
             task = dict(probe="null-control", label="null-control", clock="unverified")
             (root / "runs.json").write_text(json.dumps([task]))
             (root / "null-control.cfg").write_text(matrix.config("p", "null", "360p", "null-control"))
             assess.return_value = dict(reasons="stock clocks unverified")
             matrix.check_reuse(root, plan, root, "null-sample", True)
+            updated = dict(plan, nro_sha256={"matrix-game.nro": "new"})
+            matrix.check_reuse(root, updated, root, "null-control", True)
+            with self.assertRaisesRegex(ValueError, "different NROs"):
+                matrix.check_reuse(root, updated, root, "null-sample", True)
             with self.assertRaises(ValueError):
                 matrix.check_reuse(root, plan, root, "null-sample")
             assess.return_value = dict(reasons="stock clocks unverified; cruise did not advance")
@@ -159,6 +164,9 @@ class HandheldMatrixTests(unittest.TestCase):
                                    "[core] env VCS_FPS=60", "post waits 0; GS stage drains 0"])
         with self.assertRaises(ValueError):
             matrix.check_workers(log.replace("t6:", "t8:"))
+        matrix.check_workers(log.replace("[threads] created t6:\n[nxrun] wall", "[nxrun] wall\n[threads] created t6:"))
+        with self.assertRaises(ValueError):
+            matrix.check_workers(log.replace("[nxrun] wall", ""))
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "null-sample"
             folder.mkdir()
