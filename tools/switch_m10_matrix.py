@@ -29,7 +29,13 @@ ROUTE = ROOT / "upstream/tools/routes/city.txt"
 MEST = ROOT / "build/evidence/M10"
 START, END = 90, 160
 BUDGET = 1000.0 / 30
-PROBES = ("null-control", "null-sample", "bc", "c", "b", "0", "gl", "540p")
+# Separate verbose stall attribution from the one-setting pacing comparison.
+NULL_DIAGNOSTICS = {
+    "null-stalls": {"PS2X_WAIT_LOG": "12", "PS2X_WAIT_LOG_MAX": "1024", "VCS_TIMING_LOG": "1",
+                    "VCS_NATIVE_INFLATE_LOG": "1", "VCS_RSL_SLOW_LOG": "1"},
+    "null-deadline": {"PS2X_HOST_PACED": "0"},
+}
+PROBES = ("null-control", "null-sample", *NULL_DIAGNOSTICS, "bc", "c", "b", "0", "gl", "540p")
 # Keep the one-off 540p run outside the checksummed 32-launch plan.
 PROBE_540P = {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "960x540", "PS2X_HW_RT_LOG": "1"}
 VARIANTS = {
@@ -60,6 +66,7 @@ def config(profile, backend, variant, probe=None, dump_frame=None):
         overrides["VCS_NX_PRESENT_STATS"] = "1"
     if probe and backend == "null":
         overrides.update(PS2X_RENDER_THREAD_LOG="1", PS2X_WAIT_LOG="33")
+        overrides.update(NULL_DIAGNOSTICS.get(probe, {}))
         if probe == "null-sample":
             overrides.update(VCS_NX_SAMPLE_THREAD="4,6", VCS_NX_SAMPLE_HZ="500",
                              VCS_NX_SAMPLE_FROM="95", VCS_NX_SAMPLE_TO="155",
@@ -240,11 +247,11 @@ def check_reuse(bundle, plan, previous, probe, no_clock_log=False):
         raise ValueError("previous capture uses different NROs")
     if prior.get("route_sha256", digest(ROUTE)) != plan["route_sha256"]:
         raise ValueError("previous route differs")
-    if probe == "null-sample":
+    if probe == "null-sample" or probe in NULL_DIAGNOSTICS:
         label = "null-control"
         tasks = json.loads((previous / "runs.json").read_text())
         if len(tasks) != 1 or tasks[0].get("probe") != label or tasks[0]["label"] != label:
-            raise ValueError("sampling needs a clean matching null-control capture")
+            raise ValueError("null diagnostics need a clean matching null-control capture")
         if assess(previous, tasks[0])["reasons"] != ("stock clocks unverified" if no_clock_log else "") or (
                 no_clock_log and tasks[0]["clock"] != "unverified"):
             raise ValueError("null control failed validation or clock evidence differs")
@@ -513,9 +520,14 @@ def check_probe(evidence, task, log, results):
         check_workers(log)
         if "post waits " not in log or "GS stage drains " not in log:
             raise ValueError("missing worker queue statistics")
-        if probe == "null-control":
+        if probe in NULL_DIAGNOSTICS:
+            if not all(f"[core] env {k}={v}\n" in log for k, v in NULL_DIAGNOSTICS[probe].items()):
+                raise ValueError("missing null diagnostic settings")
+            if probe == "null-stalls" and "[timing] WaitVBlank callers:" not in log:
+                raise ValueError("missing timing diagnostics")
+        if probe != "null-sample":
             if "[sampler]" in log:
-                raise ValueError("sampler enabled in control")
+                raise ValueError("unexpected sampler in null run")
             return
         lines = (folder / "samples.txt").read_text().splitlines()
         header = re.fullmatch(r"# threads 2 hz 500 from 95 to 155 samples (\d+) failed 0 dropped 0 anchor [0-9a-f]+",
@@ -729,7 +741,7 @@ def main():
     execute.add_argument("--probe", choices=PROBES, help="one seeded launch with --reuse (540p or 360p)")
     execute.add_argument("--no-clock-log", action="store_true",
                          help="one unranked diagnostic probe on a card without sys-clk, always fails stock validation")
-    execute.add_argument("--reuse", type=Path, help="matching matrix evidence, or null-control evidence for null-sample")
+    execute.add_argument("--reuse", type=Path, help="matching matrix evidence, or null-control evidence for worker and pacing probes")
     execute.add_argument("--dump-frame", type=int, help="GS frame number for a separate effects diagnostic")
     report = sub.add_parser("compare")
     report.add_argument("evidence", type=Path)

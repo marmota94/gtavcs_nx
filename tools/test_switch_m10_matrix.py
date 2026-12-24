@@ -82,6 +82,20 @@ class HandheldMatrixTests(unittest.TestCase):
         self.assertIn("env PS2X_HW_DUMP=4000\n", trace)
         self.assertIn("env PS2X_HW_DUMP_STEPS=1", trace)
 
+    def test_deadline_trial_is_independent_of_stall_logging(self):
+        control = matrix.config("p", "null", "360p", "null-control").splitlines()
+        deadline = matrix.config("p", "null", "360p", "null-deadline").splitlines()
+        deadline.remove("env PS2X_HOST_PACED=0")
+        self.assertEqual(deadline, control)
+        stalls = matrix.config("p", "null", "360p", "null-stalls").splitlines()
+        self.assertEqual([s for s in stalls if s.startswith("env PS2X_WAIT_LOG=")], ["env PS2X_WAIT_LOG=12"])
+        self.assertIn("env VCS_NATIVE_INFLATE_LOG=1", stalls)
+        self.assertIn("env VCS_RSL_SLOW_LOG=1", stalls)
+        self.assertIn("env VCS_TIMING_LOG=1", stalls)
+        self.assertFalse(any("PS2X_HOST_PACED" in s or "VCS_NX_SAMPLE" in s for s in stalls))
+        self.assertEqual([s for s in control if not s.startswith("env ")],
+                         [s for s in stalls if not s.startswith("env ")])
+
     def test_unreadable_sd_and_changed_config_never_overwrite_original(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(matrix.m10.m04, "connect"), \
                 patch.object(matrix.m10.m04, "listing", return_value=None), patch.object(matrix.m10.m04, "put") as put:
@@ -167,6 +181,13 @@ class HandheldMatrixTests(unittest.TestCase):
         matrix.check_workers(log.replace("[threads] created t6:\n[nxrun] wall", "[nxrun] wall\n[threads] created t6:"))
         with self.assertRaises(ValueError):
             matrix.check_workers(log.replace("[nxrun] wall", ""))
+        task = dict(backend="null", label="null-stalls", probe="null-stalls")
+        with self.assertRaisesRegex(ValueError, "settings"):
+            matrix.check_probe(Path("."), task, log, "operation_mode=handheld")
+        verbose = log + "\n" + "".join(f"[core] env {k}={v}\n" for k, v in matrix.NULL_DIAGNOSTICS["null-stalls"].items())
+        with self.assertRaisesRegex(ValueError, "timing diagnostics"):
+            matrix.check_probe(Path("."), task, verbose, "operation_mode=handheld")
+        matrix.check_probe(Path("."), task, verbose + "[timing] WaitVBlank callers: 00317a50 x50\n", "operation_mode=handheld")
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "null-sample"
             folder.mkdir()
