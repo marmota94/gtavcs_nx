@@ -99,3 +99,5 @@ Private evidence is in `build/evidence/M10/handheld-540p-2026-12-24/run1/`, incl
 ### Unranked probes on a card without sys-clk
 
 For one diagnostic on a readable card with Sphaira and no `/config/sys-clk`, append `--no-clock-log` to the probe command. The run keeps its timing and readbacks but reports `stock clocks unverified` and returns a failing validation status. Check `matrix-results.csv` before continuing. Only an otherwise clean unverified null control can seed an unverified sample. The option cannot run a matrix. Omit it on a logging card. A failed SD read still requires stopping and recovering before relaunch. An absent Atmosphère crash directory is accepted only after checking its parent.
+
+The [24 December worker profile and A/B procedure](hardware/handheld-2026-12-24.md) records the matched null control and sampled run, the private trial checksum and the pending hardware launch. M10 remains open.
