@@ -68,3 +68,16 @@ The narrow OpenGL capture was recovered after SD access returned. At stock handh
 The 30 fps cap capture was recovered. Its frames, presents, GPU log, game log, rig output and both PNGs match the FTP readback hashes in `handheld-2026-12-21-cap-resume/transcript.txt`. The recovered clock log covers the window at stock handheld clocks. The log records restoration of the original run config and the clock session records byte-for-byte restoration of sys-clk. The cap's effect remains unknown until the matched 60-cap run. The matrix still has 10 of 32 launches.
 
 [Measurements and hardware resume procedure](hardware/handheld-2026-12-22.md) covers the null control, sampling, matched post-effects captures and SD recovery. Use those single launches before the full batch.
+
+## Single 540p check, 2026-12-24
+
+Use the existing `c863bd08` game build with deko3d, 960×540 internal, 1280×720 handheld output, default native bloom and copies, and the 60 fps cap to measure headroom. This one launch leaves the original 32-run plan unchanged. Use stock clocks and the same setup as above.
+
+```bash
+base=build/evidence/M10
+NX_HOST=192.168.1.107 python3 tools/switch_m10_matrix.py run \
+  "$base/handheld-bundle-30fps-r3" "$base/handheld-540p-2026-12-24/run1" \
+  --probe 540p --reuse "$base/handheld-2026-12-21-combined"
+```
+
+The host checked the saved conformance results and the game config parser accepted the probe. FTP returned errno 113 before launch. No 540p timing was collected. On resume check the frame target scale (960/640 by 540/448), game and GS rates and p95 over 90–160 s in `matrix-results.csv`, and the three images under `screenshots/540p/`. A successful launch alone does not establish sustained 30 fps.

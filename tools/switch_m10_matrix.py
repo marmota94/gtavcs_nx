@@ -29,7 +29,9 @@ ROUTE = ROOT / "upstream/tools/routes/city.txt"
 MEST = ROOT / "build/evidence/M10"
 START, END = 90, 160
 BUDGET = 1000.0 / 30
-PROBES = ("null-control", "null-sample", "bc", "c", "b", "0", "gl")
+PROBES = ("null-control", "null-sample", "bc", "c", "b", "0", "gl", "540p")
+# Keep the one-off 540p run outside the checksummed 32-launch plan.
+PROBE_540P = {"PS2X_HW_SCALE": "0", "PS2X_HW_FRAME": "960x540", "PS2X_HW_RT_LOG": "1"}
 VARIANTS = {
     "wide": {},
     "narrow": {"PS2X_HW_WIDE_SCALE": "0"},
@@ -52,7 +54,8 @@ def digest(path):
 
 
 def config(profile, backend, variant, probe=None, dump_frame=None):
-    overrides = {"VCS_RHI": backend, **VARIANTS[variant]}
+    settings = PROBE_540P if variant == "540p" else VARIANTS[variant]
+    overrides = {"VCS_RHI": backend, **settings}
     if backend != "null":
         overrides["VCS_NX_PRESENT_STATS"] = "1"
     if probe and backend == "null":
@@ -62,7 +65,7 @@ def config(profile, backend, variant, probe=None, dump_frame=None):
                              VCS_NX_SAMPLE_FROM="95", VCS_NX_SAMPLE_TO="155",
                              VCS_NX_SAMPLE_OUT=f"userdata/tests/{profile}/samples.txt")
     elif probe:
-        overrides["PS2X_HW_POSTFX"] = "bc" if probe == "gl" else probe
+        overrides["PS2X_HW_POSTFX"] = "bc" if probe in ("gl", "540p") else probe
         if dump_frame:
             overrides.update(PS2X_HW_DUMP=str(dump_frame), PS2X_HW_DUMP_STEPS="1")
     base = BASE.read_text().replace("m10-seeded-route", profile).replace(
@@ -331,7 +334,7 @@ def run(bundle, evidence, seed_profile, rounds, probe=None, previous=None, dump_
     active = None
     if probe:
         backend = "null" if probe.startswith("null-") else "opengl" if probe == "gl" else "deko3d"
-        tasks = [(probe, backend, "360p", 1)]
+        tasks = [(probe, backend, "540p" if probe == "540p" else "360p", 1)]
     else:
         tasks = tasks_for(rounds)
     (evidence / "session-plan.json").write_text(json.dumps({
@@ -479,8 +482,11 @@ def check_probe(evidence, task, log, results):
     folder = evidence / task["label"]
     if set(re.findall(r"operation_mode=(\w+)", results)) != {"handheld"}:
         raise ValueError("handheld operation unverified")
-    if not all(f"[core] env {s}\n" in log for s in ("PS2X_HW_FRAME=640x360", "PS2X_HW_SCALE=0", "VCS_FPS=60")):
+    frame = "960x540" if probe == "540p" else "640x360"
+    if not all(f"[core] env {s}\n" in log for s in (f"PS2X_HW_FRAME={frame}", "PS2X_HW_SCALE=0", "VCS_FPS=60")):
         raise ValueError("probe settings unverified")
+    if probe == "540p" and not re.search(r"^\[gs-hw\] target fbp 140: .*texels \(scale 1\.50 x 1\.21,", log, re.M):
+        raise ValueError("540p frame target scale unverified")
     if task["backend"] == "null":
         check_workers(log)
         if "post waits " not in log or "GS stage drains " not in log:
@@ -501,7 +507,7 @@ def check_probe(evidence, task, log, results):
         if not header or counts["t4"] != counts["t6"] or not counts["t4"] or sum(counts.values()) != int(header[1]):
             raise ValueError("incomplete game/GS samples or sampler losses")
     else:
-        effect = "bc" if probe == "gl" else probe
+        effect = "bc" if probe in ("gl", "540p") else probe
         if f"[core] post effects native: {effect} " not in log:
             raise ValueError("unexpected post-effects path")
         if not any(float(t) == 175 and float(d) == 2200 and int(n) > 0
@@ -698,7 +704,7 @@ def main():
     execute.add_argument("evidence", type=Path)
     execute.add_argument("--seed-profile", default="m10-soldier-native-720p")
     execute.add_argument("--rounds", type=int, choices=(1, 2), default=2)
-    execute.add_argument("--probe", choices=PROBES, help="one seeded 360p launch, with --reuse")
+    execute.add_argument("--probe", choices=PROBES, help="one seeded launch with --reuse (540p or 360p)")
     execute.add_argument("--reuse", type=Path, help="matching matrix evidence, or null-control evidence for null-sample")
     execute.add_argument("--dump-frame", type=int, help="GS frame number for a separate effects diagnostic")
     report = sub.add_parser("compare")

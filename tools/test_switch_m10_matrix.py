@@ -11,6 +11,24 @@ import switch_m10_matrix as matrix
 
 
 class HandheldMatrixTests(unittest.TestCase):
+    def test_540p_probe_requires_scaled_frame_and_default_effects(self):
+        cfg = matrix.config("p", "deko3d", "540p", "540p")
+        for setting in ("PS2X_HW_FRAME=960x540", "PS2X_HW_SCALE=0", "VCS_FPS=60", "PS2X_HW_POSTFX=bc",
+                        "PS2X_HW_RT_LOG=1", "PS2X_CAPTURE_SIZE=1280x720"):
+            self.assertIn("env " + setting, cfg.splitlines())
+        task = dict(probe="540p", label="540p", backend="deko3d")
+        log = "".join(f"[core] {line}\n" for line in cfg.splitlines() if line.startswith("env "))
+        log += "[core] post effects native: bc (default)\n"
+        results = ('operation_mode=handheld\n'
+                   'command t=175.1 at=175 command="cruise status" status=ok reply="ok 1 0 2200 5736 30"\n'
+                   'command t=175.1 at=175 command="gameinfo" status=ok reply="state driving '
+                   'mode 18 behind vehicle area 0 (outdoors)"\n')
+        with self.assertRaisesRegex(ValueError, "frame target"):
+            matrix.check_probe(Path("."), task, log, results)
+        log += "[gs-hw] target fbp 140: 640x448 PS2 pixels, 960x540 texels (scale 1.50 x 1.21, 1 samples) - frame\n"
+        with patch.object(matrix, "valid_picture", return_value=True):
+            matrix.check_probe(Path("."), task, log, results)
+
     def test_probe_pair_differs_only_by_sampler_and_preserves_both_effect_axes(self):
         off = matrix.config("p", "null", "360p", "null-control").splitlines()
         on = matrix.config("p", "null", "360p", "null-sample").splitlines()
