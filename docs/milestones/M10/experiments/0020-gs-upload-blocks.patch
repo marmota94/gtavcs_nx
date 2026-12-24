@@ -1,0 +1,73 @@
+diff --git a/docs/PS2RECOMP_PATCHES.md b/docs/PS2RECOMP_PATCHES.md
+index 0238e83..f617791 100644
+--- a/docs/PS2RECOMP_PATCHES.md
++++ b/docs/PS2RECOMP_PATCHES.md
+@@ -416,3 +416,9 @@ changes keep desktop behaviour: `main()` and `run()` take the same steps as befo
+ ### Switch deko3d RHI seam
+
+ The Switch selects the experimental deko3d backend through `VCS_RHI=deko3d`. The device and DKSH build are owned by the port. The GS paths, shader variant table and UI renderer stay shared. Backend IDs already saved in settings keep their values.
++
++### Switch GS upload storage
++
++| File | Change | Reason |
++|---|---|---|
++| `ps2xRuntime/src/lib/gs/gs_hw.cpp` | Reuse at most 256 retired upload block lists with capacity up to 256 entries each on Switch. Keep the block copy, sort, deduplication and pending counts unchanged. | Reduce allocator traffic during deferred texture uploads on the GS worker. |
+diff --git a/third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp b/third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp
+index f0a8ba9..966ac80 100644
+--- a/third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp
++++ b/third_party/PS2Recomp/ps2xRuntime/src/lib/gs/gs_hw.cpp
+@@ -4084,6 +4084,20 @@ namespace
+             return source;
+         }
+
++#ifdef __SWITCH__
++        // [gta-recomp] Reuse block lists only after their last pending reference was counted.
++        // At most 128 KiB of elements, independent of the existing pixel buffer pool.
++        std::vector<std::vector<uint16_t>> m_uploadBlockPool;
++        void recycleBlocks(std::vector<uint16_t> &blocks)
++        {
++            if (blocks.capacity() && blocks.capacity() <= 256 && m_uploadBlockPool.size() < 256)
++            {
++                blocks.clear();
++                m_uploadBlockPool.push_back(std::move(blocks));
++            }
++        }
++#endif
++
+         void retire(PendingUpload &u)
+         {
+             u.done = true;
+@@ -4091,6 +4105,9 @@ namespace
+                 --m_blockPending[b];
+             m_pendingBytes -= u.data.size();
+             recycleUploadData(u.data);
++#ifdef __SWITCH__
++            recycleBlocks(u.blocks);
++#endif
+             while (!m_pendingUploads.empty() && m_pendingUploads.front().done)
+             {
+                 m_pendingUploads.pop_front();
+@@ -4126,6 +4143,13 @@ namespace
+                 m_uploadBufferPool.pop_back();
+             }
+             pu.data.assign(data, data + sizeBytes);
++#ifdef __SWITCH__
++            if (!m_uploadBlockPool.empty() && m_scratchTouched.size() <= 256)
++            {
++                pu.blocks = std::move(m_uploadBlockPool.back());
++                m_uploadBlockPool.pop_back();
++            }
++#endif
+             pu.blocks = m_scratchTouched;
+             std::sort(pu.blocks.begin(), pu.blocks.end());
+             pu.blocks.erase(std::unique(pu.blocks.begin(), pu.blocks.end()), pu.blocks.end());
+@@ -4261,6 +4285,9 @@ namespace
+                     --m_blockPending[b];
+                 m_pendingBytes -= u.data.size();
+                 recycleUploadData(u.data);
++#ifdef __SWITCH__
++                recycleBlocks(u.blocks);
++#endif
+                 ++m_lazyWritten;
+                 wrote = true;
+             }
