@@ -95,3 +95,7 @@ Using the above probe at host commit `c4c592e` with the checksum-matched `c863bd
 799 of 851 frames exceeded 33.33 ms. The whole-run deko3d GPU median / p95 was 75.01 / 121.92 ms. Guest time advanced only 38.2 s in 60.0 wall seconds. The driving stills show cyan bands at 120 s and severe bright rectangular patches at 160 s. The game exited cleanly and the original run config was restored and verified by SHA-256. This misses the goal and cannot serve as a matched stock-clock comparison.
 
 Private evidence is in `build/evidence/M10/handheld-540p-2026-12-24/run1/`, including `matrix-results.csv`, `540p-cadence.txt`, `540p-route.txt`, `screenshots/540p/` and the readback hashes in `transcript.txt`. The diagnostic launcher is beside the run directory. Use a new evidence directory for subsequent attempts.
+
+### Unranked probes on a card without sys-clk
+
+For one diagnostic on a readable card with Sphaira and no `/config/sys-clk`, append `--no-clock-log` to the probe command. The run keeps its timing and readbacks but reports `stock clocks unverified` and returns a failing validation status. Check `matrix-results.csv` before continuing. Only an otherwise clean unverified null control can seed an unverified sample. The option cannot run a matrix. Omit it on a logging card. A failed SD read still requires stopping and recovering before relaunch. An absent Atmosphère crash directory is accepted only after checking its parent.

@@ -11,6 +11,37 @@ import switch_m10_matrix as matrix
 
 
 class HandheldMatrixTests(unittest.TestCase):
+    def test_missing_crash_folder_needs_readable_parent(self):
+        nx = matrix.m10.m04
+        with tempfile.TemporaryDirectory() as tmp, patch.object(nx, "connect"), patch.object(nx, "listing") as listing:
+            session = SimpleNamespace(evidence=Path(tmp), say=lambda _: None)
+            folder = "drwx------ 1 user group 0 Jan 1 12:00 "
+            listing.side_effect = [matrix.ftplib.error_temp("450 No such file or directory"), [folder + "contents"]]
+            self.assertEqual(nx.crash_list(session, "before"), set())
+            for parent in (None, [], [folder + "crash_reports"]):
+                listing.side_effect = [None, parent]
+                with self.assertRaises(OSError):
+                    nx.crash_list(session, "after")
+            self.assertFalse((Path(tmp) / "after").exists())
+
+    def test_unranked_probe_never_relaxes_matrix_or_route_validation(self):
+        with self.assertRaisesRegex(ValueError, "single unranked probe"):
+            matrix.run(None, None, "seed", 2, no_clock_log=True)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(matrix, "assess") as assess:
+            root = Path(tmp)
+            plan = dict(nro_sha256={}, route_sha256=matrix.digest(matrix.ROUTE))
+            (root / "session-plan.json").write_text(json.dumps(plan))
+            task = dict(probe="null-control", label="null-control", clock="unverified")
+            (root / "runs.json").write_text(json.dumps([task]))
+            (root / "null-control.cfg").write_text(matrix.config("p", "null", "360p", "null-control"))
+            assess.return_value = dict(reasons="stock clocks unverified")
+            matrix.check_reuse(root, plan, root, "null-sample", True)
+            with self.assertRaises(ValueError):
+                matrix.check_reuse(root, plan, root, "null-sample")
+            assess.return_value = dict(reasons="stock clocks unverified; cruise did not advance")
+            with self.assertRaises(ValueError):
+                matrix.check_reuse(root, plan, root, "null-sample", True)
+
     def test_540p_probe_requires_scaled_frame_and_default_effects(self):
         cfg = matrix.config("p", "deko3d", "540p", "540p")
         for setting in ("PS2X_HW_FRAME=960x540", "PS2X_HW_SCALE=0", "VCS_FPS=60", "PS2X_HW_POSTFX=bc",

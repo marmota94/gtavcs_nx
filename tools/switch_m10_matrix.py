@@ -227,7 +227,7 @@ def check_workers(log):
             raise ValueError(f"null thread order changed at {marker}, verify game and GS IDs before sampling")
 
 
-def check_reuse(bundle, plan, previous, probe):
+def check_reuse(bundle, plan, previous, probe, no_clock_log=False):
     prior = json.loads((previous / "session-plan.json").read_text())
     if prior["nro_sha256"] != plan["nro_sha256"]:
         raise ValueError("previous capture uses different NROs")
@@ -236,8 +236,11 @@ def check_reuse(bundle, plan, previous, probe):
     if probe == "null-sample":
         label = "null-control"
         tasks = json.loads((previous / "runs.json").read_text())
-        if len(tasks) != 1 or tasks[0].get("probe") != label or tasks[0]["label"] != label or assess(previous, tasks[0])["reasons"]:
+        if len(tasks) != 1 or tasks[0].get("probe") != label or tasks[0]["label"] != label:
             raise ValueError("sampling needs a clean matching null-control capture")
+        if assess(previous, tasks[0])["reasons"] != ("stock clocks unverified" if no_clock_log else "") or (
+                no_clock_log and tasks[0]["clock"] != "unverified"):
+            raise ValueError("null control failed validation or clock evidence differs")
         cfg = (previous / f"{label}.cfg").read_text()
         if cfg != config(m10.m04.profile_of(cfg), "null", "360p", label):
             raise ValueError("unexpected null control settings")
@@ -298,7 +301,9 @@ def read_dumps(session, label):
         raise ValueError("GS frame dump incomplete, check frame index and readback")
 
 
-def run(bundle, evidence, seed_profile, rounds, probe=None, previous=None, dump_frame=None):
+def run(bundle, evidence, seed_profile, rounds, probe=None, previous=None, dump_frame=None, no_clock_log=False):
+    if no_clock_log and not probe:
+        raise ValueError("--no-clock-log is only available for a single unranked probe")
     plan = json.loads((bundle / "plan.json").read_text())
     if plan["variants"] != VARIANTS or plan["window_seconds"] != [START, END]:
         raise ValueError("bundle does not match this runner")
@@ -310,10 +315,16 @@ def run(bundle, evidence, seed_profile, rounds, probe=None, previous=None, dump_
     if any((evidence / name).exists() for name in ("runs.json", "session-plan.json", "original-nxrun.cfg")):
         raise ValueError("use a fresh evidence directory to preserve earlier captures")
     if probe:
-        check_reuse(bundle, plan, previous, probe)
+        check_reuse(bundle, plan, previous, probe, no_clock_log)
     session = m10.m04.Session(evidence)
     if not m10.m04.preflight(session):
         return False
+    if no_clock_log:
+        with m10.m04.connect() as ftp:
+            folders = m10.m04.names(m10.m04.listing(ftp, "/config"))
+            if "sphaira" not in folders or "sys-clk" in folders:
+                raise ValueError("expected readable /config with sphaira and no sys-clk")
+        session.say("Diagnostic only. No sys-clk directory, clocks unverified.")
     files = get_seed(seed_profile)
     seed = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())}
     if probe and seed != json.loads((previous / "seed-hashes.json").read_text()):
@@ -341,6 +352,7 @@ def run(bundle, evidence, seed_profile, rounds, probe=None, previous=None, dump_
         "rounds": 1 if probe else rounds, "nro_sha256": plan["nro_sha256"], "route_sha256": plan["route_sha256"],
         "launches": len(tasks), "probe": probe, "reuse": str(previous) if previous else None,
         "original_config": hashlib.sha256(original).hexdigest() if original is not None else None,
+        "no_clock_log": no_clock_log,
     }, indent=2) + "\n")
     if original is not None:
         (evidence / "original-nxrun.cfg").write_bytes(original)
@@ -363,8 +375,8 @@ def run(bundle, evidence, seed_profile, rounds, probe=None, previous=None, dump_
                 raise ValueError(f"invalid generated profile {profile}")
             launch = evidence / f"{label}.cfg"
             launch.write_text(config(profile, backend, variant, probe, dump_frame))
-            before = clock_capture(session, f"{label}-before")
-            if not before:
+            before = None if no_clock_log else clock_capture(session, f"{label}-before")
+            if not before and not no_clock_log:
                 session.say("No readable clock log. Pausing before launch.")
                 break
             stage_seed(profile, files)
@@ -376,7 +388,7 @@ def run(bundle, evidence, seed_profile, rounds, probe=None, previous=None, dump_
             except (OSError, *ftplib.all_errors) as error:
                 session.say(f"{label}: {error}")
                 ok = False
-            after = clock_capture(session, f"{label}-after")
+            after = None if no_clock_log else clock_capture(session, f"{label}-after")
             rig = evidence / f"{label}-results.txt"
             capture = rig.read_text(errors="replace") if rig.is_file() else ""
             results.append({"label": label, "backend": backend, "variant": variant, "round": repeat,
@@ -390,7 +402,7 @@ def run(bundle, evidence, seed_profile, rounds, probe=None, previous=None, dump_
             if dump_frame and ok:
                 read_dumps(session, label)
             try:
-                if not ok or not after or not m10.route(session, label, START, END):
+                if not ok or (not after and not no_clock_log) or not m10.route(session, label, START, END):
                     session.say("Incomplete capture. Recover it before another launch.")
                     break
                 if probe:
@@ -460,14 +472,17 @@ def recover(evidence):
         raise ValueError("capture belongs to another profile")
     if "env PS2X_HW_DUMP=" in launch.read_text():
         read_dumps(session, label)
-    before = (evidence / f"{label}-before-clocks.csv").read_bytes()
-    after = clock_capture(session, f"{label}-recovered")
-    task["clock"] = stock_samples(before, after, capture)
+    if plan.get("no_clock_log") and task.get("probe"):
+        task["clock"] = "unverified"
+    else:
+        before = (evidence / f"{label}-before-clocks.csv").read_bytes()
+        after = clock_capture(session, f"{label}-recovered")
+        task["clock"] = stock_samples(before, after, capture)
     crashes = m10.m04.crash_list(session, f"crash-after-{label}-recovered.txt")
     task["launch_ok"] = ("[shutdown] core, context, window and SDL closed" in data and
                          crashes == set(filter(None, (evidence / f"crash-before-{label}.txt").read_text().splitlines())))
     report = assess(evidence, task)
-    if report["reasons"]:
+    if report["reasons"] and not (plan.get("no_clock_log") and report["reasons"] == "stock clocks unverified"):
         raise ValueError(report["reasons"])
     pending = evidence / "runs.tmp"
     pending.write_text(json.dumps(tasks, indent=2) + "\n")
@@ -705,6 +720,8 @@ def main():
     execute.add_argument("--seed-profile", default="m10-soldier-native-720p")
     execute.add_argument("--rounds", type=int, choices=(1, 2), default=2)
     execute.add_argument("--probe", choices=PROBES, help="one seeded launch with --reuse (540p or 360p)")
+    execute.add_argument("--no-clock-log", action="store_true",
+                         help="one unranked diagnostic probe on a card without sys-clk, always fails stock validation")
     execute.add_argument("--reuse", type=Path, help="matching matrix evidence, or null-control evidence for null-sample")
     execute.add_argument("--dump-frame", type=int, help="GS frame number for a separate effects diagnostic")
     report = sub.add_parser("compare")
@@ -721,7 +738,7 @@ def main():
             if args.dump_frame is not None and (args.probe not in ("bc", "b", "c", "0", "gl") or args.dump_frame <= 0):
                 parser.error("--dump-frame needs a rendered probe and a positive frame index")
             return 0 if run(args.bundle.resolve(), args.evidence.resolve(), args.seed_profile, args.rounds,
-                            args.probe, args.reuse and args.reuse.resolve(), args.dump_frame) else 1
+                            args.probe, args.reuse and args.reuse.resolve(), args.dump_frame, args.no_clock_log) else 1
         elif args.command == "recover":
             recover(args.evidence.resolve())
         else:

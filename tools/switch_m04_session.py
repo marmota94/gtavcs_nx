@@ -162,9 +162,21 @@ def record_tree(session, path, name):
 
 
 def crash_list(session, name):
-    ftp = connect()
-    rows = names(listing(ftp, CRASHES))
-    ftp.quit()
+    with connect() as ftp:
+        try:
+            reports = listing(ftp, CRASHES)
+        except ftplib.error_temp as error:
+            if "No such file or directory" not in str(error):
+                raise
+            reports = None
+        if reports is None:
+            # A fresh card may have no crash directory. Verify the parent before accepting this.
+            parent, folder = CRASHES.rsplit("/", 1)
+            contents = names(listing(ftp, parent))
+            if not contents or folder in contents:
+                raise OSError(f"cannot check {CRASHES}")
+            session.say(f"{CRASHES} absent on readable SD")
+        rows = names(reports)
     (session.evidence / name).write_text("\n".join(sorted(rows)) + "\n", encoding="utf-8")
     return set(rows)
 
